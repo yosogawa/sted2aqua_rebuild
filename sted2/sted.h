@@ -369,6 +369,8 @@ void tpl(int a);
 int sted_default_documents_path(char *buf, size_t n);
 /* Contents/Resources/sted2.fon. 0 on success. */
 int sted_bundled_fon_path(char *buf, size_t n);
+/* Open Mac Help Viewer on the quick-reference page (sted2_hlp.html). */
+void XSTed_open_quick_reference(void);
 #endif
 
 

@@ -191,6 +191,7 @@ enum {
 	x68k_xf4 = 0x58,
 	x68k_xf5 = 0x59,
 	x68k_touroku = 0x53,
+	x68k_help = 0x54,
 	x68k_kigou = 0x52,
 	x68k_kana = 0x5a,
 	x68k_del = 0x37,
@@ -253,6 +254,7 @@ x68k_key_name(int code, char *buf, size_t n)
 	switch (code) {
 	case x68k_kigou: s = [NSLocalizedString(@"KIGOU", @"X68000 key") UTF8String]; break;
 	case x68k_touroku: s = [NSLocalizedString(@"TOUROKU", @"X68000 key") UTF8String]; break;
+	case x68k_help: s = "HELP"; break;
 	case x68k_kana: s = [NSLocalizedString(@"KANA", @"X68000 key") UTF8String]; break;
 	case x68k_del: s = "DEL"; break;
 	case x68k_home: s = "HOME"; break;
@@ -1671,6 +1673,7 @@ XSTed_register_key(const char *str)
 		int code;
 	} s_x68k_keysym_table[] = {
 		{ "TOROKU", x68k_touroku },
+		{ "HELP", x68k_help },
 		{ "KIGOU", x68k_kigou },
 		{ "KIGO", x68k_kigou },
 		{ "KANA", x68k_kana },
@@ -1699,6 +1702,8 @@ XSTed_register_key(const char *str)
 		code = x68k_f1 + n - 1;
 	} else if (strcasecmp(q, "TOROKU") == 0) {
 		code = x68k_touroku;
+	} else if (strcasecmp(q, "HELP") == 0) {
+		code = x68k_help;
 	} else if (strcasecmp(q, "KIGOU") == 0 || strcasecmp(q, "KIGO") == 0) {
 		code = x68k_kigou;
 	} else if (strcasecmp(q, "KANA") == 0) {

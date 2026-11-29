@@ -1173,6 +1173,20 @@ playbackItemEnabled(NSInteger tag)
 	AHGotoPage((CFStringRef)book, (CFStringRef)page, NULL);
 }
 
+/* HELP key (0x54): same page as Help menu → 簡易リファレンス / Quick Reference. */
+void
+XSTed_open_quick_reference(void)
+{
+	dispatch_async(dispatch_get_main_queue(), ^{
+		NSString *book;
+
+		book = [[NSBundle mainBundle] objectForInfoDictionaryKey:@"CFBundleHelpBookName"];
+		if (book == nil || [book length] == 0)
+			return;
+		AHGotoPage((CFStringRef)book, CFSTR("sted2_hlp.html"), NULL);
+	});
+}
+
 - (IBAction)showColorPanel:(id)sender
 {
 	(void)sender;

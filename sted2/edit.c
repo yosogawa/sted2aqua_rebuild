@@ -1028,8 +1028,12 @@ track_edit_top:
     }
 
     if( ke==0x54 ){
+#if defined(__APPLE__)
+      XSTed_open_quick_reference();
+#else
       fnc_dis(-1);cons_md(0);B_CLR_AL();help(1);
       edfield(0);pinfo_on=0;B_CLR_AL();fnc_dis(0);trk_dis(6,po,24);rc=tm_lag-1;
+#endif
     }
     if( kc=='I' ){
       if(grpmode!=0){noed_cls();grpmode=0;}

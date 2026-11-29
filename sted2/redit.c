@@ -361,10 +361,14 @@ void rtrk_ed(int md,int sh)
     }
 
     if( ke==0x54 ){
+#if defined(__APPLE__)
+      XSTed_open_quick_reference();
+#else
       B_CLR_AL();/*cons_md(0);*/
       fnc_dis(-1);help(1);B_CLR_AL();edfield(0);
       trk_no();disp_vels();rhed_dis(pg);rtrk_dis(pg,0,32);
       rc=tm_lag-1;fnc_dis(0);
+#endif
     }
 
   }
