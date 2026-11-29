@@ -18,6 +18,60 @@
 <li><a href="abc.html">About ABC Files</a></li>
 </ul>
 
+<ul>
+<li>We have implemented both MIDI clock slave synchronization and master clock transmission—features that were partially present in the original X68000 version but had vanished in subsequent ports—in full compliance with the MIDI standard. The implementation also supports the input and output of MIDI real-time messages (Start, Stop, and Continue) as well as Song Position Pointers. The system's behavior is determined by the "SYNC MODE" setting (INT/EXT). When set to "INT," whether or not a MIDI clock is transmitted is controlled via a checkbox in the MIDI port settings; note that the clock is not sent to the internal sound source. By connecting devices capable of converting MIDI clock signals into sync signals—such as the KORG SQ-1, the Volca series, certain Behringer products, or hardware from manufacturers like Doepfer—it is even possible to achieve synchronization with a Eurorack modular system.
+</li>
+	<img src="midiport_en.png" width="565" height="175"><br>
+
+<li>Following a layout change to the main screen, I have added a locator in the space previously occupied by the credits and implemented transport controls; this includes support for MIDI Timing Clock and Song Position Pointer.</li>
+	<img src="../shrd/transport.png" width="700" height="250">
+<li>I have continued work on features that TURBO had begun implementing. This includes support for MIDI SYNC EXT (allowing for slave operation), 
+	the addition of function key labels for the "one-touch ST/GT" feature, 
+	<img src="../shrd/1touch_stgt.png" width="600" height="433"><br>
+	and the inclusion of SYNC/THRU mode settings in the blank lines on the main screen.<br>
+	<img src="../shrd/sync_thru.png" width="640" height="312"><br>
+</li>
+<li>We have implemented a dual-configuration system for sound source definition (DEF) files, separated by A/B ports, and expanded the "UNIT SEL" (Unit Select) functionality. Since 32-part sound sources are quite rare today, users often need to combine sound sources across A/B ports; this update significantly enhances convenience. 
+To maintain backward compatibility—ensuring support for 32-part sound sources like the SC-88Pro or MU2000—we have designed the system to allow for port-independent operation and the simultaneous loading of both A/B ports. Consequently, the system can now handle SoundFont files with different patch configurations for each port, allowing for the use of files that do not follow the GM map (such as large-scale piano sound libraries) and providing greater flexibility in configuration. 
+As a result, the "MODULE:" indicator at the very top of the interface will now consistently display the active sound source module as either "A:" or "B:".<br>
+	<img src="unitsel_en.png" width="572" height="395"><br>
+</li>
+<li>I have updated the supported sound-module specifications, which had remained at the level of mid-1990s Roland products. The update adds bank select for the GM1, GM2, and XG standards.
+    GM1 is the default setup for the SoundFont player. A module define file for each of these standards is included.
+    A module define file is also included for the <a href="https://docs.dream.fr/items.php?item=4">SAM2695</a> chip from DREAM—a manufacturer that continues to produce GM (GS)-compatible chips to this day, which remain popular in the hobbyist hardware and DIY electronics communities.</li>
+<li>Since collecting SoundFonts without an accompanying patch list makes selecting instrument sounds in STed2 difficult, I have added a new menu command that parses SF2 files and automatically generates STed2 module define files. By placing these generated files in the designated `deffile` folder, you can load them for each MIDI A/B port using the "UNIT SEL" function. This feature utilizes the open-source <a href="https://github.com/schellingb/TinySoundFont">TinySoundFont</a> package as an SF2 file parser.
+</li>
+	<img src="def_gen_en.png" width="440" height="370">
+	<img src="def_created_en.png" width="255" height="250">
+<li>The font has been updated, and a font panel has been added. The default font is "KH-Dot-Kodenmacho-16"—a typeface with ties to the X68000—which is included as a TTF file within the application bundle.
+    Upon launch, if this font is not already present on the macOS system, it will be installed automatically. You may also replace it with a different monospaced font if you prefer.</li>
+	<img src="fontpanel_en.png" width="360" height="480">
+<li>A color panel has been added. You can invoke the standard macOS color panel to adjust colors—with changes reflected immediately on the STed screen—and then save only the final settings to `sted2.cnf`.
+    Up to five configuration sets can be stored in the Preferences. Additionally, the classic, traditional STed color scheme is included as a default option.</li>
+	<img src="colorpanel_en.png" width="360" height="480">
+	<img src="macos_color_en.png" width="260" height="420">
+<li>I have added a Keyboard Viewer window. Since the X68000 keyboard is being emulated, certain keys—which do not exist on a standard macOS keyboard—are mapped to substitutes via the `#key_` fields in `sted2.cnf`; this window provides a visual representation of those mappings. 
+	When you press the Control or Option keys on your Mac, the display updates accordingly, changing both the key colors and the labels shown on the keycaps.
+	By default, only the Mac keyboard layout is visible at the top of the window; however, clicking on the "original X68000 Keymap >" section will reveal the hidden X68000 key layout. 
+	As the unique key labels found on the X68000 keyboard frequently appear in manuals and other documentation, please refer to this view whenever you are unsure about a specific key.
+</li>
+	<img src="kbd_viewer_en.png" width="650" height="500">
+<li>We have added a "Command Cheat Sheet" window. It displays only the keyboard shortcuts for the current screen, and those used when entering a Special controller, out of the many shortcuts in STed. You no longer need to keep going back to the full documentation.</li>
+	<img src="cheatsheet_en.png" width="586" height="1010">
+<li>The display can be enlarged by changing the NSView scale factor in macOS. An interpolation algorithm is chosen for that scale, so the picture stays as sharp as possible.
+	The default KH-dot font includes a feature that switches to direct bitmap rendering when the scale is set to an integer multiple (e.g., 100% or 200%); therefore, 100% or 200% scaling is recommended, 
+	as 150% will result in blurring due to interpolation. "MaxHeight" sets the maximum height. Additionally, you can use the 🟢 button to enter full-screen mode (aspect ratio is not preserved), or resize the window by dragging its corners.
+</li>
+	<img src="scale_en.png" width="723" height="476">
+<li>Mouse scroll events are supported (including two-finger scrolling on Mac touchpads and using a mouse scroll wheel). These actions are currently mapped to the UP/DOWN key codes, allowing them to be used in the Edit screen, when selecting main functions, and when navigating lists of instrument sounds (patches).</li>
+<li>In addition to RCP, R36, and MID formats, the file import/export feature now supports the G38, G18 (Recomposer95/98) and <a href="https://abcnotation.com/">ABC notation</a> format. 
+	The G36/G18 import feature is an implementation of the X68000-based file converter "GtoR," now integrated directly into STed2. Please note that this function shrinks the G36 extended format to fit within the constraints of the R36 format—specifically, a maximum of 36 tracks and a maximum time base of 480.
+	ABC format is widely used in tools such as the music-generation AI "YuE2" and the "music21" library. Furthermore, it is a format that general-purpose generative AIs (like Gemini, ChatGPT, and Grok) can produce when asked to compose music; you can simply save the AI's output as a text file with an ".abc" extension to import it. The system can export scores that include multiple tracks and GM-compliant instrument mappings.
+</li>
+</ul>
+
+
+
 <p><a href="index.html">Back to contents</a></p>
 
 </body>
