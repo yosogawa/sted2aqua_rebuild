@@ -6,7 +6,7 @@
 /* Matches AMY's compiled sample rate. The source node uses this so the
  * graph inserts a converter when the device rate differs.
  */
-#define AMY_SYNTH_SAMPLE_RATE 44100
+#define AMY_SYNTH_SAMPLE_RATE 48000
 
 /* One process-wide AMY instance. amy_start and amy_stop are global. */
 

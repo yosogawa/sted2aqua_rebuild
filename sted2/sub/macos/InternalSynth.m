@@ -657,11 +657,15 @@ ApplyEffectsLocked(void)
 		AudioUnitSetParameter(sLimiter.audioUnit, kLimiterParam_PreGain,
 			kAudioUnitScope_Global, 0, sEffects.limiterBoost, 0);
 	}
-	/*  Per-source levels into sSum, before the shared effect chain. */
+	/*  Per-source levels into sSum, before the shared effect chain.
+	    DLS is attenuated ~3 dB under the stored mixer value so hot
+	    multi-voice peaks hit the limiter less hard. The panel and cnf
+	    still show and keep 0..1 without this factor. */
+	const float dlsTrim = 0.7f;
 	if (sDLSUnit[0] != nil && sAmyPort != 0)
-		((id<AVAudioMixing>)sDLSUnit[0]).volume = sEffects.dlsVolume;
+		((id<AVAudioMixing>)sDLSUnit[0]).volume = sEffects.dlsVolume * dlsTrim;
 	if (sDLSUnit[1] != nil && sAmyPort != 1)
-		((id<AVAudioMixing>)sDLSUnit[1]).volume = sEffects.dlsVolume2;
+		((id<AVAudioMixing>)sDLSUnit[1]).volume = sEffects.dlsVolume2 * dlsTrim;
 	if (sAmyNode != nil)
 		sAmyNode.volume = sEffects.amyVolume;
 	if (sEngine != nil)

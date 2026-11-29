@@ -546,7 +546,7 @@ static const Row kRows[] = {
 	{ STED_SCR_CHORD, 0, "up | down", "構成音を回転する", "Rotate the chord tones" },
 	{ STED_SCR_CHORD, 0, "rup | rdown", "ルート音を上下する", "Raise or lower the root" },
 	{ STED_SCR_CHORD, 0, "M | xf1 | undo", "コードを鳴らす", "Play the chord" },
-	{ STED_SCR_CHORD, 0, "del", "グラフィック表示を切り替える", "Toggle the graphic" },
+	{ STED_SCR_CHORD, 0, "ctrl,G", "グラフィック表示を切り替える", "Toggle the graphic" },
 	{ STED_SCR_CHORD, 0, "ret", "トラックへ書き込む", "Write the chord" },
 	{ STED_SCR_CHORD, 0, "esc", "キャンセルする", "Cancel" },
 
