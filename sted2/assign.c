@@ -856,14 +856,19 @@ void	stgt_as(void)
   B_LOCATE(40,6);B_PRINT("* ST/GT ASSIGN *");
 
 redis:
+  /* Clear the field width first. The VEL column is longer than ST/GT,
+     so a shorter redraw would leave the old digits on the right. */
+  B_LOCATE(40,7);B_PRINT("                ");
   B_LOCATE(40,7);
   if(x<2){
-    B_PRINT("NO.       ST  GT");
+    /* ST/GT digits sit at cols 47-49 / 51-53 (name field is empty). */
+    B_PRINT("NO.    ST  GT   ");
   }else{
     B_PRINT("NO.   ST  GT VEL");
   }
 
   for(i=0;i<10;i++){
+    B_LOCATE(40,i*2+9);B_PRINT("                ");
     B_LOCATE(40,i*2+9);
     B_PRINT("F");B_PRINT(fstr(i+1,2));B_PRINT(": ");
     if(x<2){
@@ -878,6 +883,8 @@ redis:
   }
   while( 1){
     i=y+x*10;xx=49/*+(x&1)*4*/;if(x){xx+=4;}
+    /* Right-aligned 3-digit values: ST at 47, GT at 51. VEL (x==2) stays 53. */
+    if(x<2){xx-=2;}
     yy=y*2+9;
 
     tcur(xx,yy,3,3);
