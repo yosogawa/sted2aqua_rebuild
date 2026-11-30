@@ -1,6 +1,7 @@
 /* MIDISettingsController.h */
 
 #import <Cocoa/Cocoa.h>
+#import <CoreAudioKit/CABTLEMIDIWindowController.h>
 
 /* Posted on the main thread after the user changes a port or a clock flag. */
 extern NSString * const MIDIPortSettingsChangedNotification;
@@ -15,6 +16,7 @@ const char *MIDISettingsSavedInputName(void);
 	IBOutlet NSPopUpButton *midiOut2Popup;
 	IBOutlet NSButton *clockOut1Check;
 	IBOutlet NSButton *clockOut2Check;
+	CABTLEMIDIWindowController *bluetoothMIDIWindow;
 	NSArray *deviceList;
 	NSArray *inDeviceList;
 	NSString *midiIn;
@@ -54,4 +56,5 @@ const char *MIDISettingsSavedInputName(void);
 - (IBAction)midiOut2Changed:(id)sender;
 - (IBAction)clockOut1Changed:(id)sender;
 - (IBAction)clockOut2Changed:(id)sender;
+- (IBAction)showBluetoothMIDI:(id)sender;
 @end

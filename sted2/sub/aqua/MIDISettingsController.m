@@ -405,6 +405,32 @@ MidiOutIsInternalSynth(NSString *name)
 	[self syncControls];
 }
 
+- (void)bluetoothMIDIWindowWillClose:(NSNotification *)note
+{
+	[[NSNotificationCenter defaultCenter] removeObserver:self
+							name:NSWindowWillCloseNotification
+						      object:[note object]];
+	[self refreshDeviceLists];
+}
+
+- (IBAction)showBluetoothMIDI:(id)sender
+{
+	NSWindow *bt;
+
+	if (bluetoothMIDIWindow == nil)
+		bluetoothMIDIWindow = [[CABTLEMIDIWindowController alloc] init];
+	bt = [bluetoothMIDIWindow window];
+	[bt setLevel:[[self window] level]];
+	[[NSNotificationCenter defaultCenter] removeObserver:self
+							name:NSWindowWillCloseNotification
+						      object:bt];
+	[[NSNotificationCenter defaultCenter] addObserver:self
+						 selector:@selector(bluetoothMIDIWindowWillClose:)
+						     name:NSWindowWillCloseNotification
+						   object:bt];
+	[bluetoothMIDIWindow showWindow:sender];
+}
+
 - (void)windowDidLoad
 {
 	NSWindow *win;
@@ -419,10 +445,14 @@ MidiOutIsInternalSynth(NSString *name)
 	if ([win respondsToSelector:@selector(setFloatingPanel:)])
 		[(NSPanel *)win setFloatingPanel:YES];
 	[win setHidesOnDeactivate:NO];
+	/* Saved frames predate the bottom button row. */
+	[win setContentSize:NSMakeSize(560, 186)];
 }
 
 - (void)dealloc
 {
+	[[NSNotificationCenter defaultCenter] removeObserver:self];
+	[bluetoothMIDIWindow release];
 	[deviceList release];
 	[inDeviceList release];
 	[midiIn release];

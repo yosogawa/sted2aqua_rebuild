@@ -117,6 +117,8 @@
 	<string>${MACOSX_DEPLOYMENT_TARGET}</string>
 	<key>LSMultipleInstancesProhibited</key>
 	<true/>
+	<key>NSBluetoothAlwaysUsageDescription</key>
+	<string>STed2 uses Bluetooth to find and connect Bluetooth MIDI devices.</string>
 	<key>NSMainNibFile</key>
 	<string>MainMenu</string>
 	<key>NSPrincipalClass</key>
