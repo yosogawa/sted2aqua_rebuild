@@ -220,11 +220,9 @@
 #dls_synth_font=
 #dls_synth_font2=
 
-* DLS 本体の QuickTime 互換リバーブバス (CC#91)。後段エフェクトの dls_reverb_type とは別
-* dls_synth_use_reverb は 0 または 1。既定は 1
+* DLS 本体のリバーブ（CC#91 センド）。後段エフェクトの dls_reverb_type とは別。バスは常にオン
 * dls_synth_reverbtype は 0 .. 12。既定は 3 (Medium Hall)。番号の意味は下の Reverb type と同じ
 
-#dls_synth_use_reverb=1
 #dls_synth_reverbtype=3
 
 *=============================================================================
@@ -233,7 +231,7 @@
 * ミキサーは各音源が合算に入る前の音量。スライダーは下の Volume と同じ 15A カーブ
 * 保存値は線形ゲイン 0.0 .. 1.0。既定は 1.0（0 dB）。左端は無音
 * dls_total_effect は 0 または 1。1 で EQ、Reverb、Limiter を通す。0 でその3つをバイパスする。既定は 1
-* 音量はどちらのときも有効。QuickTime 互換リバーブバスはこのスイッチの外
+* 音量はどちらのときも有効。DLS 本体のリバーブバスは常にオンで、このスイッチの外
 *
 * Trim は EQ の globalGain、-36.0 .. 0.0 dB
 * Bass   LowShelf  60 Hz     -6.0 .. +12.0 dB

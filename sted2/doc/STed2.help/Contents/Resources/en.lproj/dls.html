@@ -6,11 +6,382 @@
 	<title>About the DLS Synth</title>
 	<meta name="AppleTitle" content="STed2_help">
 </head>
-<body style="font-size:14pt">
+<body>
+<style>
+body {
+  font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN",
+               "Helvetica Neue", Arial, Meiryo, sans-serif;
+  font-size: 14pt;
+}
+</style>
 
 <h1>About the DLS Synth</h1>
 
-<p>The text on this page will be filled in later.</p>
+<p>The DLS synth is a synthesizer designed to play sounds in the DLS (Downloadable Sounds) format, which is built into macOS.
+This synthesizer is equivalent to the QuickTime MIDI player; its pre-installed, GM-compatible sound set is well-established and delivers a balanced sound. Additionally, it supports the use of SF2-format SoundFonts.
+</p>
+
+<h2>How to use</h2>
+<p>You can use it by selecting "Apple DLS Synth" or "Apple DLS Synth 2" in the MIDI port settings.
+</p>
+	<img src="../shrd/MIDIport_DLS.png" width="582" height="208">
+
+<h2>Selection of SoundFonts/DLS fonts</h2>
+<p>In the SoundFont, FX, and Mixer settings, select the sound bank files installed on your system from the "DLS 1 Bank" and "DLS 2 Bank" options.<br>
+Please ensure that you have copied your collected SF2/DLS files into the `~/Library/Audio/Sounds/Banks/` directory beforehand.
+</p>
+	<img src="../shrd/DLS_BankSelect.png" width="635" height="707">
+
+<h2>STed2 sound definition file</h2>
+<p>If the sound bank files you have collected follow the GM/GS layout, you can reuse existing instrument patch lists by configuring files such as GM.DEF or SC55.DEF. However, to support SoundFonts that contain specific, non-standard instrument sets, STed2 includes a feature for the automatic generation of sound source definition files. Selecting the "Create sound source definition file from SF2" menu option will open the following dialog. From there, you can select the desired SF2 file, and the resulting definition file will be saved to the `#deffile=` folder.
+</p>
+	<img src="def_gen_en.png" width="660" height="555">
+<p>Once this sound definition file is loaded using the "UNIT SEL" function, you can select instrument sounds for the corresponding track by referring to the patch list.
+The image below shows a SoundFont containing Mellotron sounds loaded into Port B, with an instrument being selected via the Special Controller.
+</p>
+	<img src="../shrd/Mellotron_patch.png" width="768" height="529">
+
+
+<h2>As a MIDI Device</h2>
+<p>
+  The Apple DLS synthesizer is designed to ignore all incoming System Exclusive (SysEx) messages. 
+  Since some musical pieces rely on commands such as "GM System On," "GS Reset," "GM2 System On," or "XG System On" to reset the sound engine, 
+  failing to process these would leave the previous song’s instrument balance in place, so playback is inconsistent. To address this, we implemented an external MIDI message-parsing layer that specifically detects these reset commands and translates them into equivalent Control Change messages that the DLS synthesizer can interpret, 
+  thereby ensuring the sound engine is reset correctly.
+</p>
+
+<h2>MIDI Implementation Chart</h2>
+<p>
+As there is no official documentation from Apple—making it difficult to use—I have compiled this information by synthesizing content available on the Apple Developer site and materials gathered by other contributors. Yoshinori Ogawa takes responsibility for the content provided below.	
+</p>
+<style>
+  .midi-chart {
+    width: 100%;
+    max-width: 900px;
+    border-collapse: collapse;
+    font-family: sans-serif;
+    font-size: 13px;
+    line-height: 1.4;
+    color: #222;
+  }
+  .midi-chart th,
+  .midi-chart td {
+    border: 1px solid #333;
+    padding: 6px 10px;
+    vertical-align: top;
+  }
+  .midi-chart thead th {
+    background-color: #f0f0f0;
+    text-align: center;
+    font-weight: bold;
+  }
+  .midi-chart thead th:first-child {
+    text-align: left;
+  }
+  .midi-chart td.center {
+    text-align: center;
+    white-space: nowrap;
+  }
+  .midi-chart .indent {
+    padding-left: 1.5em;
+  }
+  .midi-chart-header {
+    max-width: 900px;
+    margin-bottom: 8px;
+    font-family: sans-serif;
+    font-size: 13px;
+  }
+  .midi-chart-footer {
+    max-width: 900px;
+    margin-top: 6px;
+    font-family: sans-serif;
+    font-size: 12px;
+  }
+</style>
+</head>
+<body>
+
+<div class="midi-chart-header">
+  <strong>[Sound Module]</strong> &nbsp; Model: Apple DLS Music Device (DLSMusicDevice) &nbsp; / &nbsp; MIDI Implementation Chart
+</div>
+
+<table class="midi-chart">
+  <thead>
+    <tr>
+      <th style="width: 28%;">Function...</th>
+      <th style="width: 14%;">Transmitted</th>
+      <th style="width: 16%;">Recognized</th>
+      <th style="width: 42%;">Remarks</th>
+    </tr>
+  </thead>
+  <tbody>
+    <!-- Basic Channel -->
+    <tr>
+      <td>
+        <strong>Basic Channel</strong><br>
+        <span class="indent">Default</span><br>
+        <span class="indent">Changed</span>
+      </td>
+      <td class="center"><br>X<br>X</td>
+      <td class="center"><br>1 - 16<br>X</td>
+      <td>
+        <br>
+        16-part multitimbral<br>
+        Ch. 10 is fixed to Drum/Percussion
+      </td>
+    </tr>
+
+    <!-- Mode -->
+    <tr>
+      <td>
+        <strong>Mode</strong><br>
+        <span class="indent">Default</span><br>
+        <span class="indent">Messages</span><br>
+        <span class="indent">Altered</span>
+      </td>
+      <td class="center"><br>X<br>X<br>********</td>
+      <td class="center"><br>Mode 3<br>X<br>X</td>
+      <td>
+        <br>
+        Omni Off / Poly<br>
+        <br>
+        <br>
+      </td>
+    </tr>
+
+    <!-- Note Number -->
+    <tr>
+      <td>
+        <strong>Note Number</strong><br>
+        <span class="indent">True Voice</span>
+      </td>
+      <td class="center"><br>X<br>********</td>
+      <td class="center"><br>0 - 127<br>0 - 127</td>
+      <td>
+        <br>
+        Actual playable range depends on each preset/sound bank
+      </td>
+    </tr>
+
+    <!-- Velocity -->
+    <tr>
+      <td>
+        <strong>Velocity</strong><br>
+        <span class="indent">Note ON</span><br>
+        <span class="indent">Note OFF</span>
+      </td>
+      <td class="center"><br>X<br>X</td>
+      <td class="center"><br>O<br>X</td>
+      <td><br><br></td>
+    </tr>
+
+    <!-- After Touch -->
+    <tr>
+      <td>
+        <strong>After Touch</strong><br>
+        <span class="indent">Key's</span><br>
+        <span class="indent">Ch's</span>
+      </td>
+      <td class="center"><br>X<br>X</td>
+      <td class="center"><br>X<br>O *1</td>
+      <td>
+        <br>
+        <br>
+        *1: Depends on modulator definitions in the sound bank (.sf2/.dls)
+      </td>
+    </tr>
+
+    <!-- Pitch Bend -->
+    <tr>
+      <td><strong>Pitch Bend</strong></td>
+      <td class="center">X</td>
+      <td class="center">O</td>
+      <td>Default ±2 semitones (adjustable via RPN #0)</td>
+    </tr>
+
+    <!-- Control Change -->
+    <tr>
+      <td>
+        <strong>Control Change</strong><br>
+        <span class="indent">0, 32</span><br>
+        <span class="indent">1</span><br>
+        <span class="indent">6, 38</span><br>
+        <span class="indent">7</span><br>
+        <span class="indent">10</span><br>
+        <span class="indent">11</span><br>
+        <span class="indent">64</span><br>
+        <span class="indent">71 - 74</span><br>
+        <span class="indent">91</span><br>
+        <span class="indent">93</span><br>
+        <span class="indent">100, 101</span>
+      </td>
+      <td class="center">
+        <br>X<br>X<br>X<br>X<br>X<br>X<br>X<br>X<br>X<br>X<br>X
+      </td>
+      <td class="center">
+        <br>O *1<br>O<br>O<br>O<br>O<br>O<br>O<br>O *1<br>O<br>X *2<br>O
+      </td>
+      <td>
+        <br>
+        Bank Select (*1: When using external sound banks)<br>
+        Modulation<br>
+        Data Entry (MSB / LSB)<br>
+        Main Volume<br>
+        Pan<br>
+        Expression<br>
+        Hold 1 (Sustain)<br>
+        Sound Controller (*1: Depends on sound bank settings)<br>
+        Reverb Send Level (Built-in reverb send)<br>
+        Chorus Send Level (*2: Ignored; no built-in chorus effect)<br>
+        RPN (LSB / MSB)
+      </td>
+    </tr>
+
+    <!-- Prog Change -->
+    <tr>
+      <td>
+        <strong>Prog Change</strong><br>
+        <span class="indent">True #</span>
+      </td>
+      <td class="center"><br>X<br>********</td>
+      <td class="center"><br>O (0 - 127)<br>0 - 127</td>
+      <td>
+        <br>
+        Conforms to GM1 patch map (1 - 128)
+      </td>
+    </tr>
+
+    <!-- System Exclusive -->
+    <tr>
+      <td><strong>System Exclusive</strong></td>
+      <td class="center">X</td>
+      <td class="center">O *3</td>
+      <td>*3: Basic system reset messages such as GM System On</td>
+    </tr>
+
+    <!-- Common -->
+    <tr>
+      <td>
+        <strong>Common</strong><br>
+        <span class="indent">Song Pos</span><br>
+        <span class="indent">Song Sel</span><br>
+        <span class="indent">Tune</span>
+      </td>
+      <td class="center"><br>X<br>X<br>X</td>
+      <td class="center"><br>X<br>X<br>X</td>
+      <td><br><br><br></td>
+    </tr>
+
+    <!-- System Real Time -->
+    <tr>
+      <td>
+        <strong>System Real Time</strong><br>
+        <span class="indent">Clock</span><br>
+        <span class="indent">Commands</span>
+      </td>
+      <td class="center"><br>X<br>X</td>
+      <td class="center"><br>X<br>X</td>
+      <td><br><br></td>
+    </tr>
+
+    <!-- Aux Messages -->
+    <tr>
+      <td>
+        <strong>Aux Messages</strong><br>
+        <span class="indent">All Sound Off</span><br>
+        <span class="indent">Reset All Cntrls</span><br>
+        <span class="indent">Local ON/OFF</span><br>
+        <span class="indent">All Notes OFF</span><br>
+        <span class="indent">Active Sense</span><br>
+        <span class="indent">Reset</span>
+      </td>
+      <td class="center"><br>X<br>X<br>X<br>X<br>X<br>X</td>
+      <td class="center"><br>O (120)<br>O (121)<br>X<br>O (123)<br>X<br>X</td>
+      <td><br><br><br><br><br><br></td>
+    </tr>
+
+    <!-- Notes -->
+    <tr>
+      <td><strong>Notes</strong></td>
+      <td colspan="3">
+        * This sound engine uses the built-in Apple DLS Music Device on macOS and conforms to General MIDI Level 1 (GM1).<br>
+        * Items marked with *1 and actual sound behavior depend on the internal definitions of the loaded sound bank (default DLS or external SoundFont .sf2).
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="midi-chart-footer">
+  Mode 1: OMNI ON, POLY &nbsp;&nbsp; Mode 2: OMNI ON, MONO &nbsp;&nbsp; O: Yes<br>
+  Mode 3: OMNI OFF, POLY &nbsp;&nbsp; Mode 4: OMNI OFF, MONO &nbsp;&nbsp; X: No
+</div>
+
+<h3>List of built-in drum kits included in the default "Built-in (GM)" bank for the Apple DLS Music Device</h3>
+
+<div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; max-width: 800px; margin: 20px auto; overflow-x: auto;">
+  <table style="width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.5; color: #333333; background-color: #ffffff; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08); border-radius: 6px; overflow: hidden;">
+    <thead>
+      <tr style="background-color: #2c3e50; color: #ffffff;">
+        <th style="padding: 12px 15px; border: 1px solid #e0e0e0; text-align: center; width: 110px; font-weight: 600; white-space: nowrap;">PC (0-based)</th>
+        <th style="padding: 12px 15px; border: 1px solid #e0e0e0; text-align: left; font-weight: 600; white-space: nowrap;">Kit Name</th>
+        <th style="padding: 12px 15px; border: 1px solid #e0e0e0; text-align: left; font-weight: 600; white-space: nowrap;">Description / Use Case</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr style="background-color: #ffffff;">
+        <td style="padding: 12px 15px; border: 1px solid #e0e0e0; text-align: center; width: 110px;">0</td>
+        <td style="padding: 12px 15px; border: 1px solid #e0e0e0; text-align: left; font-weight: 600; color: #1a252f; white-space: nowrap;">Standard Kit</td>
+        <td style="padding: 12px 15px; border: 1px solid #e0e0e0; text-align: left;">GM1 standard all-round acoustic drum kit (default)</td>
+      </tr>
+      <tr style="background-color: #f8f9fa;">
+        <td style="padding: 12px 15px; border: 1px solid #e0e0e0; text-align: center; width: 110px;">8</td>
+        <td style="padding: 12px 15px; border: 1px solid #e0e0e0; text-align: left; font-weight: 600; color: #1a252f; white-space: nowrap;">Room Kit</td>
+        <td style="padding: 12px 15px; border: 1px solid #e0e0e0; text-align: left;">Acoustic drum kit with enhanced room ambience and reverb</td>
+      </tr>
+      <tr style="background-color: #ffffff;">
+        <td style="padding: 12px 15px; border: 1px solid #e0e0e0; text-align: center; width: 110px;">16</td>
+        <td style="padding: 12px 15px; border: 1px solid #e0e0e0; text-align: left; font-weight: 600; color: #1a252f; white-space: nowrap;">Power Kit</td>
+        <td style="padding: 12px 15px; border: 1px solid #e0e0e0; text-align: left;">Heavy, punchy drum kit with strong attack for rock and pop</td>
+      </tr>
+      <tr style="background-color: #f8f9fa;">
+        <td style="padding: 12px 15px; border: 1px solid #e0e0e0; text-align: center; width: 110px;">24</td>
+        <td style="padding: 12px 15px; border: 1px solid #e0e0e0; text-align: left; font-weight: 600; color: #1a252f; white-space: nowrap;">Electronic Kit</td>
+        <td style="padding: 12px 15px; border: 1px solid #e0e0e0; text-align: left;">Synth drums and classic electronic drums (such as Simmons)</td>
+      </tr>
+      <tr style="background-color: #ffffff;">
+        <td style="padding: 12px 15px; border: 1px solid #e0e0e0; text-align: center; width: 110px;">25</td>
+        <td style="padding: 12px 15px; border: 1px solid #e0e0e0; text-align: left; font-weight: 600; color: #1a252f; white-space: nowrap;">TR-808 Kit</td>
+        <td style="padding: 12px 15px; border: 1px solid #e0e0e0; text-align: left;">Analog rhythm machine sounds modeled after the Roland TR-808</td>
+      </tr>
+      <tr style="background-color: #f8f9fa;">
+        <td style="padding: 12px 15px; border: 1px solid #e0e0e0; text-align: center; width: 110px;">32</td>
+        <td style="padding: 12px 15px; border: 1px solid #e0e0e0; text-align: left; font-weight: 600; color: #1a252f; white-space: nowrap;">Jazz Kit</td>
+        <td style="padding: 12px 15px; border: 1px solid #e0e0e0; text-align: left;">Tight, light acoustic drum kit suited for jazz and acoustic tracks</td>
+      </tr>
+      <tr style="background-color: #ffffff;">
+        <td style="padding: 12px 15px; border: 1px solid #e0e0e0; text-align: center; width: 110px;">40</td>
+        <td style="padding: 12px 15px; border: 1px solid #e0e0e0; text-align: left; font-weight: 600; color: #1a252f; white-space: nowrap;">Brush Kit</td>
+        <td style="padding: 12px 15px; border: 1px solid #e0e0e0; text-align: left;">Drum kit featuring brush snare articulations (sweeps and taps)</td>
+      </tr>
+      <tr style="background-color: #f8f9fa;">
+        <td style="padding: 12px 15px; border: 1px solid #e0e0e0; text-align: center; width: 110px;">48</td>
+        <td style="padding: 12px 15px; border: 1px solid #e0e0e0; text-align: left; font-weight: 600; color: #1a252f; white-space: nowrap;">Orchestra Kit</td>
+        <td style="padding: 12px 15px; border: 1px solid #e0e0e0; text-align: left;">Orchestral percussion kit including timpani, concert bass drum, and gong</td>
+      </tr>
+      <tr style="background-color: #ffffff;">
+        <td style="padding: 12px 15px; border: 1px solid #e0e0e0; text-align: center; width: 110px;">56</td>
+        <td style="padding: 12px 15px; border: 1px solid #e0e0e0; text-align: left; font-weight: 600; color: #1a252f; white-space: nowrap;">SFX Kit</td>
+        <td style="padding: 12px 15px; border: 1px solid #e0e0e0; text-align: left;">Sound effects kit (gunshots, door creaks, laughter, scratches, etc.)</td>
+      </tr>
+      <tr style="background-color: #f8f9fa;">
+        <td style="padding: 12px 15px; border: 1px solid #e0e0e0; text-align: center; width: 110px;">127</td>
+        <td style="padding: 12px 15px; border: 1px solid #e0e0e0; text-align: left; font-weight: 600; color: #1a252f; white-space: nowrap;">CM-64/32L Kit</td>
+        <td style="padding: 12px 15px; border: 1px solid #e0e0e0; text-align: left;">Drum map compatible with Roland CM-64 / MT-32 (availability may vary by OS version)</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
 
 <p><a href="plus.html">STed2 plus Features</a></p>
 <p><a href="index.html">Back to contents</a></p>

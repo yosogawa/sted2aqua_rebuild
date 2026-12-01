@@ -9,7 +9,7 @@
 
 enum {
 	kPanelW = 468,
-	kPanelH = 698,
+	kPanelH = 662,
 	kMargin = 20,
 	kLabelW = 112,
 	kValueW = 78,
@@ -177,7 +177,6 @@ DLSOutputDevicesChanged(AudioObjectID objectID, UInt32 numberAddresses,
 	NSPopUpButton *bankPopup1;
 	NSPopUpButton *bankPopup2;
 	int observingPorts;
-	NSButton *useReverbCheck;
 	NSPopUpButton *roomPopup;
 	NSButton *totalEffectCheck;
 	NSTextField *trimLabel;
@@ -350,7 +349,6 @@ static const char *kReverbNames[13] = {
 	[window setDelegate:nil];
 	[bankPopup1 release];
 	[bankPopup2 release];
-	[useReverbCheck release];
 	[roomPopup release];
 	[totalEffectCheck release];
 	[reverbPopup release];
@@ -472,22 +470,6 @@ static const char *kReverbNames[13] = {
 	[field setFrame:NSMakeRect(x, CenteredLabelY(y, [field font]), w, kRowH)];
 	[[window contentView] addSubview:field];
 	[field release];
-}
-
-- (NSButton *)addUseCheckboxAtY:(CGFloat)y on:(BOOL)on
-{
-	NSButton *box = [[NSButton alloc] initWithFrame:NSZeroRect];
-	CGFloat x;
-
-	[box setButtonType:NSButtonTypeSwitch];
-	[box setTitle:@"Use"];
-	[box setState:on ? NSControlStateValueOn : NSControlStateValueOff];
-	[box setTarget:self];
-	[box setAction:@selector(useReverbChanged:)];
-	x = [self rightAlignedLabelTextLeft:@"Sound Bank" font:[box font]];
-	[box setFrame:NSMakeRect(x, y - 1, 64, kRowH)];
-	[[window contentView] addSubview:box];
-	return box;
 }
 
 - (NSButton *)addTotalEffectCheckboxAtY:(CGFloat)y on:(BOOL)on
@@ -683,7 +665,7 @@ enum {
 - (DLSInternalReverb)internalReverbFromControls
 {
 	DLSInternalReverb s;
-	s.useReverb = [useReverbCheck state] == NSControlStateValueOn;
+	s.useReverb = 1;
 	s.roomType = (int)[roomPopup selectedTag];
 	return s;
 }
@@ -691,15 +673,8 @@ enum {
 - (void)applyInternalReverb
 {
 	DLSInternalReverb s = [self internalReverbFromControls];
-	[roomPopup setEnabled:s.useReverb != 0];
 	CoreMIDISetDLSInternalReverb(&s);
 	[self saveSettings];
-}
-
-- (void)useReverbChanged:(id)sender
-{
-	(void)sender;
-	[self applyInternalReverb];
 }
 
 - (void)roomTypeChanged:(id)sender
@@ -750,14 +725,11 @@ enum {
 	[self syncBankEnabled];
 	[self startObservingPorts];
 
-	[self addWideLabel:@"QuickTime Compatible Reverb BUS (CC#91 enable)" y:y];
-	y -= kRowStep;
-	useReverbCheck = [self addUseCheckboxAtY:y on:bus.useReverb != 0];
+	[self addLabel:@"Reverb Type" y:y];
 	roomPopup = [self addPopupAtY:y];
 	[roomPopup setTarget:self];
 	[roomPopup setAction:@selector(roomTypeChanged:)];
 	[self fillRoomPopup:bus.roomType];
-	[roomPopup setEnabled:bus.useReverb != 0];
 	y -= kRowStep + kSepSpace;
 	[self addSeparatorBeforeRowAtY:y];
 

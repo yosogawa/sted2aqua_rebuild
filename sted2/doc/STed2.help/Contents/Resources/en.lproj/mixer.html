@@ -1,0 +1,111 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN"
+        "http://www.w3.org/MarkUp/Wilbur/HTML32.dtd">
+<html lang="en">
+<head>
+	<meta http-equiv="content-type" content="text/html; charset=utf-8">
+	<title>Mixer and Effects</title>
+	<meta name="AppleTitle" content="STed2_help">
+</head>
+<body>
+<style>
+body {
+  font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN",
+               "Helvetica Neue", Arial, Meiryo, sans-serif;
+  font-size: 14pt;
+}
+</style>
+
+<h1>Mixer and Effects</h1>
+
+<p>
+This panel controls the mix of the built-in synths (Apple DLS Synth, Apple DLS Synth 2, and AMY) and the mastering effects after they are summed.
+Open it from the menu as <strong>SoundFont, FX, Mixer Setting</strong>.
+</p>
+
+<img src="Audio_mixer_panel_en.png" width="450" height="576" alt="SoundFont, FX, Mixer Setting panel">
+
+<p>
+The <strong>DLS 1 Bank / DLS 2 Bank</strong> controls at the top select sound banks.
+See <a href="dls.html">About the DLS Synth</a> for bank details.
+This page covers the mixer and effects below those controls.
+</p>
+
+<h2>Signal Path</h2>
+<p>
+Processing order:
+</p>
+<p>
+DLS 1 / DLS 2 / AMY mixer → sum → (when Total Effect is on) EQ → Reverb → Peak Limiter → Total Volume → sound output
+</p>
+<p>
+The DLS unit's own reverb bus (CC#91 send) always runs outside Total Effect.
+It is separate from the post-sum Reverb stage.
+</p>
+
+<h2>DLS Reverb Type</h2>
+<p>
+<strong>Reverb Type</strong> under the bank selectors sets the Apple DLS Synth room type.
+The bus stays on; the amount is controlled with per-part CC#91 (reverb send).
+</p>
+<p>
+Values are 0 .. 12 (Small Room through Large Hall 2).
+The setting is saved in <code>sted2.cnf</code> as <code>#dls_synth_reverbtype=</code>.
+</p>
+
+<h2>Mixer</h2>
+<p>
+Per-source level before the sum:
+</p>
+<ul>
+<li><strong>DLS Synth 1</strong> … Apple DLS Synth (port A)</li>
+<li><strong>DLS Synth 2</strong> … Apple DLS Synth 2 (port B)</li>
+<li><strong>AMY</strong> … AMY synthesizer</li>
+</ul>
+<p>
+These sliders use the same 15A curve as Total Volume.
+The left stop is silence; the right stop is 0 dB (linear gain 1.0).
+Unused built-in synths stop when disconnected from a MIDI port.
+</p>
+
+<h2>Total Effect</h2>
+<p>
+I have connected three mastering-oriented effects in series following the stereo mix of the two synthesizers: an EQ (high/low), a reverb, and a limiter.
+    This setup is particularly useful, as some SoundFonts have inconsistent volume levels that can be harsh to the ears. You can also bypass the entire effects chain if you prefer.
+</p>
+<p>
+When unchecked, EQ, Reverb, and Limiter are bypassed.
+The mixer, Total Volume, and the DLS unit reverb bus remain active.
+</p>
+<ul>
+<li><strong>Trim</strong> … EQ global gain, -36.0 .. 0.0 dB</li>
+<li><strong>Bass Gain</strong> … LowShelf at 60 Hz, -6.0 .. +12.0 dB</li>
+<li><strong>Treble Gain</strong> … HighShelf at 5500 Hz, -6.0 .. +12.0 dB</li>
+<li><strong>Reverb Type</strong> … post-sum reverb preset, 0 .. 12 (same numbering as the DLS unit Reverb Type)</li>
+<li><strong>Reverb Mix</strong> … wet/dry, 0.0 .. 100.0 %</li>
+<li><strong>Limiter Boost</strong> … Peak Limiter preGain, 0.0 .. 6.0 dB</li>
+</ul>
+<p>
+Some SoundFonts are extremely loud; Trim and Limiter help keep them usable.
+</p>
+
+<h2>Total Volume and Sound Output</h2>
+<ul>
+<li><strong>Total Volume</strong> … final output level on the 15A curve; left stop is silence</li>
+<li><strong>Sound Output</strong> … playback device; system default or a specific output</li>
+</ul>
+<p>
+Changing the output in macOS Sound or Audio MIDI Setup reinitializes the internal synth engine.
+If a song was playing, STed2 stops it and rewinds to the start.
+</p>
+
+<h2>Tips</h2>
+<ul>
+<li>Double-click a slider or value label to reset that item to its reference value (often 0 dB / dry)</li>
+<li>Changes are written to <code>sted2.cnf</code> (mixer, Total Effect, volume, output device, and related keys)</li>
+</ul>
+
+<p><a href="plus.html">STed2 plus Features</a></p>
+<p><a href="index.html">Back to contents</a></p>
+
+</body>
+</html>

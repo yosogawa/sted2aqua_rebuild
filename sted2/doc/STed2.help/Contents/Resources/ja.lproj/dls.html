@@ -6,28 +6,384 @@
 	<title>DLSシンセについて</title>
 	<meta name="AppleTitle" content="STed2_help">
 </head>
-<body style="font-size:14pt">
+<body>
+<style>
+body {
+  font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN",
+               "Helvetica Neue", Arial, Meiryo, sans-serif;
+  font-size: 14pt;
+}
+</style>
+
 
 <h1>DLSシンセについて</h1>
 
-<p>DLSシンセは Apple macOSに内蔵された DLS (Downloadable Sounds) 形式の音源を再生するためのシンセサイザーです。
-	STed2 plusでは、DLSシンセを利用してMIDIデータを再生することができます。このシンセサイザーは、QuickTime MIDI プレイヤーの流れを汲むもので、
-	デフォルトで組み込まれているGM互換サウンドセットは実績もありバランスの取れたサウンドを再生します</p>
+<p>DLSシンセは macOSに内蔵された DLS (Downloadable Sounds) 形式の音源を再生するためのシンセサイザーです。
+	このシンセサイザーは、QuickTime MIDI プレイヤーと同等のもので
+	デフォルトで組み込まれているGM互換サウンドセットは実績もありバランスの取れたサウンドを再生します。オプションとして、SF2形式のサウンドフォントを利用することが可能です</p>
 </p>
-<h2>サウンドフォント・DLSフォント</h2>
-<p>
 
+<h2>使用方法</h2>
+<p>MIDI port 設定で "Apple DLS Synth" または "Apple DLS Synth 2" を選択すれば使用できます
 </p>
+	<img src="../shrd/MIDIport_DLS.png" width="582" height="208">
+
+<h2>サウンドフォント・DLSフォントの選択</h2>
+<p>SoundFont, FX, Mixer設定で、"DLS 1 Bank","DLS 2 Bank"から、システムにインストールしてある音色バンクファイルを選択してください<br>
+  音色バンクファイルは、収集してきたSF2/DLSファイルを、~/Library/Audio/Sounds/Banks/ に事前にコピーしておいてください
+</p>
+	<img src="../shrd/DLS_BankSelect.png" width="635" height="707">
 
 <h2>STed2の音源定義ファイル</h2>
-<p>
-
+<p>収集してきたバンクファイルが、GM/GS配列なら既存のGM.DEF/SC55.DEFなどを設定しておけば音色パッチリストを流用できるのですが、それ以外の特定音色の楽器を収録したサウンドフォントに対応するために、
+  STed2では、音源定義ファイルの自動生成機能を搭載しました。"SF2から音源定義ファイルを作成"のメニューを選択すると、以下のダイアログが出現します。ここで生成したいSF2ファイルを選択すると、#deffile= フォルダに生成結果を書き出します。
 </p>
+	<img src="def_gen_ja.png" width="660" height="555">
+<p>この音源定義ファイルは、"UNIT SEL"機能でロードした後に、該当トラックでパッチリストを見ながら音色の選択ができるようになります。
+  下図はメロトロン音色専用サウンドフォントをBポートにロードしてスペシャルコントローラーから音色を選択しているところ。
+</p>
+	<img src="../shrd/Mellotron_patch.png" width="768" height="529">
 
-<h2>エフェクトバス(Reverb)</h2>
 
 <h2>MIDI音源としての機能</h2>
-<h2>認識するMIDIメッセージ</h2>
+<p>
+  DLSシンセは一切のシステムエクスクルーシブを受け付けない仕様です。
+  しかし楽曲の曲頭のGMシステムオン/GSリセット/GM2システムオン/XGシステムオンコマンドによる音源リセットを前提とする楽曲があると演奏中の楽器バランスが前曲の設定を継承してよくないので、DLSシンセの外部にリセットコマンドを検出するレイヤーを設けて、
+  そこでDLSシンセが解釈できるコントロールチェンジに翻訳してリセット操作を行うようにしました。またファイルロードの際と Z コマンドによるデバイスリセットも適切に #init_exc= データ列がDEFファイルに設定してあれば機能します。これはSTed2独自の拡張です。見かけ上はリセットコマンド対応のようになるのでインプリメンテーションチャートにはエクスクルーシブ対応という記載にいたしました。</li>
+</p>
+<h3>MIDIインプリメンテーションチャート</h3>
+<p>
+Apple には公式資料がなく、これでは使いづらいので、Apple Developerに公開されている内容や、有志がまとめた内容から類推できる内容を整形したものです。以下の文責はAppleではなくまとめた小川嘉徳にあります。
+断片的な情報は<a href="https://developer.apple.com/documentation/audiotoolbox/kaudiounitsubtype_dlssynth?language=objc">Apple Developer</a>の資料を参照してください。
+</p>
+
+<style>
+  .midi-chart {
+    width: 100%;
+    max-width: 900px;
+    border-collapse: collapse;
+    font-family: sans-serif;
+    font-size: 13px;
+    line-height: 1.4;
+    color: #222;
+  }
+  .midi-chart th,
+  .midi-chart td {
+    border: 1px solid #333;
+    padding: 6px 10px;
+    vertical-align: top;
+  }
+  .midi-chart thead th {
+    background-color: #f0f0f0;
+    text-align: center;
+    font-weight: bold;
+  }
+  .midi-chart thead th:first-child {
+    text-align: left;
+  }
+  .midi-chart td.center {
+    text-align: center;
+    white-space: nowrap;
+  }
+  .midi-chart .indent {
+    padding-left: 1.5em;
+  }
+  .midi-chart-header {
+    max-width: 900px;
+    margin-bottom: 8px;
+    font-family: sans-serif;
+    font-size: 13px;
+  }
+  .midi-chart-footer {
+    max-width: 900px;
+    margin-top: 6px;
+    font-family: sans-serif;
+    font-size: 12px;
+  }
+</style>
+</head>
+<body>
+
+<div class="midi-chart-header">
+  <strong>[Sound Module]</strong> &nbsp; Model: Apple DLS Music Device (DLSMusicDevice) &nbsp; / &nbsp; MIDI Implementation Chart
+</div>
+
+<table class="midi-chart">
+  <thead>
+    <tr>
+      <th style="width: 28%;">Function...<br>(機能)</th>
+      <th style="width: 14%;">Transmitted<br>(送信)</th>
+      <th style="width: 16%;">Recognized<br>(受信)</th>
+      <th style="width: 42%;">Remarks<br>(備考)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <!-- Basic Channel -->
+    <tr>
+      <td>
+        <strong>Basic Channel</strong><br>
+        <span class="indent">Default</span><br>
+        <span class="indent">Changed</span>
+      </td>
+      <td class="center"><br>×<br>×</td>
+      <td class="center"><br>1 - 16<br>×</td>
+      <td>
+        <br>
+        16パートマルチティンバー<br>
+        10chはドラム/パーカッション専用固定
+      </td>
+    </tr>
+
+    <!-- Mode -->
+    <tr>
+      <td>
+        <strong>Mode</strong><br>
+        <span class="indent">Default</span><br>
+        <span class="indent">Messages</span><br>
+        <span class="indent">Altered</span>
+      </td>
+      <td class="center"><br>×<br>×<br>********</td>
+      <td class="center"><br>Mode 3<br>×<br>×</td>
+      <td>
+        <br>
+        Omni Off / Poly<br>
+        <br>
+        <br>
+      </td>
+    </tr>
+
+    <!-- Note Number -->
+    <tr>
+      <td>
+        <strong>Note Number</strong><br>
+        <span class="indent">True Voice</span>
+      </td>
+      <td class="center"><br>×<br>********</td>
+      <td class="center"><br>0 - 127<br>0 - 127</td>
+      <td>
+        <br>
+        実際の発音域は各音色・サウンドバンクに依存
+      </td>
+    </tr>
+
+    <!-- Velocity -->
+    <tr>
+      <td>
+        <strong>Velocity</strong><br>
+        <span class="indent">Note ON</span><br>
+        <span class="indent">Note OFF</span>
+      </td>
+      <td class="center"><br>×<br>×</td>
+      <td class="center"><br>○<br>×</td>
+      <td><br><br></td>
+    </tr>
+
+    <!-- After Touch -->
+    <tr>
+      <td>
+        <strong>After Touch</strong><br>
+        <span class="indent">Key's</span><br>
+        <span class="indent">Ch's</span>
+      </td>
+      <td class="center"><br>×<br>×</td>
+      <td class="center"><br>×<br>○ *1</td>
+      <td>
+        <br>
+        <br>
+        *1: サウンドバンク (.sf2/.dls) のモジュレータ定義に依存
+      </td>
+    </tr>
+
+    <!-- Pitch Bend -->
+    <tr>
+      <td><strong>Pitch Bend</strong></td>
+      <td class="center">×</td>
+      <td class="center">○</td>
+      <td>初期設定 ±2半音（RPN #0 で変更可能）</td>
+    </tr>
+
+    <!-- Control Change -->
+    <tr>
+      <td>
+        <strong>Control Change</strong><br>
+        <span class="indent">0, 32</span><br>
+        <span class="indent">1</span><br>
+        <span class="indent">6, 38</span><br>
+        <span class="indent">7</span><br>
+        <span class="indent">10</span><br>
+        <span class="indent">11</span><br>
+        <span class="indent">64</span><br>
+        <span class="indent">71 - 74</span><br>
+        <span class="indent">91</span><br>
+        <span class="indent">93</span><br>
+        <span class="indent">100, 101</span>
+      </td>
+      <td class="center">
+        <br>×<br>×<br>×<br>×<br>×<br>×<br>×<br>×<br>×<br>×<br>×
+      </td>
+      <td class="center">
+        <br>○ *1<br>○<br>○<br>○<br>○<br>○<br>○<br>○ *1<br>○<br>× *2<br>○
+      </td>
+      <td>
+        <br>
+        Bank Select（*1: 外部サウンドバンク使用時）<br>
+        Modulation<br>
+        Data Entry (MSB / LSB)<br>
+        Main Volume<br>
+        Pan<br>
+        Expression<br>
+        Hold 1 (Sustain)<br>
+        Sound Controller（*1: 音源側の設定に依存）<br>
+        Reverb Send Level（内蔵リバーブ送り量）<br>
+        Chorus Send Level（*2: コーラス非搭載のため無効）<br>
+        RPN (LSB / MSB)
+      </td>
+    </tr>
+
+    <!-- Prog Change -->
+    <tr>
+      <td>
+        <strong>Prog Change</strong><br>
+        <span class="indent">True #</span>
+      </td>
+      <td class="center"><br>×<br>********</td>
+      <td class="center"><br>○ (0 - 127)<br>0 - 127</td>
+      <td>
+        <br>
+        GM1配列 (1 - 128) に対応
+      </td>
+    </tr>
+
+    <!-- System Exclusive -->
+    <tr>
+      <td><strong>System Exclusive</strong></td>
+      <td class="center">×</td>
+      <td class="center">○ *3</td>
+      <td>*3: GM System On 等の基本リセットメッセージに対応</td>
+    </tr>
+
+    <!-- Common -->
+    <tr>
+      <td>
+        <strong>Common</strong><br>
+        <span class="indent">Song Pos</span><br>
+        <span class="indent">Song Sel</span><br>
+        <span class="indent">Tune</span>
+      </td>
+      <td class="center"><br>×<br>×<br>×</td>
+      <td class="center"><br>×<br>×<br>×</td>
+      <td><br><br><br></td>
+    </tr>
+
+    <!-- System Real Time -->
+    <tr>
+      <td>
+        <strong>System Real Time</strong><br>
+        <span class="indent">Clock</span><br>
+        <span class="indent">Commands</span>
+      </td>
+      <td class="center"><br>×<br>×</td>
+      <td class="center"><br>×<br>×</td>
+      <td><br><br></td>
+    </tr>
+
+    <!-- Aux Messages -->
+    <tr>
+      <td>
+        <strong>Aux Messages</strong><br>
+        <span class="indent">All Sound Off</span><br>
+        <span class="indent">Reset All Cntrls</span><br>
+        <span class="indent">Local ON/OFF</span><br>
+        <span class="indent">All Notes OFF</span><br>
+        <span class="indent">Active Sense</span><br>
+        <span class="indent">Reset</span>
+      </td>
+      <td class="center"><br>×<br>×<br>×<br>×<br>×<br>×</td>
+      <td class="center"><br>○ (120)<br>○ (121)<br>×<br>○ (123)<br>×<br>×</td>
+      <td><br><br><br><br><br><br></td>
+    </tr>
+
+    <!-- Notes -->
+    <tr>
+      <td><strong>Notes</strong></td>
+      <td colspan="3">
+        ※本音源は macOS 標準内蔵の Apple DLS Music Device を使用しており、General MIDI Level 1 (GM1) に準拠します。<br>
+        ※*1 の項目および発音特性は、読み込むサウンドバンク（標準DLS または外部 SoundFont .sf2）の内部定義によって挙動が異なります。
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="midi-chart-footer">
+  Mode 1: OMNI ON, POLY &nbsp;&nbsp; Mode 2: OMNI ON, MONO &nbsp;&nbsp; ○: Yes<br>
+  Mode 3: OMNI OFF, POLY &nbsp;&nbsp; Mode 4: OMNI OFF, MONO &nbsp;&nbsp; ×: No
+</div>
+
+<h3>Apple DLS Music Device デフォルトバンク"Built-in(GM)"に搭載の内蔵ドラムキット一覧</h3>
+
+<div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; max-width: 800px; margin: 20px auto; overflow-x: auto;">
+  <table style="width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.5; color: #333333; background-color: #ffffff; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08); border-radius: 6px; overflow: hidden;">
+    <thead>
+      <tr style="background-color: #2c3e50; color: #ffffff;">
+        <th style="padding: 12px 15px; border: 1px solid #e0e0e0; text-align: center; width: 110px; font-weight: 600; white-space: nowrap;">PC (0始まり)</th>
+        <th style="padding: 12px 15px; border: 1px solid #e0e0e0; text-align: left; font-weight: 600; white-space: nowrap;">キット名</th>
+        <th style="padding: 12px 15px; border: 1px solid #e0e0e0; text-align: left; font-weight: 600; white-space: nowrap;">特徴・用途</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr style="background-color: #ffffff;">
+        <td style="padding: 12px 15px; border: 1px solid #e0e0e0; text-align: center; width: 110px;">0</td>
+        <td style="padding: 12px 15px; border: 1px solid #e0e0e0; text-align: left; font-weight: 600; color: #1a252f; white-space: nowrap;">Standard Kit</td>
+        <td style="padding: 12px 15px; border: 1px solid #e0e0e0; text-align: left;">GM1標準のオールラウンドな生ドラムキット（デフォルト）</td>
+      </tr>
+      <tr style="background-color: #f8f9fa;">
+        <td style="padding: 12px 15px; border: 1px solid #e0e0e0; text-align: center; width: 110px;">8</td>
+        <td style="padding: 12px 15px; border: 1px solid #e0e0e0; text-align: left; font-weight: 600; color: #1a252f; white-space: nowrap;">Room Kit</td>
+        <td style="padding: 12px 15px; border: 1px solid #e0e0e0; text-align: left;">部屋のアンビエンス（残響感）を強調した生ドラムキット</td>
+      </tr>
+      <tr style="background-color: #ffffff;">
+        <td style="padding: 12px 15px; border: 1px solid #e0e0e0; text-align: center; width: 110px;">16</td>
+        <td style="padding: 12px 15px; border: 1px solid #e0e0e0; text-align: left; font-weight: 600; color: #1a252f; white-space: nowrap;">Power Kit</td>
+        <td style="padding: 12px 15px; border: 1px solid #e0e0e0; text-align: left;">ロックやポップス向けの、アタックが強く重厚なドラムキット</td>
+      </tr>
+      <tr style="background-color: #f8f9fa;">
+        <td style="padding: 12px 15px; border: 1px solid #e0e0e0; text-align: center; width: 110px;">24</td>
+        <td style="padding: 12px 15px; border: 1px solid #e0e0e0; text-align: left; font-weight: 600; color: #1a252f; white-space: nowrap;">Electronic Kit</td>
+        <td style="padding: 12px 15px; border: 1px solid #e0e0e0; text-align: left;">シンセドラムや初期の電子ドラム（Simmonsなど）を模したキット</td>
+      </tr>
+      <tr style="background-color: #ffffff;">
+        <td style="padding: 12px 15px; border: 1px solid #e0e0e0; text-align: center; width: 110px;">25</td>
+        <td style="padding: 12px 15px; border: 1px solid #e0e0e0; text-align: left; font-weight: 600; color: #1a252f; white-space: nowrap;">TR-808 Kit</td>
+        <td style="padding: 12px 15px; border: 1px solid #e0e0e0; text-align: left;">Roland TR-808（アナログリズムマシン）のサウンドを再現したキット</td>
+      </tr>
+      <tr style="background-color: #f8f9fa;">
+        <td style="padding: 12px 15px; border: 1px solid #e0e0e0; text-align: center; width: 110px;">32</td>
+        <td style="padding: 12px 15px; border: 1px solid #e0e0e0; text-align: left; font-weight: 600; color: #1a252f; white-space: nowrap;">Jazz Kit</td>
+        <td style="padding: 12px 15px; border: 1px solid #e0e0e0; text-align: left;">ジャズやアコースティック向けの、タイトで軽めな生ドラムキット</td>
+      </tr>
+      <tr style="background-color: #ffffff;">
+        <td style="padding: 12px 15px; border: 1px solid #e0e0e0; text-align: center; width: 110px;">40</td>
+        <td style="padding: 12px 15px; border: 1px solid #e0e0e0; text-align: left; font-weight: 600; color: #1a252f; white-space: nowrap;">Brush Kit</td>
+        <td style="padding: 12px 15px; border: 1px solid #e0e0e0; text-align: left;">スネアにブラシ奏法（スウィープやタップ）を取り入れたキット</td>
+      </tr>
+      <tr style="background-color: #f8f9fa;">
+        <td style="padding: 12px 15px; border: 1px solid #e0e0e0; text-align: center; width: 110px;">48</td>
+        <td style="padding: 12px 15px; border: 1px solid #e0e0e0; text-align: left; font-weight: 600; color: #1a252f; white-space: nowrap;">Orchestra Kit</td>
+        <td style="padding: 12px 15px; border: 1px solid #e0e0e0; text-align: left;">ティンパニやコンサートバスドラム、銅鑼などオーケストラ打楽器中心のキット</td>
+      </tr>
+      <tr style="background-color: #ffffff;">
+        <td style="padding: 12px 15px; border: 1px solid #e0e0e0; text-align: center; width: 110px;">56</td>
+        <td style="padding: 12px 15px; border: 1px solid #e0e0e0; text-align: left; font-weight: 600; color: #1a252f; white-space: nowrap;">SFX Kit</td>
+        <td style="padding: 12px 15px; border: 1px solid #e0e0e0; text-align: left;">効果音（銃声、ドアの音、笑い声、スクラッチなど）を集めた特殊キット</td>
+      </tr>
+      <tr style="background-color: #f8f9fa;">
+        <td style="padding: 12px 15px; border: 1px solid #e0e0e0; text-align: center; width: 110px;">127</td>
+        <td style="padding: 12px 15px; border: 1px solid #e0e0e0; text-align: left; font-weight: 600; color: #1a252f; white-space: nowrap;">CM-64/32L Kit</td>
+        <td style="padding: 12px 15px; border: 1px solid #e0e0e0; text-align: left;">往年の名機 Roland CM-64 / MT-32 のドラム配列互換キット（※環境やOSバージョンにより搭載状況が異なる場合があります）</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
 
 
 <p><a href="plus.html">STed2 plus 独自の機能</a></p>

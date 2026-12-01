@@ -6,11 +6,1038 @@
 	<title>About the AMY Synth</title>
 	<meta name="AppleTitle" content="STed2_help">
 </head>
-<body style="font-size:14pt">
+<body>
+<style>
+body {
+  font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN",
+               "Helvetica Neue", Arial, Meiryo, sans-serif;
+  font-size: 14pt;
+}
+</style>
 
 <h1>About the AMY Synth</h1>
+<p>As a second synthesizer option, we have integrated the open-source <a href="https://github.com/shorepine/amy">AMY synthesizer</a>, which can be loaded in place of one of the two available DLS synth instances.
+    It includes presets compatible with the DX7, as well as virtual-analog presets modeled after the JUNO-6/106. Given its multi-timbral capabilities, it has the potential to serve as a substitute for units like the TX816 or MKS-7; however, because it is an open-source project that is still maturing—and due to some unique quirks in its system integration—support is currently limited to preset selection. We plan to expand this functionality in the future.</p>
 
-<p>The text on this page will be filled in later.</p>
+<h2>How to Use</h2>
+<p>You can use it by selecting "AMY Synthesizer" in the MIDI port settings.
+</p>
+	<img src="../shrd/MIDIport_AMY.png" width="582" height="208">
+
+
+<h2>STed2 sound definition file</h2>
+<p>
+Please use the AMY.DEF file located in the DEFFILE directory. After selecting a bank, you can access the JUNO or DX7 presets by calling up the tone list via the special controller.
+</p>
+
+<h2>JUNO patch list</h2>
+
+<!-- AMY patch list from amy.def. Numbers are STed2 list 1-128. MIDI program = number - 1. -->
+<style>
+table.amy-patches {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+  margin: 0 0 1.5em 0;
+}
+table.amy-patches th,
+table.amy-patches td {
+  border: 1px solid #111;
+  padding: 4px 8px;
+  vertical-align: top;
+}
+table.amy-patches th {
+  background: #f7f7f7;
+  text-align: center;
+}
+table.amy-patches td.num {
+  text-align: right;
+  width: 3em;
+  white-space: nowrap;
+}
+</style>
+
+<h3>bank 0（Juno、patch 0-127, BANK MSB CC#0 = 0, BANK LSB CC#32 = 0）</h3>
+	<img src="../shrd/AMY_JUNO.png" width="572" height="395"><br>
+<table class="amy-patches">
+  <thead>
+    <tr>
+      <th>num</th><th>prog</th>
+      <th>num</th><th>prog</th>
+      <th>num</th><th>prog</th>
+      <th>num</th><th>prog</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td class="num">1</td><td>Brass Set 1</td>
+      <td class="num">2</td><td>Brass Swell</td>
+      <td class="num">3</td><td>Trumpet</td>
+      <td class="num">4</td><td>Flutes</td>
+    </tr>
+    <tr>
+      <td class="num">5</td><td>Moving Strings</td>
+      <td class="num">6</td><td>Brass &amp; String</td>
+      <td class="num">7</td><td>Choir</td>
+      <td class="num">8</td><td>Piano I</td>
+    </tr>
+    <tr>
+      <td class="num">9</td><td>Organ I</td>
+      <td class="num">10</td><td>Organ II</td>
+      <td class="num">11</td><td>Combo Organ</td>
+      <td class="num">12</td><td>Calliope</td>
+    </tr>
+    <tr>
+      <td class="num">13</td><td>Donald Pluck</td>
+      <td class="num">14</td><td>Celeste*</td>
+      <td class="num">15</td><td>Elect Piano I</td>
+      <td class="num">16</td><td>Elect Piano II</td>
+    </tr>
+    <tr>
+      <td class="num">17</td><td>Clock Chimes*</td>
+      <td class="num">18</td><td>Steel Drums</td>
+      <td class="num">19</td><td>Xylophone</td>
+      <td class="num">20</td><td>Brass III</td>
+    </tr>
+    <tr>
+      <td class="num">21</td><td>Fanfare</td>
+      <td class="num">22</td><td>String III</td>
+      <td class="num">23</td><td>Pizzicato</td>
+      <td class="num">24</td><td>High Strings</td>
+    </tr>
+    <tr>
+      <td class="num">25</td><td>Bass clarinet</td>
+      <td class="num">26</td><td>English Horn</td>
+      <td class="num">27</td><td>Brass Ensemble</td>
+      <td class="num">28</td><td>Guitar</td>
+    </tr>
+    <tr>
+      <td class="num">29</td><td>Koto</td>
+      <td class="num">30</td><td>Dark Pluck</td>
+      <td class="num">31</td><td>Funky I</td>
+      <td class="num">32</td><td>Synth Bass I</td>
+    </tr>
+    <tr>
+      <td class="num">33</td><td>Lead I</td>
+      <td class="num">34</td><td>Lead II</td>
+      <td class="num">35</td><td>Lead III</td>
+      <td class="num">36</td><td>Funky II</td>
+    </tr>
+    <tr>
+      <td class="num">37</td><td>Synth Bass II</td>
+      <td class="num">38</td><td>Funky III</td>
+      <td class="num">39</td><td>Thud Wah</td>
+      <td class="num">40</td><td>Going Up</td>
+    </tr>
+    <tr>
+      <td class="num">41</td><td>Piano II</td>
+      <td class="num">42</td><td>Clav</td>
+      <td class="num">43</td><td>Frontier Organ</td>
+      <td class="num">44</td><td>Snare Drum</td>
+    </tr>
+    <tr>
+      <td class="num">45</td><td>Tom Toms</td>
+      <td class="num">46</td><td>Timpani</td>
+      <td class="num">47</td><td>Shaker</td>
+      <td class="num">48</td><td>Synth Pad</td>
+    </tr>
+    <tr>
+      <td class="num">49</td><td>Sweep I</td>
+      <td class="num">50</td><td>Pluck Sweep</td>
+      <td class="num">51</td><td>Repeater</td>
+      <td class="num">52</td><td>Sweep II</td>
+    </tr>
+    <tr>
+      <td class="num">53</td><td>Pluck Bell</td>
+      <td class="num">54</td><td>Dark Syn Piano</td>
+      <td class="num">55</td><td>Sustainer</td>
+      <td class="num">56</td><td>Wah Release</td>
+    </tr>
+    <tr>
+      <td class="num">57</td><td>Gong</td>
+      <td class="num">58</td><td>Resonance Funk</td>
+      <td class="num">59</td><td>Drum Booms*</td>
+      <td class="num">60</td><td>Dust Storm</td>
+    </tr>
+    <tr>
+      <td class="num">61</td><td>Rocket Men</td>
+      <td class="num">62</td><td>Hand Claps</td>
+      <td class="num">63</td><td>FX Sweep</td>
+      <td class="num">64</td><td>Caverns</td>
+    </tr>
+    <tr>
+      <td class="num">65</td><td>Strings</td>
+      <td class="num">66</td><td>Violin</td>
+      <td class="num">67</td><td>Chorus Vibes</td>
+      <td class="num">68</td><td>Organ 1</td>
+    </tr>
+    <tr>
+      <td class="num">69</td><td>Harpsichord 1</td>
+      <td class="num">70</td><td>Recorder</td>
+      <td class="num">71</td><td>Perc. Pluck</td>
+      <td class="num">72</td><td>Noise Sweep</td>
+    </tr>
+    <tr>
+      <td class="num">73</td><td>Space Chimes</td>
+      <td class="num">74</td><td>Nylon Guitar</td>
+      <td class="num">75</td><td>Orchestral Pad</td>
+      <td class="num">76</td><td>Bright Pluck</td>
+    </tr>
+    <tr>
+      <td class="num">77</td><td>Organ Bell</td>
+      <td class="num">78</td><td>Accordion</td>
+      <td class="num">79</td><td>FX Rise 1</td>
+      <td class="num">80</td><td>FX Rise 2</td>
+    </tr>
+    <tr>
+      <td class="num">81</td><td>Brass</td>
+      <td class="num">82</td><td>Helicopter</td>
+      <td class="num">83</td><td>Lute</td>
+      <td class="num">84</td><td>Chorus Funk</td>
+    </tr>
+    <tr>
+      <td class="num">85</td><td>Tomita</td>
+      <td class="num">86</td><td>FX Sweep 1</td>
+      <td class="num">87</td><td>Sharp Reed</td>
+      <td class="num">88</td><td>Bass Pluck</td>
+    </tr>
+    <tr>
+      <td class="num">89</td><td>Resonant Rise</td>
+      <td class="num">90</td><td>Harpsichord 2</td>
+      <td class="num">91</td><td>Dark Ensemble</td>
+      <td class="num">92</td><td>Contact Wah</td>
+    </tr>
+    <tr>
+      <td class="num">93</td><td>Noise Sweep 2</td>
+      <td class="num">94</td><td>Glassy Wah</td>
+      <td class="num">95</td><td>Phase Ensemble</td>
+      <td class="num">96</td><td>Chorused Bell</td>
+    </tr>
+    <tr>
+      <td class="num">97</td><td>Clav</td>
+      <td class="num">98</td><td>Organ 2</td>
+      <td class="num">99</td><td>Bassoon</td>
+      <td class="num">100</td><td>AR Noise Sweep</td>
+    </tr>
+    <tr>
+      <td class="num">101</td><td>Brass Ensemble</td>
+      <td class="num">102</td><td>Ethereal</td>
+      <td class="num">103</td><td>Chorus Bell 2</td>
+      <td class="num">104</td><td>Blizzard</td>
+    </tr>
+    <tr>
+      <td class="num">105</td><td>EPiano Tremolo</td>
+      <td class="num">106</td><td>Clarinet</td>
+      <td class="num">107</td><td>Thunder</td>
+      <td class="num">108</td><td>Reedy Organ</td>
+    </tr>
+    <tr>
+      <td class="num">109</td><td>Flute / Horn</td>
+      <td class="num">110</td><td>Toy Rhodes</td>
+      <td class="num">111</td><td>Surf's Up</td>
+      <td class="num">112</td><td>OW Bass</td>
+    </tr>
+    <tr>
+      <td class="num">113</td><td>Piccolo</td>
+      <td class="num">114</td><td>Melodic Taps</td>
+      <td class="num">115</td><td>Meow Brass</td>
+      <td class="num">116</td><td>Violin (high)</td>
+    </tr>
+    <tr>
+      <td class="num">117</td><td>High Bells</td>
+      <td class="num">118</td><td>Rolling Wah</td>
+      <td class="num">119</td><td>Ping Bell</td>
+      <td class="num">120</td><td>Brassy Organ</td>
+    </tr>
+    <tr>
+      <td class="num">121</td><td>Low Dark Strs</td>
+      <td class="num">122</td><td>Piccolo Tpt</td>
+      <td class="num">123</td><td>Cello</td>
+      <td class="num">124</td><td>High Strings</td>
+    </tr>
+    <tr>
+      <td class="num">125</td><td>Rocket Men</td>
+      <td class="num">126</td><td>Forbid Planet</td>
+      <td class="num">127</td><td>Froggy</td>
+      <td class="num">128</td><td>Owgan</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>DX7 patch list</h2>
+<h3>bank 1（DX7、patch 128-255, BANK MSB CC#0 = 1, BANK LSB CC#32 = 0）</h3>
+	<img src="../shrd/AMY_DX7.png" width="572" height="395"><br>
+
+<table class="amy-patches">
+  <thead>
+    <tr>
+      <th>num</th><th>prog</th>
+      <th>num</th><th>prog</th>
+      <th>num</th><th>prog</th>
+      <th>num</th><th>prog</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td class="num">1</td><td>BRASS 1</td>
+      <td class="num">2</td><td>BRASS 2</td>
+      <td class="num">3</td><td>BRASS 3</td>
+      <td class="num">4</td><td>STRINGS 1</td>
+    </tr>
+    <tr>
+      <td class="num">5</td><td>STRINGS 2</td>
+      <td class="num">6</td><td>STRINGS 3</td>
+      <td class="num">7</td><td>ORCHESTRA</td>
+      <td class="num">8</td><td>PIANO 1</td>
+    </tr>
+    <tr>
+      <td class="num">9</td><td>PIANO 2</td>
+      <td class="num">10</td><td>PIANO 3</td>
+      <td class="num">11</td><td>E.PIANO 1</td>
+      <td class="num">12</td><td>GUITAR 1</td>
+    </tr>
+    <tr>
+      <td class="num">13</td><td>GUITAR 2</td>
+      <td class="num">14</td><td>SYN-LEAD 1</td>
+      <td class="num">15</td><td>BASS 1</td>
+      <td class="num">16</td><td>BASS 2</td>
+    </tr>
+    <tr>
+      <td class="num">17</td><td>E.ORGAN 1</td>
+      <td class="num">18</td><td>PIPES 1</td>
+      <td class="num">19</td><td>HARPSICH 1</td>
+      <td class="num">20</td><td>CLAV 1</td>
+    </tr>
+    <tr>
+      <td class="num">21</td><td>VIBE 1</td>
+      <td class="num">22</td><td>MARIMBA</td>
+      <td class="num">23</td><td>KOTO</td>
+      <td class="num">24</td><td>FLUTE 1</td>
+    </tr>
+    <tr>
+      <td class="num">25</td><td>ORCH-CHIME</td>
+      <td class="num">26</td><td>TUB BELLS</td>
+      <td class="num">27</td><td>STEEL DRUM</td>
+      <td class="num">28</td><td>TIMPANI</td>
+    </tr>
+    <tr>
+      <td class="num">29</td><td>REFS WHISL</td>
+      <td class="num">30</td><td>VOICE 1</td>
+      <td class="num">31</td><td>TRAIN</td>
+      <td class="num">32</td><td>TAKE OFF</td>
+    </tr>
+    <tr>
+      <td class="num">33</td><td>PIANO 4</td>
+      <td class="num">34</td><td>PIANO 5</td>
+      <td class="num">35</td><td>E.PIANO 2</td>
+      <td class="num">36</td><td>E.PIANO 3</td>
+    </tr>
+    <tr>
+      <td class="num">37</td><td>E.PIANO 4</td>
+      <td class="num">38</td><td>PIANO 5THS</td>
+      <td class="num">39</td><td>CELESTE</td>
+      <td class="num">40</td><td>TOY PIANO</td>
+    </tr>
+    <tr>
+      <td class="num">41</td><td>HARPSICH 2</td>
+      <td class="num">42</td><td>HARPSICH 3</td>
+      <td class="num">43</td><td>CLAV 2</td>
+      <td class="num">44</td><td>CLAV 3</td>
+    </tr>
+    <tr>
+      <td class="num">45</td><td>E.ORGAN 2</td>
+      <td class="num">46</td><td>E.ORGAN 3</td>
+      <td class="num">47</td><td>E.ORGAN 4</td>
+      <td class="num">48</td><td>E.ORGAN 5</td>
+    </tr>
+    <tr>
+      <td class="num">49</td><td>PIPES 2</td>
+      <td class="num">50</td><td>PIPES 3</td>
+      <td class="num">51</td><td>PIPES 4</td>
+      <td class="num">52</td><td>CALIOPE</td>
+    </tr>
+    <tr>
+      <td class="num">53</td><td>ACCORDION</td>
+      <td class="num">54</td><td>SITAR</td>
+      <td class="num">55</td><td>GUITAR 3</td>
+      <td class="num">56</td><td>GUITAR 4</td>
+    </tr>
+    <tr>
+      <td class="num">57</td><td>GUITAR 5</td>
+      <td class="num">58</td><td>GUITAR 6</td>
+      <td class="num">59</td><td>LUTE</td>
+      <td class="num">60</td><td>BANJO</td>
+    </tr>
+    <tr>
+      <td class="num">61</td><td>HARP 1</td>
+      <td class="num">62</td><td>HARP 2</td>
+      <td class="num">63</td><td>BASS 3</td>
+      <td class="num">64</td><td>BASS 4</td>
+    </tr>
+    <tr>
+      <td class="num">65</td><td>PICCOLO</td>
+      <td class="num">66</td><td>FLUTE 2</td>
+      <td class="num">67</td><td>OBOE</td>
+      <td class="num">68</td><td>CLARINET</td>
+    </tr>
+    <tr>
+      <td class="num">69</td><td>SAX BC</td>
+      <td class="num">70</td><td>BASSOON</td>
+      <td class="num">71</td><td>STRINGS 4</td>
+      <td class="num">72</td><td>STRINGS 5</td>
+    </tr>
+    <tr>
+      <td class="num">73</td><td>STRINGS 6</td>
+      <td class="num">74</td><td>STRINGS 7</td>
+      <td class="num">75</td><td>STRINGS 8</td>
+      <td class="num">76</td><td>BRASS 4</td>
+    </tr>
+    <tr>
+      <td class="num">77</td><td>BRASS 5</td>
+      <td class="num">78</td><td>BRASS 6 BC</td>
+      <td class="num">79</td><td>BRASS 7</td>
+      <td class="num">80</td><td>BRASS 8</td>
+    </tr>
+    <tr>
+      <td class="num">81</td><td>RECORDER</td>
+      <td class="num">82</td><td>HARMONICA1</td>
+      <td class="num">83</td><td>HRMNCA2 BC</td>
+      <td class="num">84</td><td>VOICE 2</td>
+    </tr>
+    <tr>
+      <td class="num">85</td><td>VOICE 3</td>
+      <td class="num">86</td><td>GLOKENSPL</td>
+      <td class="num">87</td><td>VIBE 2</td>
+      <td class="num">88</td><td>XYLOPHONE</td>
+    </tr>
+    <tr>
+      <td class="num">89</td><td>CHIMES</td>
+      <td class="num">90</td><td>GONG 1</td>
+      <td class="num">91</td><td>GONG 2</td>
+      <td class="num">92</td><td>BELLS</td>
+    </tr>
+    <tr>
+      <td class="num">93</td><td>COW BELL</td>
+      <td class="num">94</td><td>BLOCK</td>
+      <td class="num">95</td><td>FLEXATONE</td>
+      <td class="num">96</td><td>LOG DRUM</td>
+    </tr>
+    <tr>
+      <td class="num">97</td><td>SYN-LEAD 2</td>
+      <td class="num">98</td><td>SYN-LEAD 3</td>
+      <td class="num">99</td><td>SYN-LEAD 4</td>
+      <td class="num">100</td><td>SYN-LEAD 5</td>
+    </tr>
+    <tr>
+      <td class="num">101</td><td>SYN-CLAV 1</td>
+      <td class="num">102</td><td>SYN-CLAV 2</td>
+      <td class="num">103</td><td>SYN-CLAV 3</td>
+      <td class="num">104</td><td>SYN-PIANO</td>
+    </tr>
+    <tr>
+      <td class="num">105</td><td>SYNBRASS 1</td>
+      <td class="num">106</td><td>SYNBRASS 2</td>
+      <td class="num">107</td><td>SYNORGAN 1</td>
+      <td class="num">108</td><td>SYNORGAN 2</td>
+    </tr>
+    <tr>
+      <td class="num">109</td><td>SYN-VOX</td>
+      <td class="num">110</td><td>SYN-ORCH</td>
+      <td class="num">111</td><td>SYN-BASS 1</td>
+      <td class="num">112</td><td>SYN-BASS 2</td>
+    </tr>
+    <tr>
+      <td class="num">113</td><td>HARP-FLUTE</td>
+      <td class="num">114</td><td>BELL-FLUTE</td>
+      <td class="num">115</td><td>E.P-BRS BC</td>
+      <td class="num">116</td><td>T.BL-EXPA</td>
+    </tr>
+    <tr>
+      <td class="num">117</td><td>CHIME-STRG</td>
+      <td class="num">118</td><td>B.DRM-SNAR</td>
+      <td class="num">119</td><td>SHIMMER</td>
+      <td class="num">120</td><td>EVOLUTION</td>
+    </tr>
+    <tr>
+      <td class="num">121</td><td>WATER GDN</td>
+      <td class="num">122</td><td>WASP STING</td>
+      <td class="num">123</td><td>LASER GUN</td>
+      <td class="num">124</td><td>DESCENT</td>
+    </tr>
+    <tr>
+      <td class="num">125</td><td>OCTAVE WAR</td>
+      <td class="num">126</td><td>GRAND PRIX</td>
+      <td class="num">127</td><td>ST.HELENS</td>
+      <td class="num">128</td><td>EXPLOSION</td>
+    </tr>
+  </tbody>
+</table>
+
+
+<h3>AMY MIDI Implementation Chart</h3>
+
+<style>
+  body {
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    color: #111111;
+    background-color: #ffffff;
+    line-height: 1.45;
+    margin: 0;
+    padding: 32px 20px;
+  }
+
+  .chart-wrapper {
+    max-width: 860px;
+    margin: 0 auto;
+  }
+
+  /* MMA Official Chart Outer Border */
+  table.mma-chart {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.85rem;
+    border: 2px solid #111111;
+  }
+
+  /* Header Metadata Row */
+  table.mma-chart tr.chart-meta td {
+    border-bottom: 2px solid #111111;
+    padding: 8px 12px;
+    background-color: #ffffff;
+  }
+
+  .chart-title {
+    font-size: 1.15rem;
+    font-weight: bold;
+    letter-spacing: 0.04em;
+  }
+
+  .chart-meta-right {
+    text-align: right;
+    font-size: 0.82rem;
+  }
+
+  /* Column Headers */
+  table.mma-chart thead th {
+    border-bottom: 2px solid #111111;
+    border-right: 1px solid #111111;
+    padding: 6px 8px;
+    font-weight: bold;
+    text-align: center;
+    background-color: #f7f7f7;
+  }
+
+  table.mma-chart thead th.col-func {
+    width: 30%;
+    text-align: left;
+    padding-left: 12px;
+  }
+
+  table.mma-chart thead th.col-tx,
+  table.mma-chart thead th.col-rx {
+    width: 13%;
+  }
+
+  table.mma-chart thead th.col-rem {
+    width: 44%;
+    text-align: left;
+    padding-left: 12px;
+    border-right: none;
+  }
+
+  /* Body Cells (MMA Standard: horizontal lines only between major categories) */
+  table.mma-chart tbody td {
+    border-right: 1px solid #111111;
+    padding: 3px 10px;
+    vertical-align: top;
+  }
+
+  table.mma-chart tbody td:last-child {
+    border-right: none;
+  }
+
+  /* Category Dividers */
+  table.mma-chart tbody tr.cat-end td {
+    border-bottom: 1px solid #111111;
+    padding-bottom: 6px;
+  }
+
+  table.mma-chart tbody tr.cat-start td {
+    padding-top: 6px;
+  }
+
+  /* Function Name Layout */
+  .func-row {
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .func-label {
+    font-weight: bold;
+  }
+
+  .func-sub {
+    text-align: right;
+    padding-left: 12px;
+  }
+
+  .func-indent {
+    padding-left: 18px;
+  }
+
+  /* Status (o / x) */
+  td.st {
+    text-align: center;
+    font-family: "Courier New", Courier, monospace;
+    font-weight: bold;
+    font-size: 0.92rem;
+  }
+
+  /* Remarks Highlight */
+  .rem-seal {
+    display: inline-block;
+    font-weight: bold;
+    border: 1px solid #222222;
+    padding: 0 5px;
+    font-size: 0.78rem;
+    margin-bottom: 2px;
+    background-color: #f4f4f4;
+  }
+
+  .rem-note {
+    font-size: 0.81rem;
+    color: #222222;
+  }
+
+  /* Footer Legend */
+  table.mma-chart tfoot td {
+    border-top: 2px solid #111111;
+    padding: 7px 12px;
+    font-size: 0.81rem;
+    background-color: #f9f9f9;
+  }
+
+  .legend-grid {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  @media print {
+    body {
+      padding: 0;
+      font-size: 9.5pt;
+    }
+    .chart-wrapper {
+      max-width: 100%;
+    }
+    table.mma-chart {
+      page-break-inside: avoid;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="chart-wrapper">
+
+  <table class="mma-chart">
+    <thead>
+      <!-- MMA Official Title & Metadata Row -->
+      <tr class="chart-meta">
+        <td colspan="2">
+          <div class="chart-title">MIDI Implementation Chart</div>
+          <div>[ Built-in Synthesizer : AMY ]</div>
+        </td>
+        <td colspan="2" class="chart-meta-right">
+          <div><strong>Model:</strong> STed2 plus</div>
+          <div><strong>Version:</strong> 1.0 (Initial Release)</div>
+        </td>
+      </tr>
+      <!-- Column Headers -->
+      <tr>
+        <th class="col-func">Function...</th>
+        <th class="col-tx">Transmitted</th>
+        <th class="col-rx">Recognized</th>
+        <th class="col-rem">Remarks</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <!-- Basic Channel -->
+      <tr class="cat-start">
+        <td>
+          <div class="func-row">
+            <span class="func-label">Basic Channel</span>
+            <span class="func-sub">Default</span>
+          </div>
+        </td>
+        <td class="st">x</td>
+        <td class="st">1 - 16</td>
+        <td>Corresponds to MIDI channels sent from STed2 tracks</td>
+      </tr>
+      <tr class="cat-end">
+        <td>
+          <div class="func-row">
+            <span></span>
+            <span class="func-sub">Changed</span>
+          </div>
+        </td>
+        <td class="st">x</td>
+        <td class="st">1 - 16</td>
+        <td></td>
+      </tr>
+
+      <!-- Mode -->
+      <tr class="cat-start">
+        <td>
+          <div class="func-row">
+            <span class="func-label">Mode</span>
+            <span class="func-sub">Default</span>
+          </div>
+        </td>
+        <td class="st">x</td>
+        <td class="st">Mode 3</td>
+        <td>OMNI OFF, POLY</td>
+      </tr>
+      <tr>
+        <td>
+          <div class="func-row">
+            <span></span>
+            <span class="func-sub">Messages</span>
+          </div>
+        </td>
+        <td class="st">x</td>
+        <td class="st">x</td>
+        <td></td>
+      </tr>
+      <tr class="cat-end">
+        <td>
+          <div class="func-row">
+            <span></span>
+            <span class="func-sub">Altered</span>
+          </div>
+        </td>
+        <td class="st">********</td>
+        <td class="st">x</td>
+        <td></td>
+      </tr>
+
+      <!-- Note Number -->
+      <tr class="cat-start">
+        <td><span class="func-label">Note Number</span></td>
+        <td class="st">x</td>
+        <td class="st">0 - 127</td>
+        <td></td>
+      </tr>
+      <tr class="cat-end">
+        <td>
+          <div class="func-row">
+            <span></span>
+            <span class="func-sub">True Voice</span>
+          </div>
+        </td>
+        <td class="st">********</td>
+        <td class="st">0 - 127</td>
+        <td>Sounding range depends on the selected patch</td>
+      </tr>
+
+      <!-- Velocity -->
+      <tr class="cat-start">
+        <td>
+          <div class="func-row">
+            <span class="func-label">Velocity</span>
+            <span class="func-sub">Note ON</span>
+          </div>
+        </td>
+        <td class="st">x</td>
+        <td class="st">o 9nH, v=1-127</td>
+        <td></td>
+      </tr>
+      <tr class="cat-end">
+        <td>
+          <div class="func-row">
+            <span></span>
+            <span class="func-sub">Note OFF</span>
+          </div>
+        </td>
+        <td class="st">x</td>
+        <td class="st">x</td>
+        <td>9nH, v=0 or 8nH is recognized as Note Off</td>
+      </tr>
+
+      <!-- After Touch -->
+      <tr class="cat-start">
+        <td>
+          <div class="func-row">
+            <span class="func-label">After Touch</span>
+            <span class="func-sub">Key's</span>
+          </div>
+        </td>
+        <td class="st">x</td>
+        <td class="st">x</td>
+        <td></td>
+      </tr>
+      <tr class="cat-end">
+        <td>
+          <div class="func-row">
+            <span></span>
+            <span class="func-sub">Ch's</span>
+          </div>
+        </td>
+        <td class="st">x</td>
+        <td class="st">x</td>
+        <td></td>
+      </tr>
+
+      <!-- Pitch Bend -->
+      <tr class="cat-start cat-end">
+        <td><span class="func-label">Pitch Bend</span></td>
+        <td class="st">x</td>
+        <td class="st">o</td>
+        <td></td>
+      </tr>
+
+      <!-- Control Change -->
+      <tr class="cat-start">
+        <td><span class="func-label">Control Change</span></td>
+        <td></td>
+        <td></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td class="func-indent">0, 32</td>
+        <td class="st">x</td>
+        <td class="st">o</td>
+        <td>Bank Select (MSB / LSB)</td>
+      </tr>
+      <tr>
+        <td class="func-indent">1</td>
+        <td class="st">x</td>
+        <td class="st">o</td>
+        <td>Modulation</td>
+      </tr>
+      <tr>
+        <td class="func-indent">7</td>
+        <td class="st">x</td>
+        <td class="st">o</td>
+        <td>Channel Volume</td>
+      </tr>
+      <tr>
+        <td class="func-indent">10</td>
+        <td class="st">x</td>
+        <td class="st">o</td>
+        <td>Pan</td>
+      </tr>
+      <tr>
+        <td class="func-indent">11</td>
+        <td class="st">x</td>
+        <td class="st">o</td>
+        <td>Expression</td>
+      </tr>
+      <tr>
+        <td class="func-indent">64</td>
+        <td class="st">x</td>
+        <td class="st">o</td>
+        <td>Sustain (Hold 1)</td>
+      </tr>
+      <tr>
+        <td class="func-indent">71</td>
+        <td class="st">x</td>
+        <td class="st">o</td>
+        <td>Resonance (Timbre)</td>
+      </tr>
+      <tr>
+        <td class="func-indent">74</td>
+        <td class="st">x</td>
+        <td class="st">o</td>
+        <td>Brightness (Cutoff)</td>
+      </tr>
+      <tr class="cat-end">
+        <td class="func-indent"></td>
+        <td></td>
+        <td></td>
+        <td class="rem-note">* Other Control Changes and control of the 4 built-in insert effects are intentionally disabled in the current version.</td>
+      </tr>
+
+      <!-- Program Change -->
+      <tr class="cat-start">
+        <td><span class="func-label">Program Change</span></td>
+        <td class="st">x</td>
+        <td class="st">o 0 - 127</td>
+        <td>Preset patch selection</td>
+      </tr>
+      <tr class="cat-end">
+        <td>
+          <div class="func-row">
+            <span></span>
+            <span class="func-sub">True #</span>
+          </div>
+        </td>
+        <td class="st">********</td>
+        <td class="st">0 - 127</td>
+        <td></td>
+      </tr>
+
+      <!-- System Exclusive -->
+      <tr class="cat-start cat-end">
+        <td><span class="func-label">System Exclusive</span></td>
+        <td class="st">x</td>
+        <td class="st">x</td>
+        <td>
+          <span class="rem-seal">Intentionally Disabled in Current Version</span><br>
+          <span class="rem-note">
+            A <strong>DX7 / MKS-7 compatibility layer</strong> (compatible with RCX-PC98 / RCE-PC98 SysEx reserved in the original STed2) is planned for a future update. To avoid user confusion, direct input of the internal AMY control protocol (WireMessage) via SysEx is kept private in this release.
+          </span>
+        </td>
+      </tr>
+
+      <!-- System Common -->
+      <tr class="cat-start">
+        <td>
+          <div class="func-row">
+            <span class="func-label">System Common</span>
+            <span class="func-sub">: Song Pos.</span>
+          </div>
+        </td>
+        <td class="st">x</td>
+        <td class="st">x</td>
+        <td></td>
+      </tr>
+      <tr>
+        <td>
+          <div class="func-row">
+            <span></span>
+            <span class="func-sub">: Song Sel.</span>
+          </div>
+        </td>
+        <td class="st">x</td>
+        <td class="st">x</td>
+        <td></td>
+      </tr>
+      <tr class="cat-end">
+        <td>
+          <div class="func-row">
+            <span></span>
+            <span class="func-sub">: Tune</span>
+          </div>
+        </td>
+        <td class="st">x</td>
+        <td class="st">x</td>
+        <td></td>
+      </tr>
+
+      <!-- System Real Time -->
+      <tr class="cat-start">
+        <td>
+          <div class="func-row">
+            <span class="func-label">System Real Time</span>
+            <span class="func-sub">: Clock</span>
+          </div>
+        </td>
+        <td class="st">x</td>
+        <td class="st">x</td>
+        <td></td>
+      </tr>
+      <tr class="cat-end">
+        <td>
+          <div class="func-row">
+            <span></span>
+            <span class="func-sub">: Commands</span>
+          </div>
+        </td>
+        <td class="st">x</td>
+        <td class="st">x</td>
+        <td></td>
+      </tr>
+
+      <!-- Aux Messages -->
+      <tr class="cat-start">
+        <td>
+          <div class="func-row">
+            <span class="func-label">Aux Messages</span>
+            <span class="func-sub">: All Sound OFF</span>
+          </div>
+        </td>
+        <td class="st">x</td>
+        <td class="st">o (120)</td>
+        <td>CC#120</td>
+      </tr>
+      <tr>
+        <td>
+          <div class="func-row">
+            <span></span>
+            <span class="func-sub">: Reset All Cntrls</span>
+          </div>
+        </td>
+        <td class="st">x</td>
+        <td class="st">o (121)</td>
+        <td>CC#121</td>
+      </tr>
+      <tr>
+        <td>
+          <div class="func-row">
+            <span></span>
+            <span class="func-sub">: Local ON/OFF</span>
+          </div>
+        </td>
+        <td class="st">x</td>
+        <td class="st">x</td>
+        <td></td>
+      </tr>
+      <tr>
+        <td>
+          <div class="func-row">
+            <span></span>
+            <span class="func-sub">: All Notes OFF</span>
+          </div>
+        </td>
+        <td class="st">x</td>
+        <td class="st">o (123)</td>
+        <td>CC#123</td>
+      </tr>
+      <tr>
+        <td>
+          <div class="func-row">
+            <span></span>
+            <span class="func-sub">: Active Sense</span>
+          </div>
+        </td>
+        <td class="st">x</td>
+        <td class="st">x</td>
+        <td></td>
+      </tr>
+      <tr class="cat-end">
+        <td>
+          <div class="func-row">
+            <span></span>
+            <span class="func-sub">: System Reset</span>
+          </div>
+        </td>
+        <td class="st">x</td>
+        <td class="st">x</td>
+        <td></td>
+      </tr>
+    </tbody>
+
+    <tfoot>
+      <tr>
+        <td colspan="4">
+          <div class="legend-grid">
+            <div>Mode 1 : OMNI ON, POLY &nbsp;&nbsp;&nbsp; Mode 2 : OMNI ON, MONO</div>
+            <div>o : Yes</div>
+          </div>
+          <div class="legend-grid">
+            <div>Mode 3 : OMNI OFF, POLY &nbsp;&nbsp; Mode 4 : OMNI OFF, MONO</div>
+            <div>x : No</div>
+          </div>
+        </td>
+      </tr>
+    </tfoot>
+  </table>
+
+</div>
 
 <p><a href="plus.html">STed2 plus Features</a></p>
 <p><a href="index.html">Back to contents</a></p>

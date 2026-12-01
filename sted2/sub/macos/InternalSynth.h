@@ -45,7 +45,7 @@ void CoreMIDIGetDLSEffects(DLSEffectSettings *settings);
 void CoreMIDISetDLSEffects(const DLSEffectSettings *settings);
 
 typedef struct {
-	int useReverb; /* 0 or 1. kMusicDeviceProperty_UsesInternalReverb. */
+	int useReverb; /* Always 1. kMusicDeviceProperty_UsesInternalReverb stays on. */
 	int roomType;  /* kAudioUnitProperty_ReverbRoomType, 0 .. 12. */
 } DLSInternalReverb;
 

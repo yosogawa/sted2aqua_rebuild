@@ -1,0 +1,106 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN"
+        "http://www.w3.org/MarkUp/Wilbur/HTML32.dtd">
+<html lang="ja">
+<head>
+	<meta http-equiv="content-type" content="text/html; charset=utf-8">
+	<title>ミキサーとエフェクト</title>
+	<meta name="AppleTitle" content="STed2_help">
+</head>
+<body>
+<style>
+body {
+  font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN",
+               "Helvetica Neue", Arial, Meiryo, sans-serif;
+  font-size: 14pt;
+}
+</style>
+
+<h1>ミキサーとエフェクト</h1>
+
+<p>
+内蔵シンセ（Apple DLS Synth / Apple DLS Synth 2 / AMY）の音量バランスと、合算後のマスタリング用エフェクトをまとめて扱うパネルです。
+メニューから <strong>SoundFont, FX, Mixer 設定</strong> を開きます。
+</p>
+
+<img src="Audio_mixer_panel_ja.png" width="450" height="576" alt="SoundFont, FX, Mixer 設定パネル">
+
+<p>
+パネル上部の <strong>DLS 1 Bank / DLS 2 Bank</strong> は音色バンク選択です。詳しくは
+<a href="dls.html">DLSシンセについて</a> を参照してください。
+このページでは、その下にあるミキサーとエフェクトを説明します。
+</p>
+
+<h2>信号の流れ</h2>
+<p>
+処理順は次のとおりです。
+</p>
+<p>
+DLS 1 / DLS 2 / AMY の各ミキサー → 合算 →（Total Effect がオンのとき）EQ → Reverb → Peak Limiter → Total Volume → サウンド出力
+</p>
+<p>
+DLS 本体のリバーブ（CC#91 センド）は、この Total Effect の外側で常に動作します。後段の Reverb とは別物です。
+</p>
+
+<h2>DLS 本体の Reverb Type</h2>
+<p>
+バンク選択の直下にある <strong>Reverb Type</strong> は、Apple DLS Synth 本体のリバーブルーム種別です。
+バス自体は常にオンで、実際のかかり具合は各パートの CC#91（リバーブセンド）でコントロールします。
+</p>
+<p>
+種別は 0 .. 12（Small Room から Large Hall 2）です。設定は <code>#dls_synth_reverbtype=</code> として <code>sted2.cnf</code> に保存されます。
+</p>
+
+<h2>Mixer</h2>
+<p>
+合算に入る前の各音源レベルです。
+</p>
+<ul>
+<li><strong>DLS Synth 1</strong> … Apple DLS Synth（ポート A 側）</li>
+<li><strong>DLS Synth 2</strong> … Apple DLS Synth 2（ポート B 側）</li>
+<li><strong>AMY</strong> … AMY シンセ</li>
+</ul>
+<p>
+スライダーは Total Volume と同じ 15A カーブです。左端は無音、右端は 0 dB（線形ゲイン 1.0）です。
+未使用の内蔵シンセは MIDI ポートから外すとエンジン側も止まります。
+</p>
+
+<h2>Total Effect</h2>
+<p>
+  ２つのシンセをステレオミックスした後段にマスタリング目的のエフェクタを３基直列接続しました。順に high/lowEQ, Rev, limiterです。
+	特にサウンドフォントはものによってはレベルがおかしくて耳が痛いものがあるので重宝すると思います。エフェクト全体をバイパスできますのでお好みでどうぞ
+</p>
+<p>
+チェックを外すと、EQ / Reverb / Limiter の3つをバイパスします。Mixer と Total Volume、DLS 本体リバーブはそのまま有効です。
+</p>
+<ul>
+<li><strong>Trim</strong> … EQ 全体のゲイン。-36.0 .. 0.0 dB</li>
+<li><strong>Bass Gain</strong> … LowShelf（60 Hz）。-6.0 .. +12.0 dB</li>
+<li><strong>Treble Gain</strong> … HighShelf（5500 Hz）。-6.0 .. +12.0 dB</li>
+<li><strong>Reverb Type</strong> … 後段リバーブのプリセット。0 .. 12（DLS 本体の Reverb Type と同じ番号体系）</li>
+<li><strong>Reverb Mix</strong> … Wet/Dry。0.0 .. 100.0 %</li>
+<li><strong>Limiter Boost</strong> … Peak Limiter の preGain。0.0 .. 6.0 dB</li>
+</ul>
+<p>
+サウンドフォントによってはレベルが極端に大きいものがあるので、Trim と Limiter を併用すると扱いやすくなります。
+</p>
+
+<h2>Total Volume と Sound Output</h2>
+<ul>
+<li><strong>Total Volume</strong> … 最終出力レベル。15A カーブ。左端は無音</li>
+<li><strong>Sound Output</strong> … 再生デバイス。システムのデフォルト、または個別の出力機器</li>
+</ul>
+<p>
+macOS の「サウンド」や「Audio MIDI 設定」で出力先を切り替えると、AVAudioEngineの仕様で内部音源は再初期化されます。システムからのオーディオ機器変更の通知を受けると、再生中だった場合、STed2 は曲を止めて頭に戻します。
+</p>
+
+<h2>操作のヒント</h2>
+<ul>
+<li>スライダーや値ラベルをダブルクリックすると、その項目を基準値（多くは 0 dB / Dry）に戻せます</li>
+<li>変更は <code>sted2.cnf</code> に書き出されます（ミキサー、Total Effect、音量、出力デバイスなど）</li>
+</ul>
+
+<p><a href="plus.html">STed2 plus 独自の機能</a></p>
+<p><a href="index.html">目次へ戻る</a></p>
+
+</body>
+</html>

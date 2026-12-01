@@ -1914,14 +1914,11 @@ XSTed_configure_mac_settings(const char *line)
 		/* Legacy single key: apply to both DLS ports. */
 		CoreMIDISetDLSSynthFont(p);
 	}
-	if (strncasecmp(line, "#dls_synth_use_reverb=", 22) == 0
-	 || strncasecmp(line, "#dls_synth_reverbtype=", 22) == 0) {
+	if (strncasecmp(line, "#dls_synth_reverbtype=", 22) == 0) {
 		DLSInternalReverb bus;
 		CoreMIDIGetDLSInternalReverb(&bus);
-		if (strncasecmp(line, "#dls_synth_use_reverb=", 22) == 0)
-			bus.useReverb = atoi(line + 22);
-		else
-			bus.roomType = atoi(line + 22);
+		bus.useReverb = 1;
+		bus.roomType = atoi(line + 22);
 		CoreMIDISetDLSInternalReverb(&bus);
 	}
 	if (strncasecmp(line, "#dls_output_device=", 19) == 0) {
@@ -2016,6 +2013,22 @@ resolve_sted2_cnf(char *path, size_t pathSize)
 	}
 	path[0] = 0;
 	return 0;
+}
+
+/*  Retired key. Dropped on save; the DLS reverb bus is always on. */
+static int
+cnf_line_is_dls_use_reverb(const char *s)
+{
+	if (s == NULL)
+		return 0;
+	while (*s == ' ' || *s == '\t')
+		s++;
+	if (*s == '*') {
+		s++;
+		while (*s == ' ' || *s == '\t')
+			s++;
+	}
+	return strncasecmp(s, "#dls_synth_use_reverb=", 22) == 0;
 }
 
 /*  keys[0] is the sound bank. allowComment accepts a leading '*'. */
@@ -2456,12 +2469,11 @@ XSTed_save_dls_settings(void)
 	DLSInternalReverb bus;
 	const char *font;
 	const char *font2;
-	NSString *values[16];
+	NSString *values[15];
 	char outputUID[DLS_OUTPUT_UID_MAX];
-	static const char *keys[16] = {
+	static const char *keys[15] = {
 		"#dls_synth_font=",
 		"#dls_synth_font2=",
-		"#dls_synth_use_reverb=",
 		"#dls_synth_reverbtype=",
 		"#dls_mixer_dls=",
 		"#dls_mixer_dls2=",
@@ -2508,33 +2520,32 @@ XSTed_save_dls_settings(void)
 		font2 = "";
 	values[0] = [@"#dls_synth_font=" stringByAppendingString:UTF8CString(font)];
 	values[1] = [@"#dls_synth_font2=" stringByAppendingString:UTF8CString(font2)];
-	values[2] = [NSString stringWithFormat:@"#dls_synth_use_reverb=%d", bus.useReverb ? 1 : 0];
-	values[3] = [NSString stringWithFormat:@"#dls_synth_reverbtype=%d", bus.roomType];
-	values[4] = [NSString stringWithFormat:@"#dls_mixer_dls=%@", DotFloat(fx.dlsVolume, 3)];
-	values[5] = [NSString stringWithFormat:@"#dls_mixer_dls2=%@", DotFloat(fx.dlsVolume2, 3)];
-	values[6] = [NSString stringWithFormat:@"#dls_mixer_amy=%@", DotFloat(fx.amyVolume, 3)];
-	values[7] = [NSString stringWithFormat:@"#dls_total_effect=%d", fx.totalEffect ? 1 : 0];
-	values[8] = [NSString stringWithFormat:@"#dls_eq_global_gain=%@", DotFloat(fx.globalGain, 1)];
-	values[9] = [NSString stringWithFormat:@"#dls_bass_gain=%@", DotFloat(fx.bassGain, 1)];
-	values[10] = [NSString stringWithFormat:@"#dls_treble_gain=%@", DotFloat(fx.trebleGain, 1)];
-	values[11] = [NSString stringWithFormat:@"#dls_reverb_type=%d", fx.reverbPreset];
-	values[12] = [NSString stringWithFormat:@"#dls_reverb_mix=%@", DotFloat(fx.reverbMix, 1)];
-	values[13] = [NSString stringWithFormat:@"#dls_limiter_boost=%@", DotFloat(fx.limiterBoost, 1)];
-	values[14] = [NSString stringWithFormat:@"#dls_volume=%@", DotFloat(fx.volume, 3)];
+	values[2] = [NSString stringWithFormat:@"#dls_synth_reverbtype=%d", bus.roomType];
+	values[3] = [NSString stringWithFormat:@"#dls_mixer_dls=%@", DotFloat(fx.dlsVolume, 3)];
+	values[4] = [NSString stringWithFormat:@"#dls_mixer_dls2=%@", DotFloat(fx.dlsVolume2, 3)];
+	values[5] = [NSString stringWithFormat:@"#dls_mixer_amy=%@", DotFloat(fx.amyVolume, 3)];
+	values[6] = [NSString stringWithFormat:@"#dls_total_effect=%d", fx.totalEffect ? 1 : 0];
+	values[7] = [NSString stringWithFormat:@"#dls_eq_global_gain=%@", DotFloat(fx.globalGain, 1)];
+	values[8] = [NSString stringWithFormat:@"#dls_bass_gain=%@", DotFloat(fx.bassGain, 1)];
+	values[9] = [NSString stringWithFormat:@"#dls_treble_gain=%@", DotFloat(fx.trebleGain, 1)];
+	values[10] = [NSString stringWithFormat:@"#dls_reverb_type=%d", fx.reverbPreset];
+	values[11] = [NSString stringWithFormat:@"#dls_reverb_mix=%@", DotFloat(fx.reverbMix, 1)];
+	values[12] = [NSString stringWithFormat:@"#dls_limiter_boost=%@", DotFloat(fx.limiterBoost, 1)];
+	values[13] = [NSString stringWithFormat:@"#dls_volume=%@", DotFloat(fx.volume, 3)];
 	CoreMIDIGetDLSOutputDevice(outputUID, sizeof outputUID);
 	if (outputUID[0] == 0)
-		values[15] = @"#dls_output_device=default";
+		values[14] = @"#dls_output_device=default";
 	else
-		values[15] = [@"#dls_output_device=" stringByAppendingString:UTF8CString(outputUID)];
+		values[14] = [@"#dls_output_device=" stringByAppendingString:UTF8CString(outputUID)];
 	text = [text stringByReplacingOccurrencesOfString:@"\r\n" withString:@"\n"];
 	text = [text stringByReplacingOccurrencesOfString:@"\r" withString:@"\n"];
 	lines = [NSMutableArray arrayWithArray:[text componentsSeparatedByString:@"\n"]];
 	n = [lines count];
 	for (i = 0; i < n; i++) {
 		const char *s = [[lines objectAtIndex:i] UTF8String];
-		if (cnf_line_key(s, keys, 16, 1) != 0)
+		if (cnf_line_key(s, keys, 15, 1) != 0)
 			continue;
-		if (cnf_line_key(s, keys, 16, 0) == 0)
+		if (cnf_line_key(s, keys, 15, 0) == 0)
 			activeAnchor = (NSInteger)i;
 		else
 			commentAnchor = (NSInteger)i;
@@ -2547,7 +2558,9 @@ XSTed_save_dls_settings(void)
 	for (i = 0; i < n; i++) {
 		NSString *line = [lines objectAtIndex:i];
 		const char *s = [line UTF8String];
-		int active = cnf_line_key(s, keys, 16, 0);
+		int active = cnf_line_key(s, keys, 15, 0);
+		if (cnf_line_is_dls_use_reverb(s))
+			continue;
 		if (anchor >= 0 && i == (NSUInteger)anchor) {
 			anchorOut = [kept count];
 			[kept addObject:line];
@@ -2571,7 +2584,7 @@ XSTed_save_dls_settings(void)
 	}
 	if (anchorIsComment || anchorOut == NSNotFound)
 		[kept insertObject:values[0] atIndex:insertAt++];
-	for (k = 1; k < 16; k++)
+	for (k = 1; k < 15; k++)
 		[kept insertObject:values[k] atIndex:insertAt++];
 	out = [kept componentsJoinedByString:@"\n"];
 	if (![out hasSuffix:@"\n"])

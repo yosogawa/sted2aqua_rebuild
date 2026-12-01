@@ -856,7 +856,7 @@ ClampReverbRoomType(int room)
 	return room;
 }
 
-/*  Caller holds sSynthLock. use is written first so the room type lands while reverb is on. */
+/*  Caller holds sSynthLock. The bus stays on so the room type is applied with reverb enabled. */
 static void
 ApplyDLSInternalReverbToUnit(AudioUnit au)
 {
@@ -864,7 +864,8 @@ ApplyDLSInternalReverbToUnit(AudioUnit au)
 
 	if (au == NULL)
 		return;
-	use = sUseInternalReverb ? 1u : 0u;
+	sUseInternalReverb = 1;
+	use = 1u;
 	room = (UInt32)sReverbRoomType;
 	AudioUnitSetProperty(au, kMusicDeviceProperty_UsesInternalReverb,
 		kAudioUnitScope_Global, 0, &use, sizeof use);
@@ -2103,8 +2104,9 @@ CoreMIDISetDLSEffects(const DLSEffectSettings *settings)
 static void
 ApplyInternalReverbNow(int useReverb, int roomType)
 {
+	(void)useReverb;
 	pthread_mutex_lock(&sSynthLock);
-	sUseInternalReverb = useReverb != 0;
+	sUseInternalReverb = 1;
 	sReverbRoomType = ClampReverbRoomType(roomType);
 	ApplyInternalReverbLocked();
 	pthread_mutex_unlock(&sSynthLock);
