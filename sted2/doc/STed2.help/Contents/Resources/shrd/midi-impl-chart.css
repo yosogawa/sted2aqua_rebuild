@@ -1,0 +1,192 @@
+/* Shared MIDI Implementation Chart look for DLS / AMY help pages.
+   Supports both table.mma-chart (AMY) and table.midi-chart (DLS). */
+
+.chart-wrapper {
+  max-width: 860px;
+  margin: 0 auto 1.5em auto;
+}
+
+table.mma-chart,
+table.midi-chart {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+  line-height: 1.4;
+  color: #111111;
+  border: 2px solid #111111;
+  background-color: #ffffff;
+}
+
+table.mma-chart tr.chart-meta td {
+  border-bottom: 2px solid #111111;
+  padding: 8px 12px;
+  background-color: #ffffff;
+  vertical-align: top;
+}
+
+.chart-title {
+  font-size: 1.15rem;
+  font-weight: bold;
+  letter-spacing: 0.04em;
+}
+
+.chart-meta-right {
+  text-align: right;
+  font-size: 0.82rem;
+}
+
+table.mma-chart thead th,
+table.midi-chart thead th {
+  border-bottom: 2px solid #111111;
+  border-right: 1px solid #111111;
+  padding: 6px 8px;
+  font-weight: bold;
+  text-align: center;
+  background-color: #f7f7f7;
+  vertical-align: middle;
+}
+
+table.mma-chart thead th:last-child,
+table.midi-chart thead th:last-child {
+  border-right: none;
+}
+
+table.mma-chart thead th.col-func,
+table.midi-chart thead th.col-func {
+  width: 30%;
+  text-align: left;
+  padding-left: 12px;
+}
+
+table.mma-chart thead th.col-tx,
+table.mma-chart thead th.col-rx,
+table.midi-chart thead th.col-tx,
+table.midi-chart thead th.col-rx {
+  width: 12%;
+}
+
+table.mma-chart thead th.col-rem,
+table.midi-chart thead th.col-rem {
+  width: 46%;
+  text-align: left;
+  padding-left: 12px;
+}
+
+table.mma-chart tbody td,
+table.midi-chart tbody td {
+  border-right: 1px solid #111111;
+  padding: 4px 10px;
+  vertical-align: top;
+}
+
+table.mma-chart tbody td:last-child,
+table.midi-chart tbody td:last-child {
+  border-right: none;
+}
+
+/* AMY: horizontal rules only between major categories */
+table.mma-chart tbody tr.cat-end td {
+  border-bottom: 1px solid #111111;
+  padding-bottom: 6px;
+}
+
+table.mma-chart tbody tr.cat-start td {
+  padding-top: 6px;
+}
+
+/* DLS: full grid between rows (same outer chrome) */
+table.midi-chart tbody tr td {
+  border-bottom: 1px solid #111111;
+}
+
+table.midi-chart tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.func-row {
+  display: flex;
+  justify-content: space-between;
+}
+
+.func-label {
+  font-weight: bold;
+}
+
+.func-sub {
+  text-align: right;
+  padding-left: 12px;
+}
+
+.func-indent {
+  padding-left: 18px;
+}
+
+table.midi-chart .indent {
+  display: inline-block;
+  padding-left: 1.5em;
+}
+
+td.st,
+table.midi-chart td.center {
+  text-align: center;
+  font-family: "Courier New", Courier, monospace;
+  font-weight: bold;
+  font-size: 0.92rem;
+  white-space: nowrap;
+}
+
+.rem-seal {
+  display: inline-block;
+  font-weight: bold;
+  border: 1px solid #222222;
+  padding: 0 5px;
+  font-size: 0.78rem;
+  margin-bottom: 2px;
+  background-color: #f4f4f4;
+}
+
+.rem-note {
+  font-size: 0.81rem;
+  color: #222222;
+}
+
+table.mma-chart tfoot td {
+  border-top: 2px solid #111111;
+  padding: 7px 12px;
+  font-size: 0.81rem;
+  background-color: #f9f9f9;
+}
+
+.legend-grid {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.midi-chart-header {
+  margin-bottom: 8px;
+  font-size: 0.85rem;
+  line-height: 1.45;
+}
+
+.midi-chart-footer {
+  margin-top: 0;
+  padding: 7px 12px;
+  font-size: 0.81rem;
+  line-height: 1.45;
+  border: 2px solid #111111;
+  border-top: none;
+  background-color: #f9f9f9;
+}
+
+@media print {
+  .chart-wrapper {
+    max-width: 100%;
+  }
+
+  table.mma-chart,
+  table.midi-chart {
+    page-break-inside: avoid;
+  }
+}

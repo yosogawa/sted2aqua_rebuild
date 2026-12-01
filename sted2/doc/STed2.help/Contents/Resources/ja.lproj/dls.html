@@ -57,53 +57,9 @@ Apple には公式資料がなく、これでは使いづらいので、Apple De
 断片的な情報は<a href="https://developer.apple.com/documentation/audiotoolbox/kaudiounitsubtype_dlssynth?language=objc">Apple Developer</a>の資料を参照してください。
 </p>
 
-<style>
-  .midi-chart {
-    width: 100%;
-    max-width: 900px;
-    border-collapse: collapse;
-    font-family: sans-serif;
-    font-size: 13px;
-    line-height: 1.4;
-    color: #222;
-  }
-  .midi-chart th,
-  .midi-chart td {
-    border: 1px solid #333;
-    padding: 6px 10px;
-    vertical-align: top;
-  }
-  .midi-chart thead th {
-    background-color: #f0f0f0;
-    text-align: center;
-    font-weight: bold;
-  }
-  .midi-chart thead th:first-child {
-    text-align: left;
-  }
-  .midi-chart td.center {
-    text-align: center;
-    white-space: nowrap;
-  }
-  .midi-chart .indent {
-    padding-left: 1.5em;
-  }
-  .midi-chart-header {
-    max-width: 900px;
-    margin-bottom: 8px;
-    font-family: sans-serif;
-    font-size: 13px;
-  }
-  .midi-chart-footer {
-    max-width: 900px;
-    margin-top: 6px;
-    font-family: sans-serif;
-    font-size: 12px;
-  }
-</style>
-</head>
-<body>
+<link rel="stylesheet" href="../shrd/midi-impl-chart.css">
 
+<div class="chart-wrapper">
 <div class="midi-chart-header">
   <strong>[Sound Module]</strong> &nbsp; Model: Apple DLS Music Device (DLSMusicDevice) &nbsp; / &nbsp; MIDI Implementation Chart
 </div>
@@ -111,10 +67,10 @@ Apple には公式資料がなく、これでは使いづらいので、Apple De
 <table class="midi-chart">
   <thead>
     <tr>
-      <th style="width: 28%;">Function...<br>(機能)</th>
-      <th style="width: 14%;">Transmitted<br>(送信)</th>
-      <th style="width: 16%;">Recognized<br>(受信)</th>
-      <th style="width: 42%;">Remarks<br>(備考)</th>
+      <th class="col-func">Function...<br>(機能)</th>
+      <th class="col-tx">Transmitted<br>(送信)</th>
+      <th class="col-rx">Recognized<br>(受信)</th>
+      <th class="col-rem">Remarks<br>(備考)</th>
     </tr>
   </thead>
   <tbody>
@@ -317,6 +273,7 @@ Apple には公式資料がなく、これでは使いづらいので、Apple De
 <div class="midi-chart-footer">
   Mode 1: OMNI ON, POLY &nbsp;&nbsp; Mode 2: OMNI ON, MONO &nbsp;&nbsp; ○: Yes<br>
   Mode 3: OMNI OFF, POLY &nbsp;&nbsp; Mode 4: OMNI OFF, MONO &nbsp;&nbsp; ×: No
+</div>
 </div>
 
 <h3>Apple DLS Music Device デフォルトバンク"Built-in(GM)"に搭載の内蔵ドラムキット一覧</h3>

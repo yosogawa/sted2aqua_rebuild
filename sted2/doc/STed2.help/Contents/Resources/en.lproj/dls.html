@@ -55,53 +55,9 @@ The image below shows a SoundFont containing Mellotron sounds loaded into Port B
 As there is no official documentation from Apple—making it difficult to use—I have compiled this information by synthesizing content available on the Apple Developer site and materials gathered by other contributors. 
 Yoshinori Ogawa takes responsibility for the content provided below.	
 </p>
-<style>
-  .midi-chart {
-    width: 100%;
-    max-width: 900px;
-    border-collapse: collapse;
-    font-family: sans-serif;
-    font-size: 13px;
-    line-height: 1.4;
-    color: #222;
-  }
-  .midi-chart th,
-  .midi-chart td {
-    border: 1px solid #333;
-    padding: 6px 10px;
-    vertical-align: top;
-  }
-  .midi-chart thead th {
-    background-color: #f0f0f0;
-    text-align: center;
-    font-weight: bold;
-  }
-  .midi-chart thead th:first-child {
-    text-align: left;
-  }
-  .midi-chart td.center {
-    text-align: center;
-    white-space: nowrap;
-  }
-  .midi-chart .indent {
-    padding-left: 1.5em;
-  }
-  .midi-chart-header {
-    max-width: 900px;
-    margin-bottom: 8px;
-    font-family: sans-serif;
-    font-size: 13px;
-  }
-  .midi-chart-footer {
-    max-width: 900px;
-    margin-top: 6px;
-    font-family: sans-serif;
-    font-size: 12px;
-  }
-</style>
-</head>
-<body>
+<link rel="stylesheet" href="../shrd/midi-impl-chart.css">
 
+<div class="chart-wrapper">
 <div class="midi-chart-header">
   <strong>[Sound Module]</strong> &nbsp; Model: Apple DLS Music Device (DLSMusicDevice) &nbsp; / &nbsp; MIDI Implementation Chart
 </div>
@@ -109,10 +65,10 @@ Yoshinori Ogawa takes responsibility for the content provided below.
 <table class="midi-chart">
   <thead>
     <tr>
-      <th style="width: 28%;">Function...</th>
-      <th style="width: 14%;">Transmitted</th>
-      <th style="width: 16%;">Recognized</th>
-      <th style="width: 42%;">Remarks</th>
+      <th class="col-func">Function...</th>
+      <th class="col-tx">Transmitted</th>
+      <th class="col-rx">Recognized</th>
+      <th class="col-rem">Remarks</th>
     </tr>
   </thead>
   <tbody>
@@ -315,6 +271,7 @@ Yoshinori Ogawa takes responsibility for the content provided below.
 <div class="midi-chart-footer">
   Mode 1: OMNI ON, POLY &nbsp;&nbsp; Mode 2: OMNI ON, MONO &nbsp;&nbsp; O: Yes<br>
   Mode 3: OMNI OFF, POLY &nbsp;&nbsp; Mode 4: OMNI OFF, MONO &nbsp;&nbsp; X: No
+</div>
 </div>
 
 <h3>List of built-in drum kits included in the default "Built-in (GM)" bank for the Apple DLS Music Device</h3>
