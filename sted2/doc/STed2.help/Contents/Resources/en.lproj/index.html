@@ -63,6 +63,12 @@ This software holds a significant place in the history of Japanese electronic mu
 <li>Compatible with macOS 12 Monterey or later. It supports both Intel 64-bit and Apple Silicon architectures. 
 	The minimum system requirements are: macOS 12 Monterey, 4GB of RAM, a display resolution of 1366x768, and a Core i5 processor. 
 	It has been verified to work on a MacBook Air A1465 (11-inch, Early 2015). It should also run without any issues on Macs equipped with Apple Silicon.</li>
+<li>This is an all-in-one system—containing a sequencer, sound engine, and effects—packaged as a single binary (program bundle); simply install the file, and it is ready for immediate use.</li>
+<li>We have implemented MIDI clock synchronization (master/slave). This enables synchronization with other DAWs, as well as with external sequencers, workstations, and grooveboxes.</li>
+<li>In addition to supporting the input and output of RCP, R38, and MID files, we have added support for ReComposer 95/98 files, G36/G18 file imports, and the ABC notation format—which enables integration with modern generative AI.</li>
+<li>We have moved away from legacy Japanese character encoding systems in favor of a UTF-8-based approach. As a result, it is now possible to launch STed2 even when dealing with files or folders containing Japanese characters, or files that have suffered from character encoding corruption.</li>
+<li>Since it uses two simultaneous synth sound sources derived from QuickTime Player—along with some basic mastering effects—the sound quality is quite well-balanced, even when used simply as a MIDI player.</li>
+<li>Support for GM2 and XG bank select specifications has been added. Sound source definition files (DEF) are also provided for both GM2 and XG.</li>
 <li>Using modern AI-driven analysis, we conducted a thorough process of identifying, tracking, and eliminating vulnerabilities. Key measures included standardizing variable sizes—primarily by replacing numerous `long` types in the C source code with `int32_t`—and modifying memory-copy functions (which are prone to causing buffer overflows) to incorporate safeguards that limit the number of bytes copied. Furthermore, as file systems have evolved, the maximum length for file paths has increased; we identified and expanded several long-neglected arrays—dating back to the X68000 era—that had hard-coded, overly restrictive path size limits. Such an undertaking would have been impossible to analyze without the aid of AI.</li>
 <li>Regarding the MIDI functionality issues in the previous Mac version, I have gone through and verified each feature one by one. I have also added real-time updates—such as those in the EDIT screen—that synchronize with playback, a feature that was previously missing. I believe the software’s behavior is now much closer to that of Recomposer.</li>
 </ul>
@@ -100,7 +106,7 @@ SIL Open Font License 1.1<br>
 <h2>
 <h2>Update History</h2>
 <ul>
-<li>2026.XX.XX. Yoshinori Ogawa (Plus Version)</li>
+<li>2026.12.XX. Yoshinori Ogawa (Plus Version)</li>
 <li>2015.3.29. Mr. Nagata releases final version</li>
 <li><a href="changelog_old.html">Development record for the X Window version (Japanese)</a> (Mr. Daisuke Nagano)</li>
 </ul>

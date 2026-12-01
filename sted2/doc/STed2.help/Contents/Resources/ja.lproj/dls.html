@@ -45,7 +45,7 @@ body {
 	<img src="../shrd/Mellotron_patch.png" width="768" height="529">
 
 
-<h2>MIDI音源としての機能</h2>
+<h2>リセット・エクスクルーシブ・エミュレーション</h2>
 <p>
   DLSシンセは一切のシステムエクスクルーシブを受け付けない仕様です。
   しかし楽曲の曲頭のGMシステムオン/GSリセット/GM2システムオン/XGシステムオンコマンドによる音源リセットを前提とする楽曲があると演奏中の楽器バランスが前曲の設定を継承してよくないので、DLSシンセの外部にリセットコマンドを検出するレイヤーを設けて、
@@ -53,7 +53,7 @@ body {
 </p>
 <h3>MIDIインプリメンテーションチャート</h3>
 <p>
-Apple には公式資料がなく、これでは使いづらいので、Apple Developerに公開されている内容や、有志がまとめた内容から類推できる内容を整形したものです。以下の文責はAppleではなくまとめた小川嘉徳にあります。
+Apple には公式資料がなく、これでは使いづらいので、Apple Developerに公開されている内容や、有志がまとめた内容から類推できる内容を整形したものです。以下の文責はAppleではなくまとめた小川にあります。
 断片的な情報は<a href="https://developer.apple.com/documentation/audiotoolbox/kaudiounitsubtype_dlssynth?language=objc">Apple Developer</a>の資料を参照してください。
 </p>
 

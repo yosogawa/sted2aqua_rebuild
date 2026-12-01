@@ -8,11 +8,15 @@
 Unlike the original Human68K version, which required the companion program RCD.x, and the UNIX port version, which required support for Timidity++ or aplaymidi+FluidSynth, This is a self-contained software application.  It includes a built-in sequencer and integrates two types of synthesizers.
 
 #### Sequencer & STed2 system
-- "ComeOn Music's ReComposer" compatible inbox sequencer (implemented by Mr. Nagata)
-- Since STed2 was originally designed to operate as a standalone system on the X68000, it lacked several fundamental sequencer functions. In this update, I have added support for slave operation via MIDI External Clock, as well as the ability to recognize MIDI real-time messages (Start, Stop, and Continue) and Song position pointer. Please note that because this implementation adheres to the MIDI real-time message specification, MIDI controllers that do not transmit MIDI clock signals are not supported. While I may consider adding such support in the future, it would require the implementation of entirely different technologies (such as HUI or MCU).
+- Compatible with macOS 12 Monterey or later. It supports both Intel 64-bit and Apple Silicon architectures. 
+The minimum system requirements are: macOS 12 Monterey, 4GB of RAM, a display resolution of 1366x768, and a Core i5 processor. 
+It has been verified to work on a MacBook Air A1465 (11-inch, Early 2015). It should also run without any issues on Macs equipped with Apple Silicon.
+- This is an all-in-one system—containing a sequencer, sound engine, and effects—packaged as a single binary (program bundle); simply install the file, and it is ready for immediate use.
+- We have implemented MIDI clock synchronization (master/slave). This enables synchronization with other DAWs, as well as with external sequencers, workstations, and grooveboxes.
+- In addition to supporting the input and output of RCP, R38, and MID files, we have added support for ReComposer 95/98 files, G36/G18 file imports, and the ABC notation format—which enables integration with modern generative AI. The ABC format is widely used by tools such as the music-generation AI "YuE2" and the "music21" library; it is also a format that general-purpose generative AIs (like Gemini, ChatGPT, or Grok) can produce when asked to compose music. You can simply save the AI's output as a text file, assign it the ".abc" file extension, and then import it. The software can export scores that include multiple tracks and GM (General MIDI) instrument mappings.
+- We have moved away from legacy Japanese character encoding systems in favor of a UTF-8-based approach. As a result, it is now possible to launch STed2 even when dealing with files or folders containing Japanese characters, or files that have suffered from character encoding corruption.
 - While the original STed2 focused primarily on compatibility with the Roland GS and SC-55/SC-88/88Pro/8850 series, this version adds support for GM1, GM2, and XG. Furthermore, it now supports the "DREAM SAM2695"—a GM-compatible sound chip. Its manufacturer, DREAM, remains the only company still producing GM chips well into the 2020s.
 - We utilized modern AI analysis to conduct a thorough process of tracking down and eliminating vulnerabilities. This included standardizing variable sizes—such as replacing `long` types with `int32_t`—and modifying `strcpy` calls to include length-limiting safeguards. Furthermore, we identified long-neglected arrays—dating back to the Human68k era—that contained hard-coded, overly small buffer sizes, and expanded them to ensure they are sufficiently large and secure.
-- File import and export now support RCP, R36, and MID formats, as well as ABC notation files. Additionally, the software now supports importing G36 and G18 files (Recomposer 95/98 format). The ABC format is widely used by tools such as the music-generation AI "YuE2" and the "music21" library; it is also a format that general-purpose generative AIs (like Gemini, ChatGPT, or Grok) can produce when asked to compose music. You can simply save the AI's output as a text file, assign it the ".abc" file extension, and then import it. The software can export scores that include multiple tracks and GM (General MIDI) instrument mappings.
 
 #### DLS synth & AMY synth
 - Apple DLS synthesizer that supports the installation of various SoundFonts. Files with the .sf2 or .dls extension located in the official macOS directory “~/Library/Audio/Sounds/Banks” will appear in the list.
@@ -23,6 +27,10 @@ Unlike the original Human68K version, which required the companion program RCD.x
 
 #### Additional "Total" effects
 - An integrated mixer and a set of "total effects" have been included. In addition to a reverb bus routed from the DLS synth, there is a mixer to balance the two synths, followed by three total effect modules and a final master volume control. These were chosen with mastering in mind—specifically to help tame SoundFonts that might otherwise sound harsh to the ears. The components—High/Low EQ, reverb, and a limiter—all utilize modules built into macOS. Please note that these settings, including the volume, cannot be controlled via MIDI. They can also be disabled, so feel free to use them as you prefer.
+
+#### Visualization of Settings and Enhancement of the Help System
+- We are improving the user experience (UX) by moving various settings—previously managed by editing text files—into separate GUI windows. This includes options such as changing fonts, adjusting color settings, and configuring various screen scaling levels.
+- The help system has also been enhanced. While the existing "hint browser" remains, we have added a keyboard viewer—allowing users to check key mappings for the X68000—and a command cheat-sheet window that displays the keyboard shortcuts currently available for use.
 
 #### Requirement macOS version
 - Compatible with both Intel and Apple Silicon.

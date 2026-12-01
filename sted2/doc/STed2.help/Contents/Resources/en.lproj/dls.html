@@ -42,17 +42,18 @@ The image below shows a SoundFont containing Mellotron sounds loaded into Port B
 	<img src="../shrd/Mellotron_patch.png" width="768" height="529">
 
 
-<h2>As a MIDI Device</h2>
+<h2>Reset Exclusive Command Emulation</h2>
 <p>
-  The Apple DLS synthesizer is designed to ignore all incoming System Exclusive (SysEx) messages. 
-  Since some musical pieces rely on commands such as "GM System On," "GS Reset," "GM2 System On," or "XG System On" to reset the sound engine, 
-  failing to process these would leave the previous song’s instrument balance in place, so playback is inconsistent. To address this, we implemented an external MIDI message-parsing layer that specifically detects these reset commands and translates them into equivalent Control Change messages that the DLS synthesizer can interpret, 
-  thereby ensuring the sound engine is reset correctly.
+  The DLS synthesizer is designed not to accept any System Exclusive (SysEx) messages. 
+  However, some musical pieces rely on commands such as "GM System On," "GS Reset," "GM2 System On," or "XG System On" at the beginning to reset the sound source; without this, the instrument balance during playback might incorrectly carry over settings from the previous piece. 
+  To address this, I implemented a layer outside the DLS synthesizer that detects these reset commands and translates them into equivalent Control Change messages that the DLS synthesizer can interpret. Furthermore, device resets—triggered either when loading a file or via the "Z" command—will also function correctly, provided that the appropriate data sequence is defined in the `#init_exc=` parameter within the DEF file. This is an extension unique to STed2. 
+  Since this effectively enables support for reset commands, I have indicated "System Exclusive support" in the implementation chart.
 </p>
 
 <h2>MIDI Implementation Chart</h2>
 <p>
-As there is no official documentation from Apple—making it difficult to use—I have compiled this information by synthesizing content available on the Apple Developer site and materials gathered by other contributors. Yoshinori Ogawa takes responsibility for the content provided below.	
+As there is no official documentation from Apple—making it difficult to use—I have compiled this information by synthesizing content available on the Apple Developer site and materials gathered by other contributors. 
+Yoshinori Ogawa takes responsibility for the content provided below.	
 </p>
 <style>
   .midi-chart {
