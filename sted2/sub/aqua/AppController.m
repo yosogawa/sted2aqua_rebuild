@@ -1123,21 +1123,23 @@ playbackItemEnabled(NSInteger tag)
 	NSMenu *sub;
 	NSMenuItem *top, *item;
 	NSInteger i, n, at;
-	NSString *titles[4];
-	NSString *pages[4];
+	NSString *titles[5];
+	NSString *pages[5];
 
 	if (help == nil)
 		return;
 	titles[0] = NSLocalizedString(@"STed2 plus Features", @"Help menu");
 	titles[1] = NSLocalizedString(@"About the DLS Synth", @"Help menu");
 	titles[2] = NSLocalizedString(@"About the AMY Synth", @"Help menu");
-	titles[3] = NSLocalizedString(@"About ABC Files", @"Help menu");
+	titles[3] = NSLocalizedString(@"Mixer and Effects", @"Help menu");
+	titles[4] = NSLocalizedString(@"About ABC Files", @"Help menu");
 	pages[0] = @"plus.html";
 	pages[1] = @"dls.html";
 	pages[2] = @"amy.html";
-	pages[3] = @"abc.html";
+	pages[3] = @"mixer.html";
+	pages[4] = @"abc.html";
 	sub = [[NSMenu alloc] initWithTitle:titles[0]];
-	for (i = 0; i < 4; i++) {
+	for (i = 0; i < 5; i++) {
 		item = [[NSMenuItem alloc] initWithTitle:titles[i]
 						  action:@selector(showHelpPage:)
 					   keyEquivalent:@""];

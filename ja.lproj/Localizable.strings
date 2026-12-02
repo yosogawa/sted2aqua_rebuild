@@ -473,6 +473,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.\n\nCopyright (c) Keitarou Hiraki, Font Silo
 "MIDI Input Monitor" = "MIDI入力モニター";
 "Audio" = "オーディオ";
 "SoundFont, FX, Mixer Setting" = "SoundFont, FX, Mixer設定";
+"Effect Preset Memory" = "記憶";
 
 /* オーディオメニュー */
 "Generate DEF file from SF2" = "SF2 から音源定義ファイル生成";
@@ -554,6 +555,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.\n\nCopyright (c) Keitarou Hiraki, Font Silo
 "STed2 plus Features" = "STed2 plus 独自の機能";
 "About the DLS Synth" = "DLSシンセについて";
 "About the AMY Synth" = "AMYシンセについて";
+"Mixer and Effects" = "ミキサーとエフェクト";
 "About ABC Files" = "ABCファイルについて";
 
 /* Help → Keyboard Viewer */

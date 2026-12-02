@@ -9,14 +9,93 @@
 
 enum {
 	kPanelW = 468,
-	kPanelH = 662,
+	kPanelH = 698,
 	kMargin = 20,
 	kLabelW = 112,
 	kValueW = 78,
 	kRowH = 26,
 	kRowStep = 36,
-	kSepSpace = 16
+	kSepSpace = 16,
+	kPresetCount = 6,	/* [0] = FLAT, [1..5] = user memories. */
+	kPresetFlat = 0
 };
+
+/* Total Effect presets. Trim is intentionally not part of a preset. */
+typedef struct {
+	float bassGain;
+	float trebleGain;
+	int reverbPreset;
+	float reverbMix;
+	float limiterBoost;
+} EffectPreset;
+
+/* Factory values. [0] is FLAT (unity, read-only); [4] and [5] start as a copy
+   of [1] (Band) so the user can edit from a musical starting point. */
+static const EffectPreset kPresetFactory[kPresetCount] = {
+	{ 0.0f, 0.0f, 3, 0.0f, 0.0f },		/* FLAT */
+	{ 1.5f, 1.0f, 1, 3.0f, 3.0f },		/* 1: Band */
+	{ 2.5f, 2.0f, 0, 2.0f, 5.0f },		/* 2: EDM */
+	{ -0.5f, 0.5f, 3, 7.0f, 1.0f },		/* 3: Concert hall */
+	{ 1.5f, 1.0f, 1, 3.0f, 3.0f },		/* 4: same as 1 (Band) */
+	{ 1.5f, 1.0f, 1, 3.0f, 3.0f }		/* 5: same as 1 (Band) */
+};
+
+static NSString *
+PresetKey(int slot)
+{
+	return [NSString stringWithFormat:@"DLSEffectPreset%d", slot];
+}
+
+static NSDictionary *
+PresetStored(int slot)
+{
+	NSDictionary *d;
+
+	if (slot <= kPresetFlat || slot >= kPresetCount)
+		return nil;
+	d = [[NSUserDefaults standardUserDefaults] dictionaryForKey:PresetKey(slot)];
+	if (d == nil || [d objectForKey:@"bass"] == nil || [d objectForKey:@"treble"] == nil
+	 || [d objectForKey:@"reverbType"] == nil || [d objectForKey:@"reverbMix"] == nil
+	 || [d objectForKey:@"limiter"] == nil)
+		return nil;
+	return d;
+}
+
+static EffectPreset
+PresetLoad(int slot)
+{
+	NSDictionary *d = PresetStored(slot);
+	EffectPreset p;
+
+	if (slot < 0 || slot >= kPresetCount)
+		slot = kPresetFlat;
+	p = kPresetFactory[slot];
+	if (d != nil) {
+		p.bassGain = [[d objectForKey:@"bass"] floatValue];
+		p.trebleGain = [[d objectForKey:@"treble"] floatValue];
+		p.reverbPreset = [[d objectForKey:@"reverbType"] intValue];
+		p.reverbMix = [[d objectForKey:@"reverbMix"] floatValue];
+		p.limiterBoost = [[d objectForKey:@"limiter"] floatValue];
+	}
+	return p;
+}
+
+static void
+PresetSave(int slot, EffectPreset p)
+{
+	NSDictionary *d;
+
+	if (slot <= kPresetFlat || slot >= kPresetCount)
+		return;
+	d = [NSDictionary dictionaryWithObjectsAndKeys:
+		[NSNumber numberWithFloat:p.bassGain], @"bass",
+		[NSNumber numberWithFloat:p.trebleGain], @"treble",
+		[NSNumber numberWithInt:p.reverbPreset], @"reverbType",
+		[NSNumber numberWithFloat:p.reverbMix], @"reverbMix",
+		[NSNumber numberWithFloat:p.limiterBoost], @"limiter",
+		nil];
+	[[NSUserDefaults standardUserDefaults] setObject:d forKey:PresetKey(slot)];
+}
 
 static CGFloat
 CenteredLabelY(CGFloat rowY, NSFont *font)
@@ -206,6 +285,9 @@ DLSOutputDevicesChanged(AudioObjectID objectID, UInt32 numberAddresses,
 	NSTextField *volumeValue;
 	NSPopUpButton *outputPopup;
 	int observingOutputs;
+	NSButton *presetButtons[kPresetCount];
+	NSButton *presetMemoryButton;
+	int selectedPreset;
 }
 
 static const char *kReverbNames[13] = {
@@ -362,6 +444,9 @@ static const char *kReverbNames[13] = {
 	[amyMixSlider release];
 	[volumeSlider release];
 	[outputPopup release];
+	for (int i = 0; i < kPresetCount; i++)
+		[presetButtons[i] release];
+	[presetMemoryButton release];
 	[trimValue release];
 	[bassValue release];
 	[trebleValue release];
@@ -649,6 +734,103 @@ enum {
 	[self saveSettings];
 }
 
+/* [FLAT] [1] [2] [3] [4] [5] [Memory] across the slider column. */
+- (void)addPresetRowAtY:(CGFloat)y
+{
+	const CGFloat gap = 4;
+	const CGFloat flatW = 52;
+	const CGFloat slotW = 36;
+	const CGFloat memW = 56;
+	const CGFloat h = 24;
+	CGFloat x = kMargin + kLabelW + 8;
+	CGFloat right = kPanelW - kMargin;
+	int i;
+
+	selectedPreset = -1;
+	for (i = 0; i < kPresetCount; i++) {
+		CGFloat w = (i == kPresetFlat) ? flatW : slotW;
+		NSButton *b = [[NSButton alloc] initWithFrame:NSMakeRect(x, y + (kRowH - h) * 0.5, w, h)];
+
+		[b setTag:i];
+		[b setButtonType:NSButtonTypePushOnPushOff];
+		[b setBezelStyle:NSBezelStyleRounded];
+		[b setTarget:self];
+		[b setAction:@selector(presetClicked:)];
+		[[window contentView] addSubview:b];
+		presetButtons[i] = b;
+		x += w + gap;
+	}
+	presetMemoryButton = [[NSButton alloc] initWithFrame:NSMakeRect(right - memW, y + (kRowH - h) * 0.5, memW, h)];
+	[presetMemoryButton setTitle:NSLocalizedString(@"Effect Preset Memory", @"effect preset memory button")];
+	[presetMemoryButton setBezelStyle:NSBezelStyleRounded];
+	[presetMemoryButton setTarget:self];
+	[presetMemoryButton setAction:@selector(presetMemoryClicked:)];
+	[[window contentView] addSubview:presetMemoryButton];
+	[self refreshPresetButtons];
+}
+
+- (void)refreshPresetButtons
+{
+	int i;
+
+	for (i = 0; i < kPresetCount; i++) {
+		NSString *title;
+
+		if (i == kPresetFlat)
+			title = @"FLAT";
+		else if (PresetStored(i) != nil)
+			title = [NSString stringWithFormat:@"%d*", i];
+		else
+			title = [NSString stringWithFormat:@"%d", i];
+		[presetButtons[i] setTitle:title];
+		[presetButtons[i] setState:(i == selectedPreset ? NSControlStateValueOn : NSControlStateValueOff)];
+	}
+}
+
+- (void)presetClicked:(id)sender
+{
+	int n = (int)[sender tag];
+	EffectPreset p;
+	DLSEffectSettings s;
+
+	if (n < 0 || n >= kPresetCount) {
+		[self refreshPresetButtons];
+		return;
+	}
+	selectedPreset = n;
+	p = PresetLoad(n);
+	[bassSlider setDoubleValue:p.bassGain];
+	[trebleSlider setDoubleValue:p.trebleGain];
+	if (p.reverbPreset < 0 || p.reverbPreset > 12)
+		p.reverbPreset = 3;
+	[reverbPopup selectItemWithTag:p.reverbPreset];
+	[mixSlider setDoubleValue:p.reverbMix];
+	[limitSlider setDoubleValue:p.limiterBoost];
+	[self refreshValueLabels];
+	[self refreshPresetButtons];
+	s = [self settingsFromControls];
+	CoreMIDISetDLSEffects(&s);
+	[self saveSettings];
+}
+
+- (void)presetMemoryClicked:(id)sender
+{
+	EffectPreset p;
+
+	(void)sender;
+	if (selectedPreset <= kPresetFlat || selectedPreset >= kPresetCount) {
+		NSBeep();
+		return;
+	}
+	p.bassGain = (float)[bassSlider doubleValue];
+	p.trebleGain = (float)[trebleSlider doubleValue];
+	p.reverbPreset = (int)[reverbPopup selectedTag];
+	p.reverbMix = (float)[mixSlider doubleValue];
+	p.limiterBoost = (float)[limitSlider doubleValue];
+	PresetSave(selectedPreset, p);
+	[self refreshPresetButtons];
+}
+
 - (void)fillRoomPopup:(int)preset
 {
 	int i;
@@ -766,6 +948,9 @@ enum {
 	       phrase:@"set 0 dB"];
 	y -= kRowStep;
 
+	[self addPresetRowAtY:y];
+	y -= kRowStep;
+
 	bassLabel = [self addLabel:@"Bass Gain" y:y];
 	[self armReset:kResetBass
 		label:bassLabel
@@ -827,6 +1012,10 @@ enum {
 {
 	NSControl *controls[17];
 	int i, n;
+
+	for (i = 0; i < kPresetCount; i++)
+		[presetButtons[i] setEnabled:on];
+	[presetMemoryButton setEnabled:on];
 
 	controls[0] = trimLabel;
 	controls[1] = trimSlider;
