@@ -557,6 +557,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.\n\nCopyright (c) Keitarou Hiraki, Font Silo
 "About the AMY Synth" = "AMYシンセについて";
 "Mixer and Effects" = "ミキサーとエフェクト";
 "About ABC Files" = "ABCファイルについて";
+"Definition File Extensions" = "定義ファイル拡張項目";
 
 /* Help → Keyboard Viewer */
 "Keyboard Viewer" = "キーボードビューア";

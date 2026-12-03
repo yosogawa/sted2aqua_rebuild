@@ -1,0 +1,185 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN"
+        "http://www.w3.org/MarkUp/Wilbur/HTML32.dtd">
+<html lang="en">
+<head>
+	<meta http-equiv="content-type" content="text/html; charset=utf-8">
+	<title>Definition File Extensions</title>
+	<meta name="AppleTitle" content="STed2_help">
+</head>
+<body>
+<style>
+body {
+  font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN",
+               "Helvetica Neue", Arial, Meiryo, sans-serif;
+  font-size: 14pt;
+}
+table {
+  border-collapse: collapse;
+  margin: 0 0 1em 0;
+}
+th, td {
+  border: 1px solid #999;
+  padding: 4pt 8pt;
+}
+th {
+  background: #e8e8e8;
+}
+td:first-child {
+  font-family: "Hiragino Kaku Gothic ProN", monospace;
+}
+</style>
+
+<h1>Definition File Extensions</h1>
+<p>
+This page lists the items STed2 plus has added to the definition files and the configuration file (sted2.cnf) of the original version.
+For the basic specification of the sound module definition file, see
+<a href="sted2def_doc.html">Module Define File Specification</a>.
+</p>
+
+<h2 id="deffile">Sound Module Definition File Selected with UNIT SEL</h2>
+<p>
+These are saved as a result of operating UNIT SEL, so you normally do not need to edit them.
+</p>
+<table>
+<tr><th>Item</th><th>Meaning</th></tr>
+<tr><td><code>#def_file=</code></td><td>Path of the sound module definition file. Kept for compatibility; if <code>#def_file_a/#def_file_b</code> are present, they take precedence.</td></tr>
+<tr><td><code>#def_file_a=</code></td><td>Path of sound module definition file A</td></tr>
+<tr><td><code>#def_file_b=</code></td><td>Path of sound module definition file B</td></tr>
+</table>
+
+<h2 id="font">Fonts</h2>
+<p>
+These are saved as a result of GUI actions, so you normally do not need to edit them.
+</p>
+<table>
+<tr><th>Item</th><th>Meaning</th></tr>
+<tr><td><code>#mac_font=</code></td><td>The PostScript name of the NSFont used for the screen on macOS</td></tr>
+</table>
+
+<h2 id="midi">MIDI</h2>
+<p>
+These are saved as a result of GUI actions, so you normally do not need to edit them.
+</p>
+<table>
+<tr><th>Item</th><th>Meaning</th></tr>
+<tr><td><code>#midi_device_input=</code></td><td>MIDI input device names (comma-separated)</td></tr>
+<tr><td><code>#midi_device_output=</code></td><td>MIDI output device names (comma-separated, in Out1, Out2 order)</td></tr>
+<tr><td><code>#midi_device_output_clock=</code></td><td>MIDI output clocks for Out1 and Out2 (0/1, comma-separated)</td></tr>
+<tr><td><code>#thrumode=</code></td><td>THRU MODE (on/off)</td></tr>
+</table>
+
+<h2 id="dls">DLS Synth, Mixer, and Total Effect</h2>
+<p>
+These are saved as a result of GUI actions, so you normally do not need to edit them.
+</p>
+<table>
+<tr><th>Item</th><th>Meaning</th></tr>
+<tr><td><code>#dls_synth_font=</code></td><td>DLS 1 Bank SoundFont file name</td></tr>
+<tr><td><code>#dls_synth_font2=</code></td><td>DLS 2 Bank SoundFont file name</td></tr>
+<tr><td><code>#dls_synth_reverbtype=</code></td><td>Reverb bus type (0 to 12)</td></tr>
+<tr><td><code>#dls_mixer_dls=</code></td><td>DLS Synth 1 volume</td></tr>
+<tr><td><code>#dls_mixer_dls2=</code></td><td>DLS Synth 2 volume</td></tr>
+<tr><td><code>#dls_mixer_amy=</code></td><td>AMY volume</td></tr>
+<tr><td><code>#dls_total_effect=</code></td><td>Total Effect on/off (0=OFF / 1=ON)</td></tr>
+<tr><td><code>#dls_eq_global_gain=</code></td><td>Trim</td></tr>
+<tr><td><code>#dls_bass_gain=</code></td><td>Bass Gain</td></tr>
+<tr><td><code>#dls_treble_gain=</code></td><td>Treble Gain</td></tr>
+<tr><td><code>#dls_reverb_type=</code></td><td>Total Effect reverb type (0 to 12)</td></tr>
+<tr><td><code>#dls_reverb_mix=</code></td><td>Reverb Mix</td></tr>
+<tr><td><code>#dls_limiter_boost=</code></td><td>Limiter Boost</td></tr>
+<tr><td><code>#dls_volume=</code></td><td>Total Volume</td></tr>
+<tr><td><code>#dls_output_device=</code></td><td>Output device</td></tr>
+</table>
+
+<h2 id="keymap">Keyboard Map</h2>
+<h3>Left side (X68000 key labels)</h3>
+<p>
+For details, see the Keyboard Viewer.<br>
+(The arrow keys, &#8592;&#8595;&#8593;&#8594;, cannot be defined with #key_. They are fixed to the built-in preset.)
+</p>
+<table>
+<tr><th>Left side</th><th>X68000 key label</th></tr>
+<tr><td><code>#key_f1     =</code></td><td>[F1]</td></tr>
+<tr><td><code>#key_f2     =</code></td><td>[F2]</td></tr>
+<tr><td><code>#key_f3     =</code></td><td>[F3]</td></tr>
+<tr><td><code>#key_f4     =</code></td><td>[F4]</td></tr>
+<tr><td><code>#key_f5     =</code></td><td>[F5]</td></tr>
+<tr><td><code>#key_f6     =</code></td><td>[F6]</td></tr>
+<tr><td><code>#key_f7     =</code></td><td>[F7]</td></tr>
+<tr><td><code>#key_f8     =</code></td><td>[F8]</td></tr>
+<tr><td><code>#key_f9     =</code></td><td>[F9]</td></tr>
+<tr><td><code>#key_f10    =</code></td><td>[F10]</td></tr>
+<tr><td><code>#key_xf1    =</code></td><td>[XF1]</td></tr>
+<tr><td><code>#key_xf2    =</code></td><td>[XF2]</td></tr>
+<tr><td><code>#key_xf3    =</code></td><td>[XF3]</td></tr>
+<tr><td><code>#key_xf4    =</code></td><td>[XF4]</td></tr>
+<tr><td><code>#key_xf5    =</code></td><td>[XF5]</td></tr>
+<tr><td><code>#key_kigo   =</code></td><td>[KIGOU]</td></tr>
+<tr><td><code>#key_toroku =</code></td><td>[TOROKU]</td></tr>
+<tr><td><code>#key_ins    =</code></td><td>[INS]</td></tr>
+<tr><td><code>#key_del    =</code></td><td>[DEL]</td></tr>
+<tr><td><code>#key_home   =</code></td><td>[HOME]</td></tr>
+<tr><td><code>#key_undo   =</code></td><td>[UNDO]</td></tr>
+<tr><td><code>#key_rup    =</code></td><td>[ROLL UP]</td></tr>
+<tr><td><code>#key_rdown  =</code></td><td>[ROLL DOWN]</td></tr>
+<tr><td><code>#key_kana   =</code></td><td>[KANA]</td></tr>
+<tr><td><code>#key_help   =</code></td><td>[HELP]</td></tr>
+<tr><td><code>#key_opt1   =</code></td><td>[OPT.1]</td></tr>
+<tr><td><code>#key_opt2   =</code></td><td>[OPT.2]</td></tr>
+<tr><td><code>#key_clr   =</code></td><td>[CLR]</td></tr>
+</table>
+
+<h3>Right side (Mac key names)</h3>
+<p>
+The following Mac key names can be used.
+</p>
+<table>
+<tr><th>Notation</th><th>Meaning</th></tr>
+<tr><td><code>f1</code> to <code>f12</code></td><td>Mac function keys</td></tr>
+<tr><td><code>space</code> / <code>up</code> / <code>down</code> / <code>left</code> / <code>right</code></td><td>Space / arrow keys</td></tr>
+<tr><td><code>delete</code> / <code>home</code> / <code>end</code> / <code>page_up</code> / <code>page_down</code> / <code>clear</code></td><td>Delete / Home / End / PageUp / PageDown / Clear</td></tr>
+<tr><td><code>eisu</code> / <code>kana</code></td><td>Eisu / Kana</td></tr>
+<tr><td>Alphanumeric or symbol single-character tokens (for example <code>1</code>, <code>_</code>, <code>\</code>, <code>-</code>)</td><td>The key for that character</td></tr>
+<tr><td><code>option--</code></td><td>Writing a <code>-</code> after a modifier is also supported; it is read as Option + the <code>-</code> key.</td></tr>
+</table>
+<p>
+META keys available for combination (modifiers)
+</p>
+<table>
+<tr><th>Notation</th><th>Meaning</th></tr>
+<tr><td><code>control-…</code> (<code>c</code> / <code>ctrl</code> also accepted)</td><td>(Mac Control)</td></tr>
+<tr><td><code>option-…</code> (<code>o</code> / <code>opt</code> also accepted)</td><td>(Mac Option)</td></tr>
+</table>
+<p>
+<code>command</code>, Shift, and <code>fn</code> cannot be used as <code>#key_</code> modifiers. Shift is included in the character itself.
+</p>
+
+<p>
+Even if you do not write #key_, the following built-in bindings are available. The arrow keys are fixed to these defaults.
+</p>
+<table>
+<tr><th>Left side</th><th>Right side</th></tr>
+<tr><td><code>#key_f1     =</code></td><td>f1</td></tr>
+<tr><td><code>#key_f2     =</code></td><td>f2</td></tr>
+<tr><td><code>#key_f3     =</code></td><td>f3</td></tr>
+<tr><td><code>#key_f4     =</code></td><td>f4</td></tr>
+<tr><td><code>#key_f5     =</code></td><td>f5</td></tr>
+<tr><td><code>#key_f6     =</code></td><td>f6</td></tr>
+<tr><td><code>#key_f7     =</code></td><td>f7</td></tr>
+<tr><td><code>#key_f8     =</code></td><td>f8</td></tr>
+<tr><td><code>#key_f9     =</code></td><td>f9</td></tr>
+<tr><td><code>#key_f10    =</code></td><td>f10</td></tr>
+<tr><td><code>#key_kigo   =</code></td><td>f11</td></tr>
+<tr><td><code>#key_toroku =</code></td><td>f12</td></tr>
+<tr><td><code>#key_del    =</code></td><td>delete</td></tr>
+<tr><td><code>#key_home   =</code></td><td>home</td></tr>
+<tr><td><code>#key_rup    =</code></td><td>page_up</td></tr>
+<tr><td><code>#key_rdown  =</code></td><td>page_down</td></tr>
+<tr><td><code>#key_clr   =</code></td><td>clear</td></tr>
+</table>
+
+<p><a href="plus.html">STed2 plus Features</a></p>
+<p><a href="index.html">Back to Contents</a></p>
+
+</body>
+</html>

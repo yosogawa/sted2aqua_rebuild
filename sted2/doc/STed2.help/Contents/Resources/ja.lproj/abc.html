@@ -17,7 +17,194 @@ body {
 
 <h1>ABCファイルについて</h1>
 
-<p>本文は後で整えます。</p>
+<p>「ABC記譜法」は、イギリスのChris Walshawという人によって1991年に考案されたテキストによる楽譜の表現方法のことです。
+現在、ABC2.2 というバージョンが標準となっています。STed2はこのABC記譜法に対応しており、ABCファイルを読み込むことができます。
+<a href="http://abcnotation.com/wiki/abc:standard:v2.2" target="_blank">ABC記譜法の詳細については、こちらのページ</a>をご覧ください。<br>
+ABCのMIDI仕様は、正式仕様ではなく、abc2midi ツールで定義された拡張仕様です。しかしほぼデファクトな仕様であることから、STed2 はこの形式をMIDIコマンドに変換しています。<br>
+<a href="https://github.com/ro-ag/croma/blob/main/docs/midi-directives.md" target="_blank">%%MIDI directive handling</a>
+</p>
+
+<p>
+クリエイティブ・コモンズ CC BY 4.0 ライセンスである、<a href="https://zenodo.org/records/1234567" target="_blank">Zenodo - ABC Notation Dataset</a>で拾った楽譜を掲載します。これが本来の形式
+</p>
+
+<style>
+  .code-block {
+    background-color: #4e4d4d; /* 背景色 */
+    color: #d4d4d4;            /* 基本の文字色 */
+    padding: 12px;
+    border-radius: 6px;
+    overflow-x: auto;
+    font-family: Consolas, Monaco, monospace;
+  }
+  .tag { color: #569cd6; }     /* タグの色 */
+  .attr { color: #9cdcfe; }    /* 属性名の色 */
+  .val { color: #ce9178; }     /* 値（文字列）の色 */
+</style>
+<style>
+  .gray-code-box {
+    background-color: #363232; /* 背景色：濃い灰色 */
+    color: #ffffff;            /* 文字色：白 */
+    padding: 12px;             /* 内側の余白 */
+    border-radius: 6px;        /* 角を少し丸くする */
+    overflow-x: auto;          /* 横に長いコードはスクロールさせる */
+    font-family: Consolas, Monaco, "Courier New", monospace; /* 等幅フォント */
+    font-size: 14px;
+    line-height: 1.5;
+  }
+</style>
+
+
+<pre class="code-block"><code>
+X:1
+T:001 - AntÃ­fona
+T:Letra: Henry Maxwell Wright (1849-1931)
+T:MÃºsica: William Henry Monk (1823-1889)
+L:1/4
+M:4/4
+K:Eb
+W:
+W:
+W:1. A Ti, Ã³ Deus, fiel e bom Senhor.
+W:   Eterno Pai, Supremo Benfeitor,
+W:   NÃ³s, os teus servos, vimos dar louvor,
+W:   Aleluia! Aleluia!
+W:
+W:2. A Ti, Deus Filho, Salvador Jesus,
+W:   Da graÃ§a a fonte, da verdade a luz,
+W:   Por teu amor, medido pela cruz,
+W:   Aleluia! Aleluia!
+W:
+W:3. A Ti, Ã³ Deus, real Consolador,
+W:   Divino fogo, santificador,
+W:   Que nos anima e nos acende o amor,
+W:   Aleluia! Aleluia!
+W:
+W:4. A Ti, Deus trino, Poderoso Deus,
+W:   Que estÃ¡s presente sempre junto aos teus,
+W:   A ministrar as bÃªnÃ§Ã£os lÃ¡ dos cÃ©us,
+W:   Aleluia! Aleluia!
+E:20
+V:1 treble
+"Eb"G2 "Bb"G F | "Cm"E2 "Gm"B2 | "Ab"c B B "Bb"A | "Eb"G4 | G2 A B | "Ab"c2 "Eb"B2 | "Fm7"A F G "F7"=A | "Bb"B4 | "Eb"G2 "Bb"G F | "Cm"E2 "Gm"B2 | "Ab"B _A "C7"A G | "Fm"F4 | %12
+w: 1.~A Ti, Ã³ Deus, fi-el e bom Se-nhor. E-ter-no Pai, Su-pre-mo Ben-fei-tor, NÃ³s, os teus ser-vos, vi-mos dar lou-vor,
+w: 2.A Ti, Deus Fi-lho, Sal-va-dor Je-sus, Da gra-Ã§aa fon-te, da ver-da-dea luz, Por teu a-mor, me-di-do pe-la cruz, 
+w: 3.A Ti, Ã³ Deus, re-al Con-so-la-dor, Di-vi-no fo-go, san-ti-fi-ca-dor, Que nos a-ni-mae nos a-cen-deoa-mor,
+w: 4.A Ti, Deus tri-no, Po-de-ro-so Deus, Quees-tÃ¡s pre-sen-te sem-pre jun-toaos teus, A mi-nis-trar as bÃªn-Ã§Ã£os lÃ¡ dos cÃ©us, 
+ "Bb7"F2 G A | "Eb"G F "Ab"E A | "Eb/Bb"G2 "Bb7"F2 | "Eb"E4 |] %16
+w:A_le-lui-a! A-le-lui_a!
+w:A_le-lui-a! A-le-lui_a!
+w:A_le-lui-a! A-le-lui_a!
+w:A_le-lui-a! A-le-lui_a!
+</code></pre>
+
+<h2>生成AIに作曲させたプロンプト例</h2>
+<p>
+MIDI拡張で出力してくれました。LLMは文法をよく間違えるので、プロンプトで "最初の行は X:1 から始めてください" などの縛りを入れることが重要です。まあ、汎用LLMの出力結果そのものは本職の音楽生成AIでないので、あんまり期待しないほうがいいです。
+</p>
+
+
+<pre class="gray-code-box">
+<code>
+MIDI拡張されたABC記譜法（abc2midi対応）で、以下の条件のバンド譜を作成してください。
+
+【条件】
+・長さ：8小節
+・ジャンル：ロック
+・テンポ：BPM 130（Q:1/4=130）
+・パート構成：ギター、ピアノ、ベース、ドラム（V:1〜V:4で分離）
+・音源指定：各パートに %%MIDI channel と %%MIDI program（0始まりのGMプログラム番号）を明記すること
+・ドラム：チャンネル10（%%MIDI channel 10）を使用し、GMドラムマップ（バスドラ=36/C,,、スネア=38/D,,、ハイハット=42/^F,,）でリズムを記述すること
+・最初の行は X:1 から始めてください。
+</code>
+</pre>
+
+<h3>Gemini</h3>
+<pre class="code-block"><code>
+X:1
+T:Rock Band Groove
+M:4/4
+L:1/8
+Q:1/4=130
+K:C
+%%score (1 2 3 4)
+%
+V:1 name="Guitar" clef=treble
+%%MIDI channel 1
+%%MIDI program 1 30
+[C2G2c2] z [C2G2c2] [CGc] [C2G2c2] | [G,2D2G2] z [G,2D2G2] [G,DG] [G,2D2G2] | \
+[A,2E2A2] z [A,2E2A2] [A,EA] [A,2E2A2] | [F,2C2F2] z [F,2C2F2] [G,DG] [G,2D2G2] | \
+[C2G2c2] z [C2G2c2] [CGc] [C2G2c2] | [G,2D2G2] z [G,2D2G2] [G,DG] [G,2D2G2] | \
+[F,2C2F2] [F,CF] [F,2C2F2] [G,DG] [G,2D2G2] | [C6G6c6] z2 |]
+%
+V:2 name="Piano" clef=treble
+%%MIDI channel 2
+%%MIDI program 2 1
+[EGc]2 [EGc]2 [EGc]2 [EGc]2 | [DGB]2 [DGB]2 [DGB]2 [DGB]2 | \
+[EAc]2 [EAc]2 [EAc]2 [EAc]2 | [FAc]2 [FAc]2 [DGB]2 [DGB]2 | \
+[EGc]2 [EGc]2 [EGc]2 [EGc]2 | [DGB]2 [DGB]2 [DGB]2 [DGB]2 | \
+[FAc]2 [FAc]2 [DGB]2 [DGB]2 | [EGc]6 z2 |]
+%
+V:3 name="Bass" clef=bass
+%%MIDI channel 3
+%%MIDI program 3 34
+C,C, C,C, C,C, E,G, | G,,G,, G,,G,, G,,G,, B,,D, | \
+A,,A,, A,,A,, A,,A,, C,E, | F,,F,, F,,F,, G,,G,, B,,D, | \
+C,C, C,C, C,C, E,G, | G,,G,, G,,G,, G,,G,, B,,D, | \
+F,,F,, F,,F,, G,,G,, B,,D, | C,6 z2 |]
+%
+V:4 name="Drums" clef=perc
+%%MIDI channel 10
+[C,,^F,,] ^F,, [D,,^F,,] ^F,, [C,,^F,,] ^F,, [D,,^F,,] ^F,, | \
+[C,,^F,,] ^F,, [D,,^F,,] ^F,, [C,,^F,,] ^F,, [D,,^F,,] ^F,, | \
+[C,,^F,,] ^F,, [D,,^F,,] ^F,, [C,,^F,,] ^F,, [D,,^F,,] ^F,, | \
+[C,,^F,,] ^F,, [D,,^F,,] ^F,, [C,,^F,,] [D,,^F,,] [D,,^F,,] [D,,^F,,] | \
+[C,,^F,,] ^F,, [D,,^F,,] ^F,, [C,,^F,,] ^F,, [D,,^F,,] ^F,, | \
+[C,,^F,,] ^F,, [D,,^F,,] ^F,, [C,,^F,,] ^F,, [D,,^F,,] ^F,, | \
+[C,,^F,,] ^F,, [D,,^F,,] ^F,, [C,,^F,,] ^F,, [D,,^F,,] ^F,, | \
+[C,,^F,,] ^F,, [D,,^F,,] ^F,, [C,,^A,,]2 z2 |]
+</code></pre>
+
+<h3>Grok 4.7</h3>
+<pre class="code-block"><code>
+X:1
+T:8-Bar Rock Band
+M:4/4
+L:1/8
+Q:1/4=130
+K:C
+V:1 name="Guitar" snm="Gtr"
+%%MIDI channel 1
+%%MIDI program 30
+V:2 name="Piano" snm="Pno"
+%%MIDI channel 2
+%%MIDI program 0
+V:3 name="Bass" snm="Bas"
+%%MIDI channel 3
+%%MIDI program 33
+V:4 name="Drums" snm="Drm"
+%%MIDI channel 10
+%%MIDI program 0
+
+V:1
+| [C,G,]2 [C,G,]2 [C,G,]2 [C,G,]2 | [G,D]2 [G,D]2 [G,D]2 [G,D]2 | [A,E]2 [A,E]2 [A,E]2 [A,E]2 | [F,C]2 [F,C]2 [F,C]2 [F,C]2 |
+| [C,G,]2 [C,G,]2 [C,G,]2 [C,G,]2 | [G,D]2 [G,D]2 [G,D]2 [G,D]2 | [A,E]2 [A,E]2 [A,E]2 [A,E]2 | [F,C]2 [F,C]2 [C,G,]2 [C,G,]2 |
+
+V:2
+| [CEG]2 [CEG]2 [CEG]2 [CEG]2 | [GBD]2 [GBD]2 [GBD]2 [GBD]2 | [ACE]2 [ACE]2 [ACE]2 [ACE]2 | [FAC]2 [FAC]2 [FAC]2 [FAC]2 |
+| [CEG]2 [CEG]2 [CEG]2 [CEG]2 | [GBD]2 [GBD]2 [GBD]2 [GBD]2 | [ACE]2 [ACE]2 [ACE]2 [ACE]2 | [FAC]2 [FAC]2 [CEG]2 [CEG]2 |
+
+V:3
+| C,,2 C,,2 C,,2 C,,2 | G,,2 G,,2 G,,2 G,,2 | A,,2 A,,2 A,,2 A,,2 | F,,2 F,,2 F,,2 F,,2 |
+| C,,2 C,,2 C,,2 C,,2 | G,,2 G,,2 G,,2 G,,2 | A,,2 A,,2 A,,2 A,,2 | F,,2 F,,2 C,,2 C,,2 |
+
+V:4
+| [C,,^F,,] ^F,, [D,,^F,,] ^F,, [C,,^F,,] ^F,, [D,,^F,,] ^F,, | [C,,^F,,] ^F,, [D,,^F,,] ^F,, [C,,^F,,] ^F,, [D,,^F,,] ^F,, | [C,,^F,,] ^F,, [D,,^F,,] ^F,, [C,,^F,,] ^F,, [D,,^F,,] ^F,, | [C,,^F,,] ^F,, [D,,^F,,] ^F,, [C,,^F,,] ^F,, [D,,^F,,] ^F,, |
+| [C,,^F,,] ^F,, [D,,^F,,] ^F,, [C,,^F,,] ^F,, [D,,^F,,] ^F,, | [C,,^F,,] ^F,, [D,,^F,,] ^F,, [C,,^F,,] ^F,, [D,,^F,,] ^F,, | [C,,^F,,] ^F,, [D,,^F,,] ^F,, [C,,^F,,] ^F,, [D,,^F,,] ^F,, | [C,,^F,,] ^F,, [D,,^F,,] ^F,, [C,,^F,,] ^F,, [D,,^F,,] ^F,, |
+</code></pre>
+
+
+
 
 <p><a href="plus.html">STed2 plus 独自の機能</a></p>
 <p><a href="index.html">目次へ戻る</a></p>

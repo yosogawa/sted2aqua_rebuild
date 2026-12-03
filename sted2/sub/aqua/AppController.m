@@ -1123,8 +1123,8 @@ playbackItemEnabled(NSInteger tag)
 	NSMenu *sub;
 	NSMenuItem *top, *item;
 	NSInteger i, n, at;
-	NSString *titles[5];
-	NSString *pages[5];
+	NSString *titles[6];
+	NSString *pages[6];
 
 	if (help == nil)
 		return;
@@ -1133,13 +1133,15 @@ playbackItemEnabled(NSInteger tag)
 	titles[2] = NSLocalizedString(@"About the AMY Synth", @"Help menu");
 	titles[3] = NSLocalizedString(@"Mixer and Effects", @"Help menu");
 	titles[4] = NSLocalizedString(@"About ABC Files", @"Help menu");
+	titles[5] = NSLocalizedString(@"Definition File Extensions", @"Help menu");
 	pages[0] = @"plus.html";
 	pages[1] = @"dls.html";
 	pages[2] = @"amy.html";
 	pages[3] = @"mixer.html";
 	pages[4] = @"abc.html";
+	pages[5] = @"deffile_ext.html";
 	sub = [[NSMenu alloc] initWithTitle:titles[0]];
-	for (i = 0; i < 5; i++) {
+	for (i = 0; i < 6; i++) {
 		item = [[NSMenuItem alloc] initWithTitle:titles[i]
 						  action:@selector(showHelpPage:)
 					   keyEquivalent:@""];

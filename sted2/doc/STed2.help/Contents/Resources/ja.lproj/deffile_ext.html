@@ -1,0 +1,184 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN"
+        "http://www.w3.org/MarkUp/Wilbur/HTML32.dtd">
+<html lang="ja">
+<head>
+	<meta http-equiv="content-type" content="text/html; charset=utf-8">
+	<title>定義ファイル拡張項目</title>
+	<meta name="AppleTitle" content="STed2_help">
+</head>
+<body>
+<style>
+body {
+  font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN",
+               "Helvetica Neue", Arial, Meiryo, sans-serif;
+  font-size: 14pt;
+}
+table {
+  border-collapse: collapse;
+  margin: 0 0 1em 0;
+}
+th, td {
+  border: 1px solid #999;
+  padding: 4pt 8pt;
+}
+th {
+  background: #e8e8e8;
+}
+td:first-child {
+  font-family: "Hiragino Kaku Gothic ProN", monospace;
+}
+</style>
+
+<h1>定義ファイル拡張項目</h1>
+<p>
+STed2 plus で、オリジナル版の定義ファイルと設定ファイル(sted2.cnf)に対して拡張した項目の一覧です。
+音源定義ファイルの基本仕様は <a href="sted2def_doc.html">音源定義ファイル仕様</a> を参照してください。
+</p>
+
+<h2 id="deffile">UNIT SELで選択した音源定義ファイル</h2>
+<p>
+UNIT SELが操作した結果の保存内容なので基本的にEDITする必要はないです
+</p>
+<table>
+<tr><th>項目</th><th>意味</th></tr>
+<tr><td><code>#def_file=</code></td><td>音源定義ファイルのパス, 互換性維持のために残してある。<code>#def_file_a/#def_file_b</code>が存在すればそちらが優先</td></tr>
+<tr><td><code>#def_file_a=</code></td><td>音源定義ファイルAのパス</td></tr>
+<tr><td><code>#def_file_b=</code></td><td>音源定義ファイルBのパス</td></tr>
+</table>
+
+<h2 id="font">フォント</h2>
+<p>
+GUIが操作した結果の保存内容なのでEDITする必要はないです
+</p>
+<table>
+<tr><th>項目</th><th>意味</th></tr>
+<tr><td><code>#mac_font=</code></td><td>macOSで画面に使用する NSFont の PostScript 名</td></tr>
+</table>
+
+<h2 id="midi">MIDI</h2>
+<p>
+GUIが操作した結果の保存内容なのでEDITする必要はないです
+</p>
+<table>
+<tr><th>項目</th><th>意味</th></tr>
+<tr><td><code>#midi_device_input=</code></td><td>MIDI入力デバイス名（カンマ区切り）</td></tr>
+<tr><td><code>#midi_device_output=</code></td><td>MIDI出力デバイス名（Out1,Out2 の順でカンマ区切り）</td></tr>
+<tr><td><code>#midi_device_output_clock=</code></td><td>MIDI出力クロック Out1,Out2（0/1 をカンマ区切り）</td></tr>
+<tr><td><code>#thrumode=</code></td><td>THRU MODE (on/off)</td></tr>
+</table>
+
+<h2 id="dls">DLSシンセ・ミキサー・トータルエフェクト系</h2>
+<p>
+GUIが操作した結果の保存内容なのでEDITする必要はないです
+</p>
+<table>
+<tr><th>項目</th><th>意味</th></tr>
+<tr><td><code>#dls_synth_font=</code></td><td>DLS 1 Bank SoundFontファイル名</td></tr>
+<tr><td><code>#dls_synth_font2=</code></td><td>DLS 2 Bank SoundFontファイル名</td></tr>
+<tr><td><code>#dls_synth_reverbtype=</code></td><td>リバーブバスの種別（0〜12）</td></tr>
+<tr><td><code>#dls_mixer_dls=</code></td><td>DLS Synth 1 の音量</td></tr>
+<tr><td><code>#dls_mixer_dls2=</code></td><td>DLS Synth 2 の音量</td></tr>
+<tr><td><code>#dls_mixer_amy=</code></td><td>AMY の音量</td></tr>
+<tr><td><code>#dls_total_effect=</code></td><td>Total Effect の ON/OFF（0=OFF / 1=ON）</td></tr>
+<tr><td><code>#dls_eq_global_gain=</code></td><td>Trim</td></tr>
+<tr><td><code>#dls_bass_gain=</code></td><td>Bass Gain</td></tr>
+<tr><td><code>#dls_treble_gain=</code></td><td>Treble Gain</td></tr>
+<tr><td><code>#dls_reverb_type=</code></td><td>Total Effect の Reverb Type（0〜12）</td></tr>
+<tr><td><code>#dls_reverb_mix=</code></td><td>Reverb Mix</td></tr>
+<tr><td><code>#dls_limiter_boost=</code></td><td>Limiter Boost</td></tr>
+<tr><td><code>#dls_volume=</code></td><td>Total Volume</td></tr>
+<tr><td><code>#dls_output_device=</code></td><td>出力デバイス</td></tr>
+</table>
+
+<h2 id="keymap">キーボードマップ</h2>
+<h3>左辺(x68000キートップ)</h3>
+<p>
+詳細はキーボードビューアで確認してください。<br>
+（矢印キー「↑↓←→」は #key_ で定義できません。内蔵プリセットに固定です）
+</p>
+<table>
+<tr><th>左辺</th><th>X68000キートップ</th></tr>
+<tr><td><code>#key_f1     =</code></td><td>[F1]</td></tr>
+<tr><td><code>#key_f2     =</code></td><td>[F2]</td></tr>
+<tr><td><code>#key_f3     =</code></td><td>[F3]</td></tr>
+<tr><td><code>#key_f4     =</code></td><td>[F4]</td></tr>
+<tr><td><code>#key_f5     =</code></td><td>[F5]</td></tr>
+<tr><td><code>#key_f6     =</code></td><td>[F6]</td></tr>
+<tr><td><code>#key_f7     =</code></td><td>[F7]</td></tr>
+<tr><td><code>#key_f8     =</code></td><td>[F8]</td></tr>
+<tr><td><code>#key_f9     =</code></td><td>[F9]</td></tr>
+<tr><td><code>#key_f10    =</code></td><td>[F10]</td></tr>
+<tr><td><code>#key_xf1    =</code></td><td>[XF1]</td></tr>
+<tr><td><code>#key_xf2    =</code></td><td>[XF2]</td></tr>
+<tr><td><code>#key_xf3    =</code></td><td>[XF3]</td></tr>
+<tr><td><code>#key_xf4    =</code></td><td>[XF4]</td></tr>
+<tr><td><code>#key_xf5    =</code></td><td>[XF5]</td></tr>
+<tr><td><code>#key_kigo   =</code></td><td>[記号]</td></tr>
+<tr><td><code>#key_toroku =</code></td><td>[登録]</td></tr>
+<tr><td><code>#key_ins    =</code></td><td>[INS]</td></tr>
+<tr><td><code>#key_del    =</code></td><td>[DEL]</td></tr>
+<tr><td><code>#key_home   =</code></td><td>[HOME]</td></tr>
+<tr><td><code>#key_undo   =</code></td><td>[UNDO]</td></tr>
+<tr><td><code>#key_rup    =</code></td><td>[ROLL UP]</td></tr>
+<tr><td><code>#key_rdown  =</code></td><td>[ROLL DOWN]</td></tr>
+<tr><td><code>#key_kana   =</code></td><td>[かな]</td></tr>
+<tr><td><code>#key_help   =</code></td><td>[HELP]</td></tr>
+<tr><td><code>#key_opt1   =</code></td><td>[OPT.1]</td></tr>
+<tr><td><code>#key_opt2   =</code></td><td>[OPT.2]</td></tr>
+<tr><td><code>#key_clr   =</code></td><td>[CLR]</td></tr>
+</table>
+
+<h3>右辺(macキートップ)</h3>
+<p>
+使えるMacキートップ名は次のとおりです。
+</p>
+<table>
+<tr><th>書き方</th><th>意味</th></tr>
+<tr><td><code>f1</code>〜<code>f12</code></td><td>Macのファンクションキー</td></tr>
+<tr><td><code>space</code> / <code>up</code> / <code>down</code> / <code>left</code> / <code>right</code></td><td>スペース / 矢印キー</td></tr>
+<tr><td><code>delete</code> / <code>home</code> / <code>end</code> / <code>page_up</code> / <code>page_down</code> / <code>clear</code></td><td>Delete / Home / End / PageUp / PageDown / Clear</td></tr>
+<tr><td><code>eisu</code> / <code>kana</code></td><td>英数 / かな</td></tr>
+<tr><td>英数字・記号の1文字トークン(例: <code>1</code>, <code>_</code>, <code>\</code>, <code>-</code>など)</td><td>その文字のキー</td></tr>
+<tr><td><code>option--</code></td><td>修飾子のあとの <code>-</code> は「Option + <code>-</code> キー」と解釈される書き方もサポートしています。</td></tr>
+</table>
+<p>
+組み合わせに使えるMETAキー(修飾子)
+</p>
+<table>
+<tr><th>書き方</th><th>意味</th></tr>
+<tr><td><code>control-…</code>(<code>c</code> / <code>ctrl</code> でも可)</td><td>(MacのControl)</td></tr>
+<tr><td><code>option-…</code>(<code>o</code> / <code>opt</code> でも可)</td><td>(MacのOption)</td></tr>
+</table>
+<p>
+<code>command</code>、Shift、<code>fn</code> は <code>#key_</code> の修飾子として使えません。Shift 入力は文字そのものに含まれます。
+</p>
+
+<p>
+なお#key_ を書かなくても、以下のデフォルトバインディングが内蔵されています。矢印キーはこのデフォルトに固定です。
+</p>
+<table>
+<tr><th>左辺</th><th>右辺</th></tr>
+<tr><td><code>#key_f1     =</code></td><td>f1</td></tr>
+<tr><td><code>#key_f2     =</code></td><td>f2</td></tr>
+<tr><td><code>#key_f3     =</code></td><td>f3</td></tr>
+<tr><td><code>#key_f4     =</code></td><td>f4</td></tr>
+<tr><td><code>#key_f5     =</code></td><td>f5</td></tr>
+<tr><td><code>#key_f6     =</code></td><td>f6</td></tr>
+<tr><td><code>#key_f7     =</code></td><td>f7</td></tr>
+<tr><td><code>#key_f8     =</code></td><td>f8</td></tr>
+<tr><td><code>#key_f9     =</code></td><td>f9</td></tr>
+<tr><td><code>#key_f10    =</code></td><td>f10</td></tr>
+<tr><td><code>#key_kigo   =</code></td><td>f11</td></tr>
+<tr><td><code>#key_toroku =</code></td><td>f12</td></tr>
+<tr><td><code>#key_del    =</code></td><td>delete</td></tr>
+<tr><td><code>#key_home   =</code></td><td>home</td></tr>
+<tr><td><code>#key_rup    =</code></td><td>page_up</td></tr>
+<tr><td><code>#key_rdown  =</code></td><td>page_down</td></tr>
+<tr><td><code>#key_clr   =</code></td><td>clear</td></tr>
+</table>
+
+<p><a href="plus.html">STed2 plus 独自の機能</a></p>
+<p><a href="index.html">目次へ戻る</a></p>
+
+</body>
+</html>
