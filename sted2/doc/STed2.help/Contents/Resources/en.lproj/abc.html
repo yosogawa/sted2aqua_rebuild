@@ -17,7 +17,271 @@ body {
 
 <h1>About ABC Files</h1>
 
-<p>The text on this page will be filled in later.</p>
+<p>"ABC notation" is a text-based method for representing musical scores, devised in 1991 by Chris Walshaw from the United Kingdom.
+Currently, version 2.2 (ABC 2.2) serves as the standard. STed2 supports the loading of files in this format (identified by the .abc file extension).
+For more details on ABC notation, please refer to <a href="http://abcnotation.com/wiki/abc:standard:v2.2" target="_blank">this page</a>.<br>
+The MIDI specification for ABC is not an official standard, but rather an extension defined by the "abc2midi" tool. However, as it has become a de facto standard, STed2 converts this format into MIDI commands.<br>
+<a href="https://github.com/ro-ag/croma/blob/main/docs/midi-directives.md" target="_blank">%%MIDI directive handling</a>
+</p>
+
+<p>
+I am including a musical score retrieved from the <a href="https://zenodo.org/records/1234567" target="_blank">Zenodo - ABC Notation Dataset</a>, which is licensed under the Creative Commons CC BY 4.0 license. This is its original format.
+</p>
+
+<style>
+  .code-block {
+    background-color: #4e4d4d; /* 背景色 */
+    color: #d4d4d4;            /* 基本の文字色 */
+    padding: 12px;
+    border-radius: 6px;
+    overflow-x: auto;
+    font-family: Consolas, Monaco, monospace;
+  }
+  .tag { color: #569cd6; }     /* タグの色 */
+  .attr { color: #9cdcfe; }    /* 属性名の色 */
+  .val { color: #ce9178; }     /* 値（文字列）の色 */
+</style>
+<style>
+  .gray-code-box {
+    background-color: #363232; /* 背景色：濃い灰色 */
+    color: #ffffff;            /* 文字色：白 */
+    padding: 12px;             /* 内側の余白 */
+    border-radius: 6px;        /* 角を少し丸くする */
+    overflow-x: auto;          /* 横に長いコードはスクロールさせる */
+    font-family: Consolas, Monaco, "Courier New", monospace; /* 等幅フォント */
+    font-size: 14px;
+    line-height: 1.5;
+  }
+</style>
+
+
+<pre class="code-block"><code>
+X:1
+T:001 - AntÃ­fona
+T:Letra: Henry Maxwell Wright (1849-1931)
+T:MÃºsica: William Henry Monk (1823-1889)
+L:1/4
+M:4/4
+K:Eb
+W:
+W:
+W:1. A Ti, Ã³ Deus, fiel e bom Senhor.
+W:   Eterno Pai, Supremo Benfeitor,
+W:   NÃ³s, os teus servos, vimos dar louvor,
+W:   Aleluia! Aleluia!
+W:
+W:2. A Ti, Deus Filho, Salvador Jesus,
+W:   Da graÃ§a a fonte, da verdade a luz,
+W:   Por teu amor, medido pela cruz,
+W:   Aleluia! Aleluia!
+W:
+W:3. A Ti, Ã³ Deus, real Consolador,
+W:   Divino fogo, santificador,
+W:   Que nos anima e nos acende o amor,
+W:   Aleluia! Aleluia!
+W:
+W:4. A Ti, Deus trino, Poderoso Deus,
+W:   Que estÃ¡s presente sempre junto aos teus,
+W:   A ministrar as bÃªnÃ§Ã£os lÃ¡ dos cÃ©us,
+W:   Aleluia! Aleluia!
+E:20
+V:1 treble
+"Eb"G2 "Bb"G F | "Cm"E2 "Gm"B2 | "Ab"c B B "Bb"A | "Eb"G4 | G2 A B | "Ab"c2 "Eb"B2 | "Fm7"A F G "F7"=A | "Bb"B4 | "Eb"G2 "Bb"G F | "Cm"E2 "Gm"B2 | "Ab"B _A "C7"A G | "Fm"F4 | %12
+w: 1.~A Ti, Ã³ Deus, fi-el e bom Se-nhor. E-ter-no Pai, Su-pre-mo Ben-fei-tor, NÃ³s, os teus ser-vos, vi-mos dar lou-vor,
+w: 2.A Ti, Deus Fi-lho, Sal-va-dor Je-sus, Da gra-Ã§aa fon-te, da ver-da-dea luz, Por teu a-mor, me-di-do pe-la cruz, 
+w: 3.A Ti, Ã³ Deus, re-al Con-so-la-dor, Di-vi-no fo-go, san-ti-fi-ca-dor, Que nos a-ni-mae nos a-cen-deoa-mor,
+w: 4.A Ti, Deus tri-no, Po-de-ro-so Deus, Quees-tÃ¡s pre-sen-te sem-pre jun-toaos teus, A mi-nis-trar as bÃªn-Ã§Ã£os lÃ¡ dos cÃ©us, 
+ "Bb7"F2 G A | "Eb"G F "Ab"E A | "Eb/Bb"G2 "Bb7"F2 | "Eb"E4 |] %16
+w:A_le-lui-a! A-le-lui_a!
+w:A_le-lui-a! A-le-lui_a!
+w:A_le-lui-a! A-le-lui_a!
+w:A_le-lui-a! A-le-lui_a!
+</code></pre>
+
+<h2>Examples of prompts for having generative AI compose music using an extended MIDI format</h2>
+<p>
+Since LLMs frequently make grammatical errors, it is important to include constraints in your prompt—for example, by specifying that the first line must begin with "X:1". Please keep your expectations moderate, as general-purpose LLMs are not specialized AI tools designed specifically for music generation.
+</p>
+
+
+<pre class="gray-code-box">
+<code>
+Create a band score in MIDI-extended ABC notation (compatible with abc2midi) based on the following specifications:
+
+【Specifications】
+・Length: 8 bars
+・Genre: Rock
+・Tempo: BPM 130 (Q:1/4=130)
+・Instrumentation: Guitar, Piano, Bass, Drums (separated into voices V:1–V:4)
+・Instrument Assignment: Specify the MIDI channel and program (using 0-indexed GM program numbers) for each part using `%%MIDI channel` and `%%MIDI program`.
+・Drums: Use MIDI channel 10 (`%%MIDI channel 10`) and the GM drum map (Bass Drum = 36/C,,; Snare = 38/D,,; Hi-hat = 42/^F,,) to notate the rhythm.
+・The first line must begin with `X:1`.
+</code>
+</pre>
+
+<h3>ChatGPT</h3>
+<pre class="code-block"><code>
+X:1
+T:Rock Band - 8 Bars
+C:Original Composition
+M:4/4
+L:1/8
+Q:1/4=130
+K:Em
+
+V:1 name="Guitar" snm="Gt."
+%%MIDI channel 1
+%%MIDI program 29
+[V:1] "Distortion Guitar" E2 E2 G2 A2 | B2 B2 A2 G2 | E2 E2 G2 A2 | D'2 B2 A2 G2 |
+E2 E2 G2 A2 | B2 B2 d'2 B2 | A2 A2 G2 E2 | E4 z4 |
+
+V:2 name="Piano" snm="Pf."
+%%MIDI channel 2
+%%MIDI program 0
+[V:2] [E,G,B,]4 [E,G,B,]4 | [D,F#,A,]4 [D,F#,A,]4 |
+[C,E,G,]4 [C,E,G,]4 | [D,F#,A,]4 [D,F#,A,]4 |
+[E,G,B,]4 [E,G,B,]4 | [C,E,G,]4 [C,E,G,]4 |
+[D,F#,A,]4 [D,F#,A,]4 | [E,G,B,]8 |
+
+V:3 name="Bass" snm="Bs."
+%%MIDI channel 3
+%%MIDI program 33
+[V:3] E,2 E,2 E,2 B,,2 | D,2 D,2 D,2 A,,2 |
+C,2 C,2 C,2 G,,2 | D,2 D,2 D,2 A,,2 |
+E,2 E,2 E,2 B,,2 | C,2 C,2 C,2 G,,2 |
+D,2 D,2 D,2 A,,2 | E,2 E,2 E,2 E,2 |
+
+V:4 name="Drums" snm="Dr."
+%%MIDI channel 10
+%%MIDI program 0
+[V:4] C,,2 ^F,,2 D,,2 ^F,,2 | C,,2 ^F,,2 D,,2 ^F,,2 |
+C,,2 ^F,,2 D,,2 ^F,,2 | C,,2 ^F,,2 D,,2 ^F,,2 |
+C,,2 ^F,,2 D,,2 ^F,,2 | C,,2 ^F,,2 D,,2 ^F,,2 |
+C,,2 ^F,,2 D,,2 ^F,,2 | C,,2 ^F,,2 D,,2 ^F,,2 |
+</code></pre>
+
+<h3>Gemini</h3>
+<pre class="code-block"><code>
+X:1
+T:8-Bar Rock Groove
+M:4/4
+L:1/8
+Q:1/4=130
+K:C
+%%score [1 2 3 4]
+V:1 name="Guitar" snm="Gt." clef=treble
+V:2 name="Piano" snm="Pf." clef=treble
+V:3 name="Bass" snm="Bs." clef=bass
+V:4 name="Drums" snm="Dr." clef=perc
+%
+% --- Voice 1: Overdriven Guitar (Channel 1, GM Program 29) ---
+[V:1]
+%%MIDI channel 1
+%%MIDI program 29
+[C4G4c4] [C2G2c2] [G,2D2G2] | [A,4E4A4] [A,2E2A2] [G,2D2G2] | [F,4C4F4] [F,2C2F2] [F,2C2F2] | [G,4D4G4] [G,2D2G2] [G,2D2G2] |
+[C4G4c4] [C2G2c2] [G,2D2G2] | [A,4E4A4] [A,2E2A2] [G,2D2G2] | [F,4C4F4] [F,2C2F2] [F,2C2F2] | [G,4D4G4] [C4G4c4] |]
+%
+% --- Voice 2: Acoustic Grand Piano (Channel 2, GM Program 0) ---
+[V:2]
+%%MIDI channel 2
+%%MIDI program 0
+z2 [C2E2G2] z2 [C2E2G2] | z2 [C2E2A2] z2 [C2E2A2] | z2 [A,2C2F2] z2 [A,2C2F2] | z2 [B,2D2G2] z2 [B,2D2G2] |
+z2 [C2E2G2] z2 [C2E2G2] | z2 [C2E2A2] z2 [C2E2A2] | z2 [A,2C2F2] z2 [A,2C2F2] | z2 [B,2D2G2] [C4E4G4] |]
+%
+% --- Voice 3: Electric Bass Pick (Channel 3, GM Program 34) ---
+[V:3]
+%%MIDI channel 3
+%%MIDI program 34
+C,C, C,C, C,C, E,G, | A,,A,, A,,A,, A,,A,, E,G, | F,,F,, F,,F,, F,,F,, A,,C, | G,,G,, G,,G,, G,,G,, B,,D, |
+C,C, C,C, C,C, E,G, | A,,A,, A,,A,, A,,A,, E,G, | F,,F,, F,,F,, F,,F,, A,,C, | G,,G,, G,,G,, C,4 |]
+%
+% --- Voice 4: Standard Drum Kit (Channel 10, GM Program 0) ---
+% Note mapping in abc2midi (with C, = MIDI 48):
+% Bass Drum (36) = C,, | Snare Drum (38) = D,, | Closed Hi-Hat (42) = ^F,,
+[V:4]
+%%MIDI channel 10
+%%MIDI program 0
+[C,,^F,,]^F,, [D,,^F,,]^F,, [C,,^F,,][C,,^F,,] [D,,^F,,]^F,, | [C,,^F,,]^F,, [D,,^F,,]^F,, [C,,^F,,][C,,^F,,] [D,,^F,,]^F,, |
+[C,,^F,,]^F,, [D,,^F,,]^F,, [C,,^F,,][C,,^F,,] [D,,^F,,]^F,, | [C,,^F,,]^F,, [D,,^F,,]^F,, [C,,^F,,][C,,^F,,] D,,D,, |
+[C,,^F,,]^F,, [D,,^F,,]^F,, [C,,^F,,][C,,^F,,] [D,,^F,,]^F,, | [C,,^F,,]^F,, [D,,^F,,]^F,, [C,,^F,,][C,,^F,,] [D,,^F,,]^F,, |
+[C,,^F,,]^F,, [D,,^F,,]^F,, [C,,^F,,][C,,^F,,] [D,,^F,,]^F,, | [C,,^F,,]^F,, [D,,^F,,]^F,, [C,,4^F,,4] |]
+</code></pre>
+
+<h3>Grok</h3>
+<pre class="code-block"><code>
+X:1
+T:Rock Band Score
+M:4/4
+L:1/8
+Q:1/4=130
+K:C
+V:1 name="Guitar"
+%%MIDI channel 1
+%%MIDI program 30
+[c g]2 [c g]2 [c g]2 [c g]2 | [c g]2 [c g]2 [c g]2 [c g]2 | 
+[A e]2 [A e]2 [A e]2 [A e]2 | [A e]2 [A e]2 [A e]2 [A e]2 | 
+[F c]2 [F c]2 [F c]2 [F c]2 | [F c]2 [F c]2 [F c]2 [F c]2 | 
+[G d]2 [G d]2 [G d]2 [G d]2 | [G d]2 [G d]2 [G d]2 [G d]2 |
+V:2 name="Piano"
+%%MIDI channel 2
+%%MIDI program 0
+[C E G]4 [C E G]4 | [C E G]4 [C E G]4 | 
+[A, C E]4 [A, C E]4 | [A, C E]4 [A, C E]4 | 
+[F, A, C]4 [F, A, C]4 | [F, A, C]4 [F, A, C]4 | 
+[G, B, D]4 [G, B, D]4 | [G, B, D]4 [G, B, D]4 |
+V:3 name="Bass"
+%%MIDI channel 3
+%%MIDI program 33
+C,,2 C,,2 C,,2 C,,2 | C,,2 C,,2 C,,2 C,,2 | 
+A,,2 A,,2 A,,2 A,,2 | A,,2 A,,2 A,,2 A,,2 | 
+F,,2 F,,2 F,,2 F,,2 | F,,2 F,,2 F,,2 F,,2 | 
+G,,2 G,,2 G,,2 G,,2 | G,,2 G,,2 G,,2 G,,2 |
+V:4 name="Drums"
+%%MIDI channel 10
+%%MIDI program 0
+[C,,^F,,] ^F,, [D,,^F,,] ^F,, [C,,^F,,] ^F,, [D,,^F,,] ^F,, | 
+[C,,^F,,] ^F,, [D,,^F,,] ^F,, [C,,^F,,] ^F,, [D,,^F,,] ^F,, | 
+[C,,^F,,] ^F,, [D,,^F,,] ^F,, [C,,^F,,] ^F,, [D,,^F,,] ^F,, | 
+[C,,^F,,] ^F,, [D,,^F,,] ^F,, [C,,^F,,] ^F,, [D,,^F,,] ^F,, | 
+[C,,^F,,] ^F,, [D,,^F,,] ^F,, [C,,^F,,] ^F,, [D,,^F,,] ^F,, | 
+[C,,^F,,] ^F,, [D,,^F,,] ^F,, [C,,^F,,] ^F,, [D,,^F,,] ^F,, | 
+[C,,^F,,] ^F,, [D,,^F,,] ^F,, [C,,^F,,] ^F,, [D,,^F,,] ^F,, | 
+[C,,^F,,] ^F,, [D,,^F,,] ^F,, [C,,^F,,] ^F,, [D,,^F,,] ^F,, |
+</code></pre>
+
+<h3>Muse</h3>
+<pre class="code-block"><code>
+X:1
+T:8-Bar Rock Band
+M:4/4
+L:1/8
+Q:1/4=130
+K:C
+V:1 name="Guitar" sname="Gtr" clef=treble
+V:2 name="Piano" sname="Pno" clef=treble
+V:3 name="Bass" sname="Bas" clef=bass
+V:4 name="Drums" sname="Drm" clef=perc
+%
+[V:1]
+%%MIDI channel 1
+%%MIDI program 29
+[CEG] [CEG] [CEG]2 [CEG] [CEG]2 | [GBd] [GBd] [GBd]2 [GBd] [GBd]2 | [Ace] [Ace] [Ace]2 [Ace] [Ace]2 | [FAc] [FAc] [FAc]2 [FAc] [FAc]2 | [CEG] [CEG] [CEG]2 [CEG] [CEG]2 | [GBd] [GBd] [GBd]2 [GBd] [GBd]2 | [FAc] [FAc] [FAc]2 [FAc] [FAc]2 | [GBd] [GBd] [GBd]2 [GBd] [GBd]2 |
+%
+[V:2]
+%%MIDI channel 2
+%%MIDI program 0
+C E G c G E C E | G B d g d B G B | A c e a e c A c | F A c f c A F A | C E G c G E C E | G B d g d B G B | F A c f c A F A | G B d g d B G B |
+%
+[V:3]
+%%MIDI channel 3
+%%MIDI program 33
+C, C, C, G, C, C, E, G, | G, G, G, D G, G, B, D | A, A, A, E A, A, C E | F, F, F, C F, F, A, C | C, C, C, G, C, C, E, G, | G, G, G, D G, G, B, D | F, F, F, C F, F, A, C | G, G, G, D G, B, D G, |
+%
+[V:4]
+%%MIDI channel 10
+%%MIDI program 0
+[C,,^F,,] ^F,, [D,,^F,,] ^F,, [C,,^F,,] ^F,, [D,,^F,,] ^F,, | [C,,^F,,] ^F,, [D,,^F,,] ^F,, [C,,^F,,] ^F,, [D,,^F,,] ^F,, | [C,,^F,,] ^F,, [D,,^F,,] ^F,, [C,,^F,,] ^F,, [D,,^F,,] ^F,, | [C,,^F,,] ^F,, [D,,^F,,] ^F,, [C,,^F,,] ^F,, [D,,^F,,] ^F,, | [C,,^F,,] ^F,, [D,,^F,,] ^F,, [C,,^F,,] ^F,, [D,,^F,,] ^F,, | [C,,^F,,] ^F,, [D,,^F,,] ^F,, [C,,^F,,] ^F,, [D,,^F,,] ^F,, | [C,,^F,,] ^F,, [D,,^F,,] ^F,, [C,,^F,,] ^F,, [D,,^F,,] ^F,, | [C,,^F,,] ^F,, [D,,^F,,] ^F,, D,, D,, D,, D,, |
+</code></pre>
 
 <p><a href="plus.html">STed2 plus Features</a></p>
 <p><a href="index.html">Back to contents</a></p>

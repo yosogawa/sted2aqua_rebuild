@@ -1,5 +1,5 @@
 *------------------------------------------------------------------------
-* STed2.cnf : STed v2.07 環境設定ファイル		2026-11-17
+* STed2.cnf : STed v2.07 環境設定ファイル		2026-12-03
 *-------------------------------------------------------------------------
 
 * 機能の設定(ON=する/OFF=しない)
@@ -35,22 +35,21 @@
 #time_lag=8000		* グラフィック表示等の再表示までのタイムラグ(default=8000)
 
 			* 音源定義ファイルが存在するパス
+			* 未設定時は ~/Library/Application Support/sted/deffile
 *#def_path=/usr/local/lib/sted/deffile
 
 			* パート／リズムアサイン等のファイルが存在するパス
-			* 未設定時は Application Support/sted/partfile
+			* 未設定時は ~/Library/Application Support/sted/partfile
 *#prt_path=/usr/local/lib/sted/partfile
 
 			* '-F'無指定時に使用する音源定義ファイル
 			* (default=STed2.def)
 			* #def_file_a / #def_file_b があればそのポートだけ別ファイル。
 			* 空の側は #def_file。それも空なら STed2.def。
-*#def_file=cm64.def
-*#def_file=sc55.def
-*#def_file=sc55mk2.def
-*#def_file=sc88.def
-*#def_file=amy.def
+
 #def_file=gm.def
+#def_file_a=gm.def
+#def_file_b=gm.def
 
 *=============================================================================
 * パレット設定
@@ -178,32 +177,10 @@
 
 
 *=============================================================================
-* 以下は UNIX 版独自の拡張
-*
-
-*=============================================================================
-* 外部 MIDI Player の設定
-* #player=(flag), (player_name) (option)
-* flag: bit0: rcp_capable(1)
-*       bit1: sted controllable(1)
-
-
-*#player=1,timidity -idq -f -s22.05
-*#player=3,timidity -iSt -s22.05
-*#player=0,playmidi -e
-*#player=3,rcpplay -r2
-*#player=1,srgplay -r0
-*#player=0,drvmidi -id 
-
-*=============================================================================
-* MIDI 入力に使用するデバイス名の設定
-* シリアルポートも使用できるが、STed の起動前に転送速度を適当に設定する事
-
-*=============================================================================
 * MIDI 入出力に使用するデバイス名の設定 (macOS)
 * #midi_device_output_clock は Out 1, Out 2 の Clock / RTC / SPP（0=オフ, 1=オン）
 
-*#midi_device_input=
+#midi_device_input=
 #midi_device_output=Apple DLS Synth, Apple DLS Synth 2
 #midi_device_output_clock=0,0
 
@@ -265,81 +242,10 @@
 * macOS で画面に使用するフォント (NSFont の PostScript 名)
 * 未指定、またはその名前が無いときはアプリケーション内蔵の KH-Dot-Kodenmachou-16 を使う
 
-*#mac_font=Monaco
 *#mac_font=KH-Dot-Kodenmachou-16
 
 *=============================================================================
-* X Window 上で動作する場合のキーボードの設定
-
-* for Linux/FreeBSD/etc... (106/109 keyboard)
-
-*#key_xf1   = Alt_L
-*#key_xf2   = Muhenkan
-*#key_xf3   = Henkan_Mode
-*#key_xf4   = Hiragana_Katakana
-*#key_xf5   = Mode_switch
-*#key_kana  = Caps_Lock
-*#key_kigo  = F11
-*#key_toroku= F12
-
-*#key_ins   = Insert
-*#key_del   = Delete
-*#key_home  = Home
-*#key_undo  = End
-*#key_rup   = Page_Up
-*#key_rdown = Page_Down
-*#key_opt1  = Opt1
-*#key_opt2  = Opt2
-
-* 上の２つのコメントを外し、xmodmap で、 
-*           keocode 121 = Opt1     ! 121 is Windows key
-*           keycode 126 = Opt2     ! 126 is Menu key
-* と設定すると、109 キーボードで windows キーと menu キーが
-* それぞれ OPT.1 と OPT.2 として使える
-
-
-* for FreeBSD/etc... (PC98x1 keyboard)
-
-*#key_xf1   = F11
-*#key_xf2   = F12
-*#key_xf3   = F13
-*#key_xf4   = F14
-*#key_xf5   = F15
-*#key_kana  = Caps_Lock
-*#key_kigo  = Muhenkan
-*#key_toroku= Henkan_Mode
-
-*#key_ins   = Insert
-*#key_del   = Delete
-*#key_home  = Home
-*#key_undo  = End
-*#key_rup   = Page_Up
-*#key_rdown = Page_Down
-*#key_opt1  = Opt1
-*#key_opt2  = Opt2
-
-* for Solaris
-
-*#key_xf1   = F11
-*#key_xf2   = F12
-*#key_xf3   = F13
-*#key_xf4   = F14
-*#key_xf5   = F15
-*#key_kana  = Caps_Lock
-*#key_kigo  = Muhenkan
-*#key_toroku= Henkan_Mode
-
-*#key_ins   = Insert
-*#key_del   = Delete
-*#key_home  = Home
-*#key_undo  = End
-*#key_rup   = Page_Up
-*#key_rdown = Page_Down
-*#key_opt1  = Opt1
-*#key_opt2  = Opt2
-
-*=============================================================================
-* macOS で動作する場合のキーボードの設定
+* キーボードの設定
 
 * for macOS (Mac 日本語キーボード)
 
