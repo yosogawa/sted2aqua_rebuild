@@ -13,12 +13,26 @@ body {
                "Helvetica Neue", Arial, Meiryo, sans-serif;
   font-size: 14pt;
 }
+table {
+  border-collapse: collapse;
+  margin: 0 0 1em 0;
+}
+th, td {
+  border: 1px solid #999;
+  padding: 4pt 8pt;
+}
+th {
+  background: #e8e8e8;
+}
+td:first-child {
+  font-family: "Hiragino Kaku Gothic ProN", monospace;
+}
 </style>
 
 <h1>ミキサーとエフェクト</h1>
 
 <p>
-内蔵シンセ（Apple DLS Synth / Apple DLS Synth 2 / AMY）の音量バランスと、合算後のマスタリング用エフェクトをまとめて扱うパネルです。
+内蔵シンセ（Apple DLS Synth / Apple DLS Synth 2 / AMY）の音量バランスと、ステレオミックス後のマスタリング用エフェクトをまとめて扱うパネルです。
 メニューから <strong>SoundFont, FX, Mixer 設定</strong> を開きます。
 </p>
 
@@ -35,7 +49,7 @@ body {
 処理順は次のとおりです。
 </p>
 <p>
-DLS 1 / DLS 2 / AMY の各ミキサー → 合算 →（Total Effect がオンのとき）EQ → Reverb → Peak Limiter → Total Volume → サウンド出力
+DLS 1 / DLS 2 / AMY の各ミキサー → ステレオミックス →（Total Effect がオンのとき）EQ → Reverb → Peak Limiter → Total Volume → サウンド出力
 </p>
 <p>
 DLS 本体のリバーブ（CC#91 センド）は、この Total Effect の外側で常に動作します。後段の Reverb とは別物です。
@@ -52,13 +66,14 @@ DLS 本体のリバーブ（CC#91 センド）は、この Total Effect の外�
 
 <h2>Mixer</h2>
 <p>
-合算に入る前の各音源レベルです。
+ステレオミックスに入る前の各音源レベルです。
 </p>
-<ul>
-<li><strong>DLS Synth 1</strong> … Apple DLS Synth（ポート A 側）</li>
-<li><strong>DLS Synth 2</strong> … Apple DLS Synth 2（ポート B 側）</li>
-<li><strong>AMY</strong> … AMY シンセ</li>
-</ul>
+<table>
+<tr><th>項目</th><th>意味</th></tr>
+<tr><td><strong>DLS Synth 1</strong></td><td>Apple DLS Synth 1 の音量</td></tr>
+<tr><td><strong>DLS Synth 2</strong></td><td>Apple DLS Synth 2 の音量 </td></tr>
+<tr><td><strong>AMY</strong></td><td>AMY Synthesizer の音量</td></tr>
+</table>
 <p>
 スライダーは Total Volume と同じ 15A カーブです。左端は無音、右端は 0 dB（線形ゲイン 1.0）です。
 未使用の内蔵シンセは MIDI ポートから外すとエンジン側も止まります。
@@ -72,21 +87,23 @@ DLS 本体のリバーブ（CC#91 センド）は、この Total Effect の外�
 <p>
 チェックを外すと、EQ / Reverb / Limiter の3つをバイパスします。Mixer と Total Volume、DLS 本体リバーブはそのまま有効です。
 </p>
-<ul>
-<li><strong>Trim</strong> … EQ 全体のゲイン。-36.0 .. 0.0 dB</li>
-<li><strong>Bass Gain</strong> … LowShelf（60 Hz）。-6.0 .. +12.0 dB</li>
-<li><strong>Treble Gain</strong> … HighShelf（5500 Hz）。-6.0 .. +12.0 dB</li>
-<li><strong>Reverb Type</strong> … 後段リバーブのプリセット。0 .. 12（DLS 本体の Reverb Type と同じ番号体系）</li>
-<li><strong>Reverb Mix</strong> … Wet/Dry。0.0 .. 100.0 %</li>
-<li><strong>Limiter Boost</strong> … Peak Limiter の preGain。0.0 .. 6.0 dB</li>
-<li><strong>[FLAT][1]..[5][記憶]</strong> … Trimを除いたBass Gain からLimiter Boostまでの設定を5つまでユーザー設定としてPreferencesに記憶します。[FLAT]は無設定です。[1]..[5]を選択してセッティングした後、[記憶]を押してください。初期状態では、[1:バンド向き][2:EDM向き][3:コンサートホール向き]の設定を入れています。</li>
-</ul>
+<table>
+<tr><th>項目</th><th>意味</th></tr>
+<tr><td><strong>Trim</strong></td><td>EQ 全体のゲイン。-36.0 .. 0.0 dB</td></tr>
+<tr><td><strong>Bass Gain</strong></td><td>LowShelf（60 Hz）。-6.0 .. +12.0 dB</td></tr>
+<tr><td><strong>Treble Gain</strong></td><td>HighShelf（5500 Hz）。-6.0 .. +12.0 dB</td></tr>
+<tr><td><strong>Reverb Type</strong></td><td>後段リバーブのプリセット。0 .. 12（DLS 本体の Reverb Type と同じ番号体系）</td></tr>
+<tr><td><strong>Reverb Mix</strong></td><td>Wet/Dry。0.0 .. 100.0 %</td></tr>
+<tr><td><strong>Limiter Boost</strong></td><td>Peak Limiter の preGain。0.0 .. 6.0 dB</td></tr>
+<tr><td><strong>[FLAT][1]..[5][記憶]</strong></td><td>Trimを除いたBass Gain からLimiter Boostまでの設定を5つまでユーザー設定としてPreferencesに記憶します。[FLAT]は無設定です。[1]..[5]を選択してセッティングした後、[記憶]を押してください。初期状態では、[1:バンド向き][2:EDM向き][3:コンサートホール向き]の設定を入れています。</td></tr>
+</table>
 
 <h2>Total Volume と Sound Output</h2>
-<ul>
-<li><strong>Total Volume</strong> … 最終出力レベル。15A カーブ。左端は無音</li>
-<li><strong>Sound Output</strong> … 再生デバイス。システムのデフォルト、または個別の出力機器</li>
-</ul>
+<table>
+<tr><th>項目</th><th>意味</th></tr>
+<tr><td><strong>Total Volume</strong></td><td>最終出力レベル。15A カーブ。左端は無音</td></tr>
+<tr><td><strong>Sound Output</strong></td><td>再生デバイス。システムのデフォルト、または個別の出力機器</td></tr>
+</table>
 <p>
 macOS の「サウンド」や「Audio MIDI 設定」で出力先を切り替えると、AVAudioEngineの仕様で内部音源は再初期化されます。システムからのオーディオ機器変更の通知を受けると、再生中だった場合、STed2 は曲を止めて頭に戻します。
 </p>

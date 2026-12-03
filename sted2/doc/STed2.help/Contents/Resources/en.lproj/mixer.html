@@ -13,6 +13,20 @@ body {
                "Helvetica Neue", Arial, Meiryo, sans-serif;
   font-size: 14pt;
 }
+table {
+  border-collapse: collapse;
+  margin: 0 0 1em 0;
+}
+th, td {
+  border: 1px solid #999;
+  padding: 4pt 8pt;
+}
+th {
+  background: #e8e8e8;
+}
+td:first-child {
+  font-family: "Hiragino Kaku Gothic ProN", monospace;
+}
 </style>
 
 <h1>Mixer and Effects</h1>
@@ -56,11 +70,12 @@ The setting is saved in <code>sted2.cnf</code> as <code>#dls_synth_reverbtype=</
 <p>
 Per-source level before the sum:
 </p>
-<ul>
-<li><strong>DLS Synth 1</strong> … Apple DLS Synth (port A)</li>
-<li><strong>DLS Synth 2</strong> … Apple DLS Synth 2 (port B)</li>
-<li><strong>AMY</strong> … AMY synthesizer</li>
-</ul>
+<table>
+<tr><th>Item</th><th>Meaning</th></tr>
+<tr><td><strong>DLS Synth 1</strong></td><td>Apple DLS Synth 1 volume</td></tr>
+<tr><td><strong>DLS Synth 2</strong></td><td>Apple DLS Synth 2 volume</td></tr>
+<tr><td><strong>AMY</strong></td><td>AMY synthesizer volume</td></tr>
+</table>
 <p>
 These sliders use the same 15A curve as Total Volume.
 The left stop is silence; the right stop is 0 dB (linear gain 1.0).
@@ -74,21 +89,23 @@ I have connected three mastering-oriented effects in series following the stereo
 When unchecked, EQ, Reverb, and Limiter are bypassed.
 The mixer, Total Volume, and the DLS unit reverb bus remain active.
 </p>
-<ul>
-<li><strong>Trim</strong> … EQ global gain, -36.0 .. 0.0 dB</li>
-<li><strong>Bass Gain</strong> … LowShelf at 60 Hz, -6.0 .. +12.0 dB</li>
-<li><strong>Treble Gain</strong> … HighShelf at 5500 Hz, -6.0 .. +12.0 dB</li>
-<li><strong>Reverb Type</strong> … post-sum reverb preset, 0 .. 12 (same numbering as the DLS unit Reverb Type)</li>
-<li><strong>Reverb Mix</strong> … wet/dry, 0.0 .. 100.0 %</li>
-<li><strong>Limiter Boost</strong> … Peak Limiter preGain, 0.0 .. 6.0 dB</li>
-<li><strong>[FLAT][1]-[5][Mem...]</strong> … Allows you to save up to five configurations—ranging from Bass Gain (excluding Trim) to Limiter Boost—to your preferences. [FLAT] represents an unconfigured state. After selecting one of the options ([1]-[5]) and adjusting your settings, press [Mem...]. By default, the following presets are pre-configured: [1: For bands], [2: For EDM], and [3: For concert halls].</li>
-</ul>
+<table>
+<tr><th>Item</th><th>Meaning</th></tr>
+<tr><td><strong>Trim</strong></td><td>EQ global gain, -36.0 .. 0.0 dB</td></tr>
+<tr><td><strong>Bass Gain</strong></td><td>LowShelf at 60 Hz, -6.0 .. +12.0 dB</td></tr>
+<tr><td><strong>Treble Gain</strong></td><td>HighShelf at 5500 Hz, -6.0 .. +12.0 dB</td></tr>
+<tr><td><strong>Reverb Type</strong></td><td>post-sum reverb preset, 0 .. 12 (same numbering as the DLS unit Reverb Type)</td></tr>
+<tr><td><strong>Reverb Mix</strong></td><td>wet/dry, 0.0 .. 100.0 %</td></tr>
+<tr><td><strong>Limiter Boost</strong></td><td>Peak Limiter preGain, 0.0 .. 6.0 dB</td></tr>
+<tr><td><strong>[FLAT][1]-[5][Mem...]</strong></td><td>Allows you to save up to five configurations—ranging from Bass Gain (excluding Trim) to Limiter Boost—to your preferences. [FLAT] represents an unconfigured state. After selecting one of the options ([1]-[5]) and adjusting your settings, press [Mem...]. By default, the following presets are pre-configured: [1: For bands], [2: For EDM], and [3: For concert halls].</td></tr>
+</table>
 
 <h2>Total Volume and Sound Output</h2>
-<ul>
-<li><strong>Total Volume</strong> … final output level on the 15A curve; left stop is silence</li>
-<li><strong>Sound Output</strong> … playback device; system default or a specific output</li>
-</ul>
+<table>
+<tr><th>Item</th><th>Meaning</th></tr>
+<tr><td><strong>Total Volume</strong></td><td>final output level on the 15A curve; left stop is silence</td></tr>
+<tr><td><strong>Sound Output</strong></td><td>playback device; system default or a specific output</td></tr>
+</table>
 <p>
 Changing the output in macOS Sound or Audio MIDI Setup reinitializes the internal synth engine.
 If a song was playing, STed2 stops it and rewinds to the start.
