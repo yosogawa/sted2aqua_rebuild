@@ -273,6 +273,8 @@
 #key_rup    = page_up option-up
 #key_rdown  = page_down option-down
 #key_kana   = kana
+#key_opt1   = control-9
+#key_opt2   = control-0
 
 * for macOS (Mac 英語キーボード)
 
@@ -299,9 +301,27 @@
 *#key_undo   = end option-right
 *#key_rup    = page_up option-up
 *#key_rdown  = page_down option-down
+*#key_opt1   = control-9
+*#key_opt2   = control-0
 
-* for macOS (ZUIKI x68000Z レプリカキーボード)
+* for macOS (ZUIKI x68000Z キーボード)
 
+*#key_xf1    = control-1
+*#key_xf2    = control-2
+*#key_xf3    = control-3
+*#key_xf4    = control-4
+*#key_xf5    = control-5
+*#key_opt1   = f11
+*#key_opt2   = f12
+*#key_ins    = home
+*#key_del    = page_up
+*#key_home   = option-left
+*#key_undo   = page_down option-right
+*#key_rup    = delete option-up
+*#key_rdown  = end option-down
+*#key_kana   = kana
+*#key_kigo   = option-9
+*#key_toroku = option-0
 
 *=============================================================================
 #end

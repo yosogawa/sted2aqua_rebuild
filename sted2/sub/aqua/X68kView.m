@@ -306,17 +306,9 @@ XSTed_viewer_label(unsigned vk, unsigned macChar, int modMask, int commandDown,
 	if (name == NULL || nameLen == 0)
 		return 0;
 	name[0] = 0;
-	/* Same shortcut as keyDown: F11 and F12 win unless Command is down. */
-	if (!commandDown) {
-		if (vk == 0x67) {
-			x68k_key_name(x68k_kigou, name, nameLen);
-			return name[0] != 0;
-		}
-		if (vk == 0x6F) {
-			x68k_key_name(x68k_touroku, name, nameLen);
-			return name[0] != 0;
-		}
-	}
+	(void)vk;
+	(void)commandDown;
+	/* F11/F12 resolve through the binding table like every other key. */
 	if (macChar == 0)
 		return 0;
 	for (i = 0; i < 127; i++) {
@@ -728,14 +720,9 @@ eventToX68kKeyInfo(NSEvent *theEvent)
 	if (theMask & NSEventModifierFlagCapsLock)
 		keyMask |= 8;   /* Opt.2 */
 
-	/* F11 = 記号, F12 = 登録. Option+minus / Option+= are not bindings. */
+	/* F11/F12 resolve through the binding table like every other key.
+	 * The defaults there are F11 = 記号, F12 = 登録; #key_ can reassign them. */
 	vk = [theEvent keyCode];
-	if ((theMask & NSEventModifierFlagCommand) == 0) {
-		if (vk == 0x67)
-			keyCode = (uint32_t)x68k_kigou << 8;
-		else if (vk == 0x6F)
-			keyCode = (uint32_t)x68k_touroku << 8;
-	}
 
 	if (keyCode == 0) {
 		/* Physical F1-F10, then main-row 1-0 as '1'-'0' (not '!'). */
@@ -750,6 +737,8 @@ eventToX68kKeyInfo(NSEvent *theEvent)
 		case 0x64: theChar = NSF8FunctionKey; break;
 		case 0x65: theChar = NSF9FunctionKey; break;
 		case 0x6D: theChar = NSF10FunctionKey; break;
+		case 0x67: theChar = NSF11FunctionKey; break;
+		case 0x6F: theChar = NSF12FunctionKey; break;
 		case 0x12: theChar = '1'; break;
 		case 0x13: theChar = '2'; break;
 		case 0x14: theChar = '3'; break;
@@ -1775,6 +1764,8 @@ XSTed_register_key(const char *str)
 			n = NSPageDownFunctionKey;
 		else if (strcasecmp(q, "clear") == 0)
 			n = NSClearLineFunctionKey;
+		else if (strcasecmp(q, "insert") == 0)
+			n = NSInsertFunctionKey;
 		else if (strcasecmp(q, "eisu") == 0)
 			n = kMacEisuToken;
 		else if (strcasecmp(q, "kana") == 0)
