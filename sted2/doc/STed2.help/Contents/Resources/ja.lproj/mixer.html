@@ -52,16 +52,32 @@ td:first-child {
 DLS 1 / DLS 2 / AMY の各ミキサー → ステレオミックス →（Total Effect がオンのとき）EQ → Reverb → Peak Limiter → Total Volume → サウンド出力
 </p>
 <p>
-DLS 本体のリバーブ（CC#91 センド）は、この Total Effect の外側で常に動作します。後段の Reverb とは別物です。
+DLS 本体のリバーブ（CC#91 センド）は、この Total Effect の外側で常に動作します。後段の Reverb とは別です。
 </p>
 
 <h2>DLS 本体の Reverb Type</h2>
 <p>
-バンク選択の直下にある <strong>Reverb Type</strong> は、Apple DLS Synth 本体のリバーブルーム種別です。
-バス自体は常にオンで、実際のかかり具合は各パートの CC#91（リバーブセンド）でコントロールします。
+バンク選択の直下にある <strong>Reverb Type</strong> は、Apple DLS Synth 本体のリバーブタイプです。
+常にOnで、実際のかかり具合は各パートの CC#91（リバーブセンド）でコントロールします。
 </p>
+<table>
+<tr><th>type</th><th>名前</th></tr>
+<tr><td>0</td><td>Small Room</td></tr>
+<tr><td>1</td><td>Medium Room</td></tr>
+<tr><td>2</td><td>Large Room</td></tr>
+<tr><td>3</td><td>Medium Hall</td></tr>
+<tr><td>4</td><td>Large Hall</td></tr>
+<tr><td>5</td><td>Plate</td></tr>
+<tr><td>6</td><td>Medium Chamber</td></tr> 
+<tr><td>7</td><td>Large Chamber</td></tr>
+<tr><td>8</td><td>Cathedral</td></tr>
+<tr><td>9</td><td>Large Room 2</td></tr>
+<tr><td>10</td><td>Medium Hall 2</td></tr>
+<tr><td>11</td><td>Medium Hall 3</td></tr>
+<tr><td>12</td><td>Large Hall 2</td></tr>
+</table>
 <p>
-種別は 0 .. 12（Small Room から Large Hall 2）です。設定は <code>#dls_synth_reverbtype=</code> として <code>sted2.cnf</code> に保存されます。
+設定は <code>#dls_synth_reverbtype=</code> として <code>sted2.cnf</code> に保存されます。
 </p>
 
 <h2>Mixer</h2>
@@ -75,34 +91,34 @@ DLS 本体のリバーブ（CC#91 センド）は、この Total Effect の外�
 <tr><td><strong>AMY</strong></td><td>AMY Synthesizer の音量</td></tr>
 </table>
 <p>
-スライダーは Total Volume と同じ 15A カーブです。左端は無音、右端は 0 dB（線形ゲイン 1.0）です。
-未使用の内蔵シンセは MIDI ポートから外すとエンジン側も止まります。
+スライダーは Total Volume と同じ Aカーブです。左端は無音、右端は 0dB（線形ゲイン 1.0）です。
+未使用の内蔵シンセは MIDI ポートから外すと動作が止まるので無駄にCPUを使いません。
 </p>
 
 <h2>Total Effect</h2>
 <p>
   ２つのシンセをステレオミックスした後段にマスタリング目的のエフェクタを３基直列接続しました。順に high/lowEQ, Rev, limiterです。
-	特にサウンドフォントはレベルが極端に大きいものがあるので Trim と Limiter を併用すると扱いやすくなります。エフェクト全体をバイパスできますのでお好みでどうぞ
+	特にサウンドフォントはレベルが極端に大きいものがあるので Trim と Limiter を併用すると扱いやすくなります。エフェクト全体をバイパスできますのでお好みでお使い下さい。
 </p>
 <p>
-チェックを外すと、EQ / Reverb / Limiter の3つをバイパスします。Mixer と Total Volume、DLS 本体リバーブはそのまま有効です。
+チェックを外すと、EQ / Reverb / Limiter の3つだけをバイパスします。Mixer、Total Volume、DLS 本体リバーブは常にOnのままです。
 </p>
 <table>
 <tr><th>項目</th><th>意味</th></tr>
-<tr><td><strong>Trim</strong></td><td>EQ 全体のゲイン。-36.0 .. 0.0 dB</td></tr>
-<tr><td><strong>Bass Gain</strong></td><td>LowShelf（60 Hz）。-6.0 .. +12.0 dB</td></tr>
-<tr><td><strong>Treble Gain</strong></td><td>HighShelf（5500 Hz）。-6.0 .. +12.0 dB</td></tr>
-<tr><td><strong>Reverb Type</strong></td><td>後段リバーブのプリセット。0 .. 12（DLS 本体の Reverb Type と同じ番号体系）</td></tr>
-<tr><td><strong>Reverb Mix</strong></td><td>Wet/Dry。0.0 .. 100.0 %</td></tr>
-<tr><td><strong>Limiter Boost</strong></td><td>Peak Limiter の preGain。0.0 .. 6.0 dB</td></tr>
+<tr><td><strong>Trim</strong></td><td>EQ 全体のゲイン。-36.0 .. 0.0dB</td></tr>
+<tr><td><strong>Bass Gain</strong></td><td>LowShelf（60 Hz）。-6.0 .. +12.0dB</td></tr>
+<tr><td><strong>Treble Gain</strong></td><td>HighShelf（5500 Hz）。-6.0 .. +12.0dB</td></tr>
+<tr><td><strong>Reverb Type</strong></td><td>後段リバーブのプリセット。0 .. 12（DLS 本体の Reverb Type と同じ番号）</td></tr>
+<tr><td><strong>Reverb Mix</strong></td><td>Wet/Dry。0.0 .. 100.0%</td></tr>
+<tr><td><strong>Limiter Boost</strong></td><td>Peak Limiter の preGain。0.0 .. 6.0dB</td></tr>
 <tr><td><strong>[FLAT][1]..[5][記憶]</strong></td><td>Trimを除いたBass Gain からLimiter Boostまでの設定を5つまでユーザー設定としてPreferencesに記憶します。[FLAT]は無設定です。[1]..[5]を選択してセッティングした後、[記憶]を押してください。初期状態では、[1:バンド向き][2:EDM向き][3:コンサートホール向き]の設定を入れています。</td></tr>
 </table>
 
 <h2>Total Volume と Sound Output</h2>
 <table>
 <tr><th>項目</th><th>意味</th></tr>
-<tr><td><strong>Total Volume</strong></td><td>最終出力レベル。15A カーブ。左端は無音</td></tr>
-<tr><td><strong>Sound Output</strong></td><td>再生デバイス。システムのデフォルト、または個別の出力機器</td></tr>
+<tr><td><strong>Total Volume</strong></td><td>最終出力レベル。Aカーブ。左端は無音</td></tr>
+<tr><td><strong>Sound Output</strong></td><td>再生デバイス。macOSのデフォルトサウンド出力、または個別の出力機器</td></tr>
 </table>
 <p>
 macOS の「サウンド」や「Audio MIDI 設定」で出力先を切り替えると、AVAudioEngineの仕様で内部音源は再初期化されます。システムからのオーディオ機器変更の通知を受けると、再生中だった場合、STed2 は曲を止めて頭に戻します。
@@ -110,7 +126,7 @@ macOS の「サウンド」や「Audio MIDI 設定」で出力先を切り替え
 
 <h2>操作のヒント</h2>
 <ul>
-<li>スライダーや値ラベルをダブルクリックすると、その項目を基準値（多くは 0 dB / Dry）に戻せます</li>
+<li>スライダーや値ラベルをダブルクリックすると、その項目を基準値（多くは 0dB/Dry）に戻せます</li>
 <li>変更は <code>sted2.cnf</code> に書き出されます（ミキサー、Total Effect、音量、出力デバイスなど）</li>
 </ul>
 
