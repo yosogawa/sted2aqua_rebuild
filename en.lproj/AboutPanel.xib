@@ -12,7 +12,8 @@
                 <outlet property="bodyText" destination="body" id="out-body"/>
                 <outlet property="iconView" destination="icon" id="out-icon"/>
                 <outlet property="licenseButton" destination="btn-license" id="out-license"/>
-                <outlet property="memorialButton" destination="btn-rip" id="out-rip"/>
+				<outlet property="memorialButton" destination="btn-rip" id="out-rip"/>
+				<outlet property="updateButton" destination="btn-update" id="out-update"/>
                 <outlet property="versionField" destination="version" id="out-version"/>
                 <outlet property="window" destination="window" id="out-window"/>
             </connections>
@@ -22,10 +23,10 @@
         <window title="STed2 について" allowsToolTipsWhenApplicationIsInactive="NO" autorecalculatesKeyViewLoop="NO" releasedWhenClosed="NO" visibleAtLaunch="NO" animationBehavior="default" id="window">
             <windowStyleMask key="styleMask" titled="YES" closable="YES" resizable="YES"/>
             <windowPositionMask key="initialPositionMask" leftStrut="YES" rightStrut="YES" topStrut="YES" bottomStrut="YES"/>
-            <rect key="contentRect" x="200" y="180" width="560" height="380"/>
+            <rect key="contentRect" x="200" y="180" width="640" height="380"/>
             <rect key="screenRect" x="0.0" y="0.0" width="2560" height="1570"/>
             <view key="contentView" id="content">
-                <rect key="frame" x="0.0" y="0.0" width="560" height="380"/>
+                <rect key="frame" x="0.0" y="0.0" width="640" height="380"/>
                 <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                 <subviews>
                     <imageView horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="icon">
@@ -74,7 +75,7 @@
                         </scroller>
                     </scrollView>
                     <button verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="btn-authors">
-                        <rect key="frame" x="24" y="16" width="119" height="24"/>
+                        <rect key="frame" x="24" y="16" width="139" height="24"/>
                         <buttonCell key="cell" type="push" title="作成者" bezelStyle="rounded" alignment="center" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="cell-authors">
                             <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
                             <font key="font" metaFont="system"/>
@@ -84,7 +85,7 @@
                         </connections>
                     </button>
                     <button verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="btn-license">
-                        <rect key="frame" x="155" y="16" width="119" height="24"/>
+                        <rect key="frame" x="175" y="16" width="139" height="24"/>
                         <buttonCell key="cell" type="push" title="ライセンス" bezelStyle="rounded" alignment="center" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="cell-license">
                             <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
                             <font key="font" metaFont="system"/>
@@ -94,13 +95,23 @@
                         </connections>
                     </button>
                     <button verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="btn-rip">
-                        <rect key="frame" x="286" y="16" width="250" height="24"/>
+                        <rect key="frame" x="477" y="16" width="139" height="24"/>
                         <buttonCell key="cell" type="push" title="追悼/RIP" bezelStyle="rounded" alignment="center" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="cell-rip">
                             <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
                             <font key="font" metaFont="system"/>
                         </buttonCell>
                         <connections>
                             <action selector="showMemorial:" target="-2" id="act-rip"/>
+                        </connections>
+                    </button>
+                    <button verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="btn-update">
+                        <rect key="frame" x="326" y="16" width="139" height="24"/>
+                        <buttonCell key="cell" type="push" title="Check for Updates" bezelStyle="rounded" alignment="center" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="cell-update">
+                            <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
+                            <font key="font" metaFont="system"/>
+                        </buttonCell>
+                        <connections>
+                            <action selector="checkUpdates:" target="-2" id="act-update"/>
                         </connections>
                     </button>
                 </subviews>
@@ -116,7 +127,10 @@
                     <constraint firstItem="btn-license" firstAttribute="leading" secondItem="btn-authors" secondAttribute="trailing" constant="12" id="c-lic-lead"/>
                     <constraint firstItem="btn-license" firstAttribute="width" secondItem="btn-authors" secondAttribute="width" id="c-lic-w"/>
                     <constraint firstItem="btn-license" firstAttribute="centerY" secondItem="btn-authors" secondAttribute="centerY" id="c-lic-y"/>
-                    <constraint firstItem="btn-rip" firstAttribute="leading" secondItem="btn-license" secondAttribute="trailing" constant="12" id="c-rip-lead"/>
+                    <constraint firstItem="btn-update" firstAttribute="leading" secondItem="btn-license" secondAttribute="trailing" constant="12" id="c-upd-lead"/>
+                    <constraint firstItem="btn-update" firstAttribute="width" secondItem="btn-authors" secondAttribute="width" id="c-upd-w"/>
+                    <constraint firstItem="btn-update" firstAttribute="centerY" secondItem="btn-authors" secondAttribute="centerY" id="c-upd-y"/>
+                    <constraint firstItem="btn-rip" firstAttribute="leading" secondItem="btn-update" secondAttribute="trailing" constant="12" id="c-rip-lead"/>
                     <constraint firstAttribute="trailing" secondItem="btn-rip" secondAttribute="trailing" constant="24" id="c-rip-trail"/>
                     <constraint firstItem="btn-rip" firstAttribute="width" secondItem="btn-authors" secondAttribute="width" id="c-rip-w"/>
                     <constraint firstItem="btn-rip" firstAttribute="centerY" secondItem="btn-authors" secondAttribute="centerY" id="c-rip-y"/>

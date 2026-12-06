@@ -580,3 +580,14 @@ OTHER DEALINGS IN THE FONT SOFTWARE.\n\nCopyright (c) Keitarou Hiraki, Font Silo
 "Active: Shift+Option (VEL)" = "Active: Shift+Option (VEL)";
 "Not on this keyboard: %@" = "Not on this keyboard: %@";
 "original x68000 keymap" = "original x68000 keymap";
+
+/* About panel: update check */
+"Check for Updates" = "Check for Updates";
+"Checking for updates..." = "Checking for updates...";
+"You are using the latest version." = "You are using the latest version.";
+"A newer version is available: %@" = "A newer version is available: %@";
+"Download:" = "Download:";
+"No published release is available yet." = "No published release is available yet.";
+"Could not connect to the update server. Check your network connection." = "Could not connect to the update server. Check your network connection.";
+"The update server returned an error (HTTP %ld)." = "The update server returned an error (HTTP %ld).";
+"Could not read the update information." = "Could not read the update information.";

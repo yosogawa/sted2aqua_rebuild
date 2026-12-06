@@ -11,10 +11,12 @@
 @property (assign) IBOutlet NSButton *authorsButton;
 @property (assign) IBOutlet NSButton *licenseButton;
 @property (assign) IBOutlet NSButton *memorialButton;
+@property (assign) IBOutlet NSButton *updateButton;
 
 + (void)showPanel;
 - (IBAction)showAuthors:(id)sender;
 - (IBAction)showLicense:(id)sender;
 - (IBAction)showMemorial:(id)sender;
+- (IBAction)checkUpdates:(id)sender;
 
 @end
