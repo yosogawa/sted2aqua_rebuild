@@ -26,6 +26,7 @@ jobs:
           cp -r docs/* _site/
           cp -r sted2/doc/STed2.help/Contents/Resources/en.lproj _site/help/
           cp -r sted2/doc/STed2.help/Contents/Resources/ja.lproj _site/help/
+          cp -r sted2/doc/STed2.help/Contents/Resources/shrd _site/help/
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
