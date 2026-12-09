@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>STed2</title>
+  <link rel="alternate" hreflang="en" href="https://yosogawa.github.io/sted2aqua_rebuild/" />
+  <link rel="alternate" hreflang="ja" href="https://yosogawa.github.io/sted2aqua_rebuild/ja/" />
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; max-width: 720px; margin: 0 auto; padding: 2rem 1rem; line-height: 1.6; color: #24292f; }
+    header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 3rem; }
+    .lang-switch { text-decoration: none; color: #0969da; font-size: 0.9rem; }
+    h1 { font-size: 2.2rem; margin-bottom: 0.5rem; }
+    .lead { font-size: 1.15rem; color: #57606a; margin-bottom: 2rem; }
+    .actions { display: flex; flex-wrap: wrap; gap: 0.75rem 1.25rem; align-items: center; }
+    .btn { display: inline-block; background: #2da44e; color: #fff; padding: 0.75rem 1.5rem; border-radius: 6px; text-decoration: none; font-weight: bold; }
+    .btn:hover { background: #2c974b; }
+    .btn-link { color: #0969da; text-decoration: none; }
+    .btn-link:hover { text-decoration: underline; }
+    section { margin-top: 3rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <strong>STed2 plus</strong>
+    <a href="./ja/" class="lang-switch">日本語</a>
+  </header>
+
+  <main>
+    <h1>STed2 plus</h1>
+    <p class="lead">"STed2 plus" is a port of the MIDI sequencer STed2—originally designed for the Sharp X68000 series—to macOS. It includes several enhancements over the original functionality, which is why it is designated as "STed2 plus."
+
+    </p>
+
+
+    <div class="actions">
+      <a href="https://github.com/yosogawa/sted2aqua_rebuild/releases/latest" class="btn">Download Latest Release</a>
+      <a href="./help/en.lproj/index.html" class="btn-link">Documentation →</a>
+      <a href="https://github.com/yosogawa/sted2aqua_rebuild" class="btn-link">GitHub →</a>
+    </div>
+
+    <section>
+      <h2>Overview</h2>
+      <p>
+<li>It maintains data and UI compatibility with "Recomposer"—a MIDI sequencer from Cameon Music that was a mainstream tool in Japan during the 1990s.</li>
+<li>The software features a "uchikomi" style user interface. Input is handled via numerical values ​​or a MIDI keyboard; there is no piano-roll editor. It is designed for users who can mentally translate musical notes into numbers or who have some keyboard-playing ability. It offers a wide range of keyboard commands, allowing users to compose by heavily utilizing these shortcuts and directly manipulating MIDI data values.</li>
+<li>Unlike a DAW (Digital Audio Workstation), it does not handle audio data.</li>
+<li>Designed as a native macOS application, it consists of a single program bundle that includes a 36-track sequencer, sound generators, and effects—enabling everything from composition and data entry to playback within one package.</li>
+<li>It can also be used with external software or hardware sound generators connected via MIDI.</li>
+<li>For a modern music application, it is exceptionally lightweight; the minimum system requirements are macOS Monterey, a Core i5 processor, and 4GB of RAM.</li>    </p>
+      <img src="STed2_edit.png" width="573" height="398">
+    <p>
+Compared to the original and ported versions of STed2, the "plus" edition introduces the following enhancements:
+<li>The layout has been reorganized, with a locator added to the top-right corner.</li>
+<li>Two built-in synth engines and mastering-grade effects have been integrated, allowing for greater control over the output sound.</li>
+<li>Essential MIDI sequencer features have been added, including MIDI clock synchronization (master/slave modes), MIDI real-time commands, and support for Song Position Pointers.</li>
+<li>In addition to reading and writing RCP, R38, and MID files, the software now supports importing G16/G36 files from "Recomposer95/98", as well as files in ABC notation.</li>
+<li>To support DLS synthesizers, a system has been implemented that automatically generates patch lists from arbitrary SF2 files, enabling users to select sounds from a menu.</li>
+<li>Screen resolution, fonts, and color settings can now be adjusted visually via the GUI.</li>
+<li>The help system has been expanded to include a keyboard map viewer and a command cheat sheet.</li>
+In short, while maintaining compatibility—a testament to the application's nearly 30-year history—this version focuses on improving the overall UI/UX.    </p>
+
+
+    </section>
+  </main>
+</body>
+</html>
