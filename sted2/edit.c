@@ -848,8 +848,19 @@ track_edit_top:
     if( ke==0x65 ){
       if(cnfflag&0x01000){es=0;goto replinp2;}
     replinp:
-      if((sh&1)==0){msg("REPLACE=");sinput(repl,0x200+30+0x10000);
-      }else{msg("DELETE=");sinput(delt,0x200+30+0x10000);}
+      /* line_input_down: same field as MML. Keep last string; Esc cancels;
+	 Down opens history (ecode 0x18). Strip "$<" like sinput 0x10000. */
+      if((sh&1)==0){
+	int c=str_search(repl,"$<");
+	if(c){memmove(&repl[c-1],&repl[c+1],strlen(&repl[c+1])+1);}
+	msg("REPLACE=");es=0;ecode=0;line_input_down(repl,31,8);
+	if(es==0){spcut(repl);}
+      }else{
+	int c=str_search(delt,"$<");
+	if(c){memmove(&delt[c-1],&delt[c+1],strlen(&delt[c+1])+1);}
+	msg("DELETE=");es=0;ecode=0;line_input_down(delt,31,8);
+	if(es==0){spcut(delt);}
+      }
       msg_clr();
 
       if(ecode==0x18){
@@ -877,7 +888,13 @@ track_edit_top:
     if( ke==0x66 ){
       if(cnfflag&0x01000){es=0;goto findinp2;}
     findinp:
-      msg("FIND=");sinput(srch,0x200+30+0x10000);msg_clr();
+      {
+	int c=str_search(srch,"$<");
+	if(c){memmove(&srch[c-1],&srch[c+1],strlen(&srch[c+1])+1);}
+      }
+      msg("FIND=");es=0;ecode=0;line_input_down(srch,31,8);
+      if(es==0){spcut(srch);}
+      msg_clr();
 
       if(ecode==0x18){
 	int ct;

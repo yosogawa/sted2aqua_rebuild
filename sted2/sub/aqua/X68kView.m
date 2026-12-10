@@ -1086,10 +1086,14 @@ static CGFloat sWheelAccumY;
 	NSString *str = [tf stringValue];
 	char *buf = (char *)sRequestAppKitArgs[1];
 	int len = (int)(intptr_t)sRequestAppKitArgs[2];
-	if (command == @selector(insertNewline:)) {
+	/* Match sinput exit codes: Return es=0 ecode=13, Esc es=1 ecode=27,
+	   Down es=0 ecode=0x18 (FIND/REPLACE history). */
+	if (command == @selector(insertNewline:) || command == @selector(moveDown:)) {
 		if ([str getCString:buf maxLength:len encoding:NSShiftJISStringEncoding]) {
 			[tf removeFromSuperview];
 			[[sMainView window] makeFirstResponder:sMainView];
+			es = 0;
+			ecode = (command == @selector(moveDown:)) ? 0x18 : 13;
 			sRequestAppKitCall = 0;
 			return YES;
 		} else {
@@ -1107,10 +1111,11 @@ static CGFloat sWheelAccumY;
 			return YES;
 		}
 	} else if (command == @selector(cancelOperation:)) {
-		//  Esc key is pressed
-		//  The original string is not changed, and editing will terminate
+		/* Keep buf. FIND/REPLACE treat es==1 as cancel. */
 		[tf removeFromSuperview];
 		[[sMainView window] makeFirstResponder:sMainView];
+		es = 1;
+		ecode = 27;
 		sRequestAppKitCall = 0;
 		return YES;
 	}
@@ -2765,11 +2770,41 @@ XSTed_trev(int xch, int ych, int lch, int col)
 	[sLock unlock];
 }
 
+/* MARK range mesh. Matches GRAPH.S _rev_area:
+   XOR text plane 0 with $88888888 on every 4th scanline (4x4 dots).
+   Columns 12..37 (26 chars); right pane adds +56. Two calls cancel. */
 void
 XSTed_rev_area(int r_ad, int r_ln, int edit_scr)
 {
-//	printf("XSTed_rev_area %d %d %d\n", r_ad, r_ln, edit_scr);
-	/*  Not implemented yet  */
+	int16_t x0, x1, y0, y1, x, y;
+
+	if (r_ln <= 0)
+		return;
+
+	x0 = (edit_scr ? 68 : 12) * 8;
+	x1 = x0 + 26 * 8;
+	y0 = (6 + r_ad) * 16;
+	y1 = y0 + r_ln * 16;
+	if (y0 < 0)
+		y0 = 0;
+	if (x0 < 0)
+		x0 = 0;
+	if (x1 > sTextWidth)
+		x1 = sTextWidth;
+	if (y1 > sTextHeight)
+		y1 = sTextHeight;
+	if (x0 >= x1 || y0 >= y1)
+		return;
+
+	[sLock lock];
+	/* GRAPH.S: eor #$88888888 on scanlines y0, y0+4, ... only. */
+	for (y = y0; y < y1; y += 4) {
+		uint8_t *row = &sTextVram[y * sTextWidth];
+		for (x = x0; x < x1; x += 4)
+			row[x] ^= 1;	/* plane 0 only */
+	}
+	InvalTextInRect(x0, y0, x1, y1);
+	[sLock unlock];
 }
 
 void
@@ -3485,8 +3520,10 @@ XSTed_key_init(void)
 }
 
 /*  X680x0 INPOUT(ch)  */
-/*  ch == 0xfe: check for key input and return immediately (if no key input, returns 0).  */
-/*  ch == 0xff: key input */
+/*  Both 0xfe and 0xff are non-blocking (same as Human68k / X11 / curses).
+    0xfe: peek (leave in buffer). 0xff: take one key, or 0 if none.
+    Callers that must wait use key_wait / B_KEYINP / a 0xfe loop first.
+    FIND/REPLACE and the soft keyboard poll 0xff for Esc each step.  */
 /*  other ch: output one character (not used in STed2)  */
 int
 XSTed_keyin(int code)
@@ -3497,7 +3534,7 @@ XSTed_keyin(int code)
 	if (code == 0xfe)
 		options = kGetKeyNoWaitOption | kGetKeyKeepInBufferOption;
 	else if (code == 0xff)
-		options = 0;
+		options = kGetKeyNoWaitOption;
 	else return 0;
 	ch = [X68kView getKeyWithOptions:options];
 	if (ch == 0)
@@ -3527,10 +3564,9 @@ XSTed_keyin(int code)
 		default: ret = (ch & 0xff); break;
 	}
 	if (ch != 0 && ret == 0) {
-		//  Key was pressed but no charater input
-		//  If it is still in the buffer, it is removed
+		/* Peeked a non-character key: drop it without waiting. */
 		if (options & kGetKeyKeepInBufferOption)
-			ch = [X68kView getKeyWithOptions:0];
+			ch = [X68kView getKeyWithOptions:kGetKeyNoWaitOption];
 	}
 	return ret;
 }

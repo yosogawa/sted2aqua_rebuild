@@ -217,8 +217,8 @@ int	inkey3(void)
     if (sted_main_idle_waiting() && sted_finder_request_pending())
       return STED_FINDER_WAKE;
     sted_reset_sysex_poll();
-    /* 0xff sleeps until a character key is buffered. Modifier make/break
-       stays queued and must not stop this refresh. */
+    /* Wait until a character is buffered; 0xff itself does not sleep.
+       Modifier make/break stays queued and must not stop this refresh. */
     if(key_input_ready()==0){
       usleep(10000);
       continue;
