@@ -73,6 +73,13 @@ static uint16_t sLastKeyDown;  //  The last getKeyWithOptions: return value
    Other scans stay on sLastKeyDown. */
 static unsigned int sHeldGroup7;
 
+/* Soft keyboard emulator (m_keyb): physical hold for BITSNS groups 0..6. */
+static volatile int sMkeybActive;
+static volatile int sMkeybFocusLost;
+static uint8_t sMkeybHeld[7];
+static id sMkeybResignActiveObs;
+static id sMkeybResignKeyObs;
+
 /* Mouse snapshot for the X68k thread (same contract as xwin_mouse.c). */
 static int sMsX, sMsY, sMsButtons;
 static int sMsMinX, sMsMinY, sMsMaxX, sMsMaxY;
@@ -840,6 +847,90 @@ s_group7_hold_bit(uint32_t keyInfo)
 	}
 }
 
+/* IOCS BITSNS: group = scan/8, bit = 1<<(scan%8). Groups 0..6 only. */
+static void
+s_mkeyb_hold_scan(unsigned int scan, int down)
+{
+	unsigned int g, bit;
+
+	if (scan >= 56)
+		return;
+	g = scan / 8;
+	bit = 1u << (scan % 8);
+	if (down)
+		sMkeybHeld[g] |= (uint8_t)bit;
+	else
+		sMkeybHeld[g] &= (uint8_t)~bit;
+}
+
+static void
+s_mkeyb_clear_held(void)
+{
+	memset(sMkeybHeld, 0, sizeof(sMkeybHeld));
+}
+
+static void
+s_mkeyb_on_resign(void)
+{
+	if (!sMkeybActive)
+		return;
+	s_mkeyb_clear_held();
+	sMkeybFocusLost = 1;
+}
+
+void
+XSTed_mkeyb_enter(void)
+{
+	s_mkeyb_clear_held();
+	sMkeybFocusLost = 0;
+	sMkeybActive = 1;
+	if (sMkeybResignActiveObs == nil) {
+		NSNotificationCenter *nc = [NSNotificationCenter defaultCenter];
+		sMkeybResignActiveObs = [[nc addObserverForName:NSApplicationDidResignActiveNotification
+							object:NSApp
+							 queue:[NSOperationQueue mainQueue]
+						   usingBlock:^(NSNotification *n) {
+			(void)n;
+			[sLock lock];
+			s_mkeyb_on_resign();
+			[sLock unlock];
+		}] retain];
+		sMkeybResignKeyObs = [[nc addObserverForName:NSWindowDidResignKeyNotification
+						      object:nil
+						       queue:[NSOperationQueue mainQueue]
+						  usingBlock:^(NSNotification *n) {
+			NSWindow *w = [n object];
+			if (sMainView == nil || [sMainView window] != w)
+				return;
+			[sLock lock];
+			s_mkeyb_on_resign();
+			[sLock unlock];
+		}] retain];
+	}
+}
+
+void
+XSTed_mkeyb_leave(void)
+{
+	[sLock lock];
+	sMkeybActive = 0;
+	sMkeybFocusLost = 0;
+	s_mkeyb_clear_held();
+	[sLock unlock];
+}
+
+int
+XSTed_mkeyb_take_focus_lost(void)
+{
+	int lost;
+
+	[sLock lock];
+	lost = sMkeybFocusLost;
+	sMkeybFocusLost = 0;
+	[sLock unlock];
+	return lost;
+}
+
 //  Register key down event in the ring buffer.
 //  [sLock lock] should have been called.
 static void
@@ -881,11 +972,18 @@ XSTed_post_command_key(unsigned int ch, int with_shift)
 		keyInfo = eventToX68kKeyInfo(theEvent);
 		scan = (keyInfo >> 8) & 0xff;
 		repeat = [theEvent isARepeat];
-		/* XF3/XF4 are RUN/STOP. The editor reads the queue later, one key
-		   per redraw, so a queued STOP is applied again after RUN and the
-		   player stays paused. Repeats are ignored. XF5 stays queued:
-		   full stop is the editor's all_note_off. */
-		if (scan == x68k_xf3 || scan == x68k_xf4) {
+		if (sMkeybActive) {
+			/* Hold matrix for BITSNS(0..6). Skip repeats. */
+			if (!repeat)
+				s_mkeyb_hold_scan(scan, 1);
+			/* Buffer only non-repeats (Esc and rare keyed input). */
+			if (!repeat)
+				s_RegisterKeyDown(keyInfo);
+		} else if (scan == x68k_xf3 || scan == x68k_xf4) {
+			/* XF3/XF4 are RUN/STOP. The editor reads the queue later, one key
+			   per redraw, so a queued STOP is applied again after RUN and the
+			   player stays paused. Repeats are ignored. XF5 stays queued:
+			   full stop is the editor's all_note_off. */
 			if (!repeat && rcd != NULL) {
 				if (scan == x68k_xf4)
 					rcp_transport_stop();
@@ -897,6 +995,8 @@ XSTed_post_command_key(unsigned int ch, int with_shift)
 		sHeldGroup7 |= s_group7_hold_bit(keyInfo);
 	} else if ([theEvent type] == NSEventTypeKeyUp) {
 		keyInfo = eventToX68kKeyInfo(theEvent);
+		if (sMkeybActive)
+			s_mkeyb_hold_scan((keyInfo >> 8) & 0xff, 0);
 		sHeldGroup7 &= ~s_group7_hold_bit(keyInfo);
 	} else {
 		if (flagsChange != 0) {
@@ -3641,6 +3741,12 @@ XSTed_bitsns(int group)
 		return ret;
 	}
 	[sLock lock];
+	/* Soft keyboard: real hold for groups 0..6 only while m_keyb is active. */
+	if (sMkeybActive && group >= 0 && group <= 6) {
+		ret = sMkeybHeld[group];
+		[sLock unlock];
+		return ret;
+	}
 	held = sHeldGroup7;
 	[sLock unlock];
 	ret = (sLastKeyDown >> 8) & 0xff;  //  Scan code

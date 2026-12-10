@@ -327,6 +327,10 @@ void MacErrorBox(const char *mes, int icon);
 void line_input(char *buf, int len);
 /* down: pixels toward the bottom of the screen. 0 is the usual place. */
 void line_input_down(char *buf, int len, int down);
+/* Soft keyboard emulator (m_keyb): hold-state BITSNS only while inside. */
+void XSTed_mkeyb_enter(void);
+void XSTed_mkeyb_leave(void);
+int  XSTed_mkeyb_take_focus_lost(void);
 /*  End Toshi Nagata  */
 
 extern int disp_conv;

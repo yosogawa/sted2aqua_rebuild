@@ -63,10 +63,26 @@ void	m_keyb(int ch,int bank,int prg,int velo)
 
   strcpy(onkey,"                ");
 
+  /* Aqua: keyDown/keyUp hold for BITSNS(0..6) only while inside. */
+  XSTed_mkeyb_enter();
+
   while (1){
     int	ln,sh;
     if(INPOUT(0xff)==27){break;}
     sh=B_SFTSNS();
+
+    /* Focus left the app: treat as all keyUp and silence. */
+    if(XSTed_mkeyb_take_focus_lost()){
+      for(i=0;i<16;i++){
+	if(onkey[i]>32){
+	  obuf[0]=0x90+ch2;obuf[1]=onnote[i];obuf[2]=0;
+	  obuf[3]=255;(*rcd->mix_out)(obuf);
+	  onkey[i]=32;
+	}
+      }
+      all_note_off(0);
+      continue;
+    }
 
     ln=0;
     for(i=0;i<=6;i++){
@@ -126,22 +142,15 @@ void	m_keyb(int ch,int bank,int prg,int velo)
     }
   }
 
-  /*
-    97-10-24	key.emu.ȯޤޤˤʤ뤫⤷ʤΤ
+  /* Release any notes still held when Esc leaves the emulator. */
+  for(i=0;i<16;i++){
+    if(onkey[i]>32){
+      obuf[0]=0x90+ch2;obuf[1]=onnote[i];obuf[2]=0;
+      obuf[3]=255;(*rcd->mix_out)(obuf);
+      onkey[i]=32;
+    }
+  }
 
-    for (i=0;i<16;i++){
-    if ( onkey[i]>32 ) {
-    int note;
-
-    note=onnote[i];
-
-    *//* note off *//*
-
-	 obuf[0]=0x90+ch2;obuf[1]=note;obuf[2]=0;
-	 obuf[3]=255;(*rcd->mix_out)(obuf);
-	 }
-	 }
-	 */
-
+  XSTed_mkeyb_leave();
   snsclr();rcd->put_mode=pm;set_midi_output_port(MIDI_PORT_A);msg_clr();
 }

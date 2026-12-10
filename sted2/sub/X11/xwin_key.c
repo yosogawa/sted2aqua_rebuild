@@ -781,3 +781,8 @@ void check_selection( char *buf, int *ptr, int *len ) {
 
   return;
 }
+
+/* Soft keyboard hold-BITSNS is Aqua-only. X11 already uses XQueryKeymap. */
+void XSTed_mkeyb_enter(void) {}
+void XSTed_mkeyb_leave(void) {}
+int  XSTed_mkeyb_take_focus_lost(void) { return 0; }
