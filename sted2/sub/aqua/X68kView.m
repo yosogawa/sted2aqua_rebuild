@@ -1739,6 +1739,34 @@ MacNative_present_main_window(void)
 	});
 }
 
+/* Present dirty VRAM immediately (used before key_wait parks on usleep). */
+static void
+s_display_flush_main(void)
+{
+	NSRect rect;
+
+	if (sMainView == nil)
+		return;
+	rect = NSUnionRect(sTextInvalRect, sGraphInvalRect);
+	if (rect.size.width == 0.0 || rect.size.height == 0.0)
+		return;
+	[sMainView timerHandler:nil];
+}
+
+void
+MacNative_display_flush(void)
+{
+	if (sMainView == nil)
+		return;
+	if ([NSThread isMainThread]) {
+		s_display_flush_main();
+		return;
+	}
+	dispatch_sync(dispatch_get_main_queue(), ^{
+		s_display_flush_main();
+	});
+}
+
 void
 MacNative_init_window(void)
 {
@@ -3803,6 +3831,8 @@ MacNative_key_wait(void)
 	   read the scan code with B_KEYINP afterwards. The chord selector waits
 	   on B_KEYSNS so Shift make/break can switch its guide.
 	   Modifier make/break (0x70xx / 0xf0xx) stays out of this wait. */
+	/* Show pending VRAM before parking on usleep. */
+	MacNative_display_flush();
 	while (MacNative_key_readable() == 0) {
 		sted_reset_sysex_poll();
 		usleep(50000);

@@ -196,7 +196,6 @@
 		A1F0E0431AC55B8700A70D33 /* key_sub.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = key_sub.h; sourceTree = "<group>"; };
 		A1F0E0441AC55B8700A70D34 /* redit.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = redit.h; sourceTree = "<group>"; };
 		A1F0E0511AC55B8700A70D51 /* X68kWindow.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = X68kWindow.h; sourceTree = "<group>"; };
-		A1MN00012F0A4B0100MACN01 /* MacNative.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = MacNative.h; sourceTree = "<group>"; };
 		A1G36SH12F0A4B0100G36SH1 /* g36struct.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = g36struct.h; sourceTree = "<group>"; };
 		A1GTORC22F0A4B0100GTOR02 /* gtor.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = gtor.c; sourceTree = "<group>"; };
 		A1GTORH12F0A4B0100GTORH1 /* gtor.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = gtor.h; sourceTree = "<group>"; };
@@ -206,6 +205,7 @@
 		A1KBD052F0A4B0100KBD005 /* x68000-keymap.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "x68000-keymap.png"; sourceTree = "<group>"; };
 		A1L10C021B01000100L10C01 /* en */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/Localizable.strings; sourceTree = "<group>"; };
 		A1L10C031B01000100L10C01 /* ja */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.strings; name = ja; path = ja.lproj/Localizable.strings; sourceTree = "<group>"; };
+		A1MN00012F0A4B0100MACN01 /* MacNative.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = MacNative.h; sourceTree = "<group>"; };
 		A1OUT0H12F0A4B0100OUT0H1 /* OutputPort.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = OutputPort.h; sourceTree = "<group>"; };
 		A1OUT0M12F0A4B0100OUT0M1 /* OutputPort.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = OutputPort.m; sourceTree = "<group>"; };
 		A1RAS0022F0A4B0100E0E202 /* gm.ras */ = {isa = PBXFileReference; explicitFileType = text; path = gm.ras; sourceTree = "<group>"; };

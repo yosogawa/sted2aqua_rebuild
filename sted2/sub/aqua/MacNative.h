@@ -21,6 +21,8 @@ void MacNative_setup_default_path(void);
 void MacNative_init_window(void);
 void MacNative_close_window(void);
 void MacNative_present_main_window(void);
+/* Composite dirty VRAM now (also called from key_wait). */
+void MacNative_display_flush(void);
 
 /* --- text graphics --- */
 void MacNative_txbox(int16_t x0, int16_t y0, int16_t x1, int16_t y1, uint16_t p);
