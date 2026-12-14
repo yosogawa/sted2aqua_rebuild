@@ -11,20 +11,12 @@
 
 #include "sted.h"
 
-void XSTed_txxline( uint16_t, int16_t, int16_t, int16_t, uint16_t );
-void XSTed_txyline( uint16_t, int16_t, int16_t, int16_t, uint16_t );
-void XSTed_txbox( int16_t, int16_t, int16_t, int16_t, uint16_t );
-int XSTed_tpalet( int, int);
-void XSTed_tfill( uint16_t, int16_t, int16_t, int16_t, int16_t, uint16_t );
-void XSTed_trascpy( int, int, int, int );
-
-
 int _iocs_tpalet( int no, int code ) {
 
   int ret=0;
 
   if ( displayMode == DISPLAY_MAC_NATIVE ) {
-   ret=XSTed_tpalet( no, code );
+   ret=MacNative_tpalet( no, code );
   }
   return ret;
 }
@@ -32,7 +24,7 @@ int _iocs_tpalet( int no, int code ) {
 void _iocs_txbox( const struct _x68_txfillptr *ptr ) {
 
   if ( displayMode == DISPLAY_MAC_NATIVE ) {
-    XSTed_txbox( ptr->x, ptr->y, ptr->x1, ptr->y1, ptr->vram_page );
+    MacNative_txbox( ptr->x, ptr->y, ptr->x1, ptr->y1, ptr->vram_page );
   }
   return;
 }
@@ -40,7 +32,7 @@ void _iocs_txbox( const struct _x68_txfillptr *ptr ) {
 void _iocs_txfill ( const struct _x68_txfillptr *ptr ) {
 
   if ( displayMode == DISPLAY_MAC_NATIVE ) {
-    XSTed_tfill( ptr->vram_page, ptr->x, ptr->y, ptr->x1, ptr->y1, ptr->fill_patn );
+    MacNative_tfill( ptr->vram_page, ptr->x, ptr->y, ptr->x1, ptr->y1, ptr->fill_patn );
   }
 
   return;
@@ -49,7 +41,7 @@ void _iocs_txfill ( const struct _x68_txfillptr *ptr ) {
 void _iocs_txrascpy ( int sr_dst, int copy, int mode ) {
 
   if ( displayMode == DISPLAY_MAC_NATIVE ) {
-    XSTed_trascpy( sr_dst&0xff, sr_dst>>8, copy, mode );
+    MacNative_trascpy( sr_dst&0xff, sr_dst>>8, copy, mode );
   }
   return;
 }
@@ -57,7 +49,7 @@ void _iocs_txrascpy ( int sr_dst, int copy, int mode ) {
 void _iocs_txxline ( const struct _x68_xlineptr *ptr ) {
 
   if ( displayMode == DISPLAY_MAC_NATIVE ) {
-    XSTed_txxline( ptr->vram_page, ptr->x, ptr->y, ptr->x1, ptr->line_style );
+    MacNative_txxline( ptr->vram_page, ptr->x, ptr->y, ptr->x1, ptr->line_style );
   }
   return;
 }
@@ -65,7 +57,7 @@ void _iocs_txxline ( const struct _x68_xlineptr *ptr ) {
 void _iocs_txyline ( const struct _x68_ylineptr *ptr ) {
 
   if ( displayMode == DISPLAY_MAC_NATIVE ) {
-    XSTed_txyline( ptr->vram_page, ptr->x, ptr->y, ptr->y1, ptr->line_style );
+    MacNative_txyline( ptr->vram_page, ptr->x, ptr->y, ptr->y1, ptr->line_style );
   }
   return;
 }

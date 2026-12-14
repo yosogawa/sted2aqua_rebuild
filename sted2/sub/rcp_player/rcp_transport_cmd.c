@@ -61,9 +61,9 @@ rcp_transport_cmd_has(void)
 	return (sCmdHead != sCmdTail) ? 1 : 0;
 }
 
-extern int is_coremidi_playing(void);
-extern void stop_coremidi_rcpplayer(void);
-extern int rcp_build_play_image(void);
+int is_coremidi_playing(void);
+void stop_coremidi_rcpplayer(void);
+int rcp_build_play_image(void);
 
 void
 rcp_transport_play_prepare_begin(void)

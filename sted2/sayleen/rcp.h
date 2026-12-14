@@ -167,11 +167,11 @@ typedef struct _RCP_DATA {
 
 } RCP_DATA;
 
-extern void           error_end( const char * );
-extern RCP_DATA      *rcp_read_file( const char * );
-extern int            rcp_close( RCP_DATA * );
+void           error_end( const char * );
+RCP_DATA      *rcp_read_file( const char * );
+int            rcp_close( RCP_DATA * );
 
-extern uint8_t       *rcptomid( RCP_DATA * );
+uint8_t       *rcptomid( RCP_DATA * );
 
 
 /* RCP data structure definition */

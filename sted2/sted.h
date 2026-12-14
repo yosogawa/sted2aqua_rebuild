@@ -93,6 +93,7 @@ extern "C" {
 #include "graph.h"
 #include "rcddef.h"
 #include "sub/x68funcs.h"
+#include "sub/aqua/MacNative.h"
 #include "sub/midi_in.h"
 #include "disp.h"
 #include "edit.h"
@@ -327,10 +328,6 @@ void MacErrorBox(const char *mes, int icon);
 void line_input(char *buf, int len);
 /* down: pixels toward the bottom of the screen. 0 is the usual place. */
 void line_input_down(char *buf, int len, int down);
-/* Soft keyboard emulator (m_keyb): hold-state BITSNS only while inside. */
-void XSTed_mkeyb_enter(void);
-void XSTed_mkeyb_leave(void);
-int  XSTed_mkeyb_take_focus_lost(void);
 /*  End Toshi Nagata  */
 
 extern int disp_conv;
@@ -373,20 +370,11 @@ void tpl(int a);
 int sted_default_documents_path(char *buf, size_t n);
 /* Contents/Resources/sted2.fon. 0 on success. */
 int sted_bundled_fon_path(char *buf, size_t n);
-/* Open Mac Help Viewer on the quick-reference page (sted2_hlp.html). */
-void XSTed_open_quick_reference(void);
 #endif
 
 
 #ifdef __cplusplus
 }
 #endif
-
-void XSTed_configure_mac_settings(const char *line);
-int XSTed_save_dls_settings(void);
-int XSTed_save_mac_font(const char *psName);
-int XSTed_save_midi_port_settings(const char *inName, const char *out1, const char *out2, int clock1, int clock2);
-void XSTed_apply_midi_port_settings(void);
-const char *XSTed_mac_font_name(void);
 
 #endif /* _STED_H_ */

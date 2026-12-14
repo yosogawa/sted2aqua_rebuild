@@ -15,9 +15,9 @@
 
 #define CLOCK_PORTS 2
 
-extern OSStatus CoreMIDISend(uint8_t *ptr, int length, int port, MIDITimeStamp atTime);
-extern int MIDISettingsOutputClock(int port);
-extern int is_coremidi_playing(void);
+OSStatus CoreMIDISend(uint8_t *ptr, int length, int port, MIDITimeStamp atTime);
+int MIDISettingsOutputClock(int port);
+int is_coremidi_playing(void);
 
 typedef struct ClockPort {
 	MIDITimeStamp last;

@@ -64,7 +64,7 @@ void	m_keyb(int ch,int bank,int prg,int velo)
   strcpy(onkey,"                ");
 
   /* Aqua: keyDown/keyUp hold for BITSNS(0..6) only while inside. */
-  XSTed_mkeyb_enter();
+  MacNative_mkeyb_enter();
 
   while (1){
     int	ln,sh;
@@ -72,7 +72,7 @@ void	m_keyb(int ch,int bank,int prg,int velo)
     sh=B_SFTSNS();
 
     /* Focus left the app: treat as all keyUp and silence. */
-    if(XSTed_mkeyb_take_focus_lost()){
+    if(MacNative_mkeyb_take_focus_lost()){
       for(i=0;i<16;i++){
 	if(onkey[i]>32){
 	  obuf[0]=0x90+ch2;obuf[1]=onnote[i];obuf[2]=0;
@@ -151,6 +151,6 @@ void	m_keyb(int ch,int bank,int prg,int velo)
     }
   }
 
-  XSTed_mkeyb_leave();
+  MacNative_mkeyb_leave();
   snsclr();rcd->put_mode=pm;set_midi_output_port(MIDI_PORT_A);msg_clr();
 }

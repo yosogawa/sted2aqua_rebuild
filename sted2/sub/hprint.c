@@ -12,8 +12,6 @@
 
 #include "sted.h"
 
-void XSTed_cls_eol(void);
-
 static int
 hprint_len(const char *s)
 {
@@ -46,7 +44,7 @@ H_PRINT(char *s1, char *s2, char *s3)
 
   B_LOCATE(0, y);
   if (displayMode == DISPLAY_MAC_NATIVE)
-    XSTed_cls_eol();
+    MacNative_cls_eol();
 
   B_LOCATE(x, y);
   hprint_put(s1, 3);

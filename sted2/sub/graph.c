@@ -11,21 +11,11 @@
 
 #include "sted.h"
 
-int XSTed_gcolor(int);
-void XSTed_gputs(int, int, const char *);
-void XSTed_rev_area(int, int, int);
-void XSTed_tg_copy(int);
-void XSTed_tg_copy2(int);
-void XSTed_t_scrw( int, int, int, int, int, int );
-void XSTed_trev( int, int, int, int);
-
-
-
 void g_print( int x, int y, char *str, int col ) {
 
   if ( displayMode == DISPLAY_MAC_NATIVE ) {
-    XSTed_gcolor( col );
-    XSTed_gputs( x, y, str );
+    MacNative_gcolor( col );
+    MacNative_gputs( x, y, str );
   }
   return;
 }
@@ -33,7 +23,7 @@ void g_print( int x, int y, char *str, int col ) {
 void rev_area( int r_ad, int r_ln, int edit_scr ) {
 
   if ( displayMode == DISPLAY_MAC_NATIVE ) {
-    XSTed_rev_area( r_ad, r_ln, edit_scr );
+    MacNative_rev_area( r_ad, r_ln, edit_scr );
   }
 
   return;
@@ -46,7 +36,7 @@ void tg_copy( int edit_scr ) {
   /* (2,4)-(19,31)      (58, 4)-(75,31)     */
 
   if ( displayMode == DISPLAY_MAC_NATIVE ) {
-    XSTed_tg_copy( edit_scr );
+    MacNative_tg_copy( edit_scr );
   }
   return;
 }
@@ -58,7 +48,7 @@ void tg_copy2( int edit_scr ) {
   /* (0,6)-(27,29)         (38,6)-(65,29) */
 
   if ( displayMode == DISPLAY_MAC_NATIVE ) {
-    XSTed_tg_copy2( edit_scr );
+    MacNative_tg_copy2( edit_scr );
   }
 
 
@@ -68,7 +58,7 @@ void tg_copy2( int edit_scr ) {
 void t_scrw( int x1, int y1, int xs, int ys, int x2, int y2 ) {
 
   if ( displayMode == DISPLAY_MAC_NATIVE ) {
-    XSTed_t_scrw( x1, y1, xs, ys, x2, y2 );
+    MacNative_t_scrw( x1, y1, xs, ys, x2, y2 );
   }
 
   return;
@@ -82,7 +72,7 @@ void txcur( int a, int b, int c1, int c2, int cs ) {
   if ( edit_scr==1 ) a+=56;
   if ( displayMode == DISPLAY_MAC_NATIVE ) {
     for ( i=0 ; i<c2 ; i++ )
-      XSTed_trev( a, b+i, c1, cs );
+      MacNative_trev( a, b+i, c1, cs );
   }
 
   return;

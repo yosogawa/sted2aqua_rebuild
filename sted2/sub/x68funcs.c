@@ -19,13 +19,6 @@
 #include <strings.h>
 #include <sys/stat.h>
 
-/* prototype */
-void XSTed_key_wait(void);
-void XSTed_midi_wait(void);
-int XSTed_keyin(int);
-int XSTed_key_readable(void);
-
-
 /* global variables */
 
 int iswindowopened = 0;
@@ -194,14 +187,14 @@ int child( char *cl ) {
 int key_input_ready( void )
 {
   if ( displayMode == DISPLAY_MAC_NATIVE )
-    return XSTed_key_readable();
+    return MacNative_key_readable();
   return 0;
 }
 
 void key_wait( void ){
 
   if ( displayMode == DISPLAY_MAC_NATIVE ) {
-    XSTed_key_wait();
+    MacNative_key_wait();
   }
 
   return;
@@ -210,7 +203,7 @@ void key_wait( void ){
 void key_midi_wait( void ){
 
   if ( displayMode == DISPLAY_MAC_NATIVE ) {
-    XSTed_midi_wait();
+    MacNative_midi_wait();
   }
   return;
 }
@@ -332,7 +325,7 @@ sted_show_main_window(void)
 {
 #ifdef __APPLE__
   if (displayMode == DISPLAY_MAC_NATIVE)
-    XSTed_present_main_window();
+    MacNative_present_main_window();
 #endif
 }
 
@@ -384,7 +377,7 @@ int
 sted_finder_still_safe(void)
 {
 #if defined(__APPLE__)
-  if (XSTed_appkit_request_busy())
+  if (MacNative_appkit_request_busy())
     return 0;
   if (rcp_transport_is_active())
     return 0;

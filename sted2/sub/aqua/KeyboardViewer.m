@@ -9,6 +9,7 @@
  */
 #import "KeyboardViewer.h"
 #import "X68kView.h"
+#include "MacNative.h"
 
 #import <Carbon/Carbon.h>
 #import <IOKit/hid/IOHIDKeys.h>
@@ -610,11 +611,11 @@ missing_line(const Cap *c, int n, int modMask, int commandDown)
 		unsigned mac = 0, need = 0;
 		char raw[32], shown[32];
 		NSString *label;
-		if (!XSTed_binding_at(i, &mac, &need, raw, sizeof raw))
+		if (!MacNative_binding_at(i, &mac, &need, raw, sizeof raw))
 			break;
 		if ((modMask & (int)need) != (int)need)
 			continue;
-		if (!XSTed_viewer_label(0, mac, modMask, commandDown, shown, sizeof shown))
+		if (!MacNative_viewer_label(0, mac, modMask, commandDown, shown, sizeof shown))
 			continue;
 		if (strcmp(shown, raw) != 0)
 			continue;
@@ -788,7 +789,7 @@ missing_line(const Cap *c, int n, int modMask, int commandDown)
 		r.origin.y = top - (caps[i].y + caps[i].h) * scale;
 		if (r.size.width < 4 || r.size.height < 4)
 			continue;
-		if (XSTed_viewer_label((unsigned)caps[i].vk, caps[i].mac, modMask, commandDown,
+		if (MacNative_viewer_label((unsigned)caps[i].vk, caps[i].mac, modMask, commandDown,
 				       xbuf, sizeof xbuf))
 			xname = [NSString stringWithUTF8String:xbuf];
 		if (caps[i].vk == 0x3B || caps[i].vk == 0x3E)

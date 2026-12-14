@@ -25,13 +25,7 @@ enum {
 	kMacKanaToken = 0xE068
 };
 
-/* What STed2 would do with this Mac key. modMask: control=2, option=4.
-   Returns 1 and writes XF1, KIGOU, TOUROKU, and the other X68000 names. */
-int XSTed_viewer_label(unsigned vk, unsigned macChar, int modMask, int commandDown,
-		       char *name, size_t nameLen);
-/* One loaded binding. Returns 0 past the last entry. */
-int XSTed_binding_at(int index, unsigned *macChar, unsigned *needMask,
-		     char *name, size_t nameLen);
+/* MacNative_viewer_label / MacNative_binding_at: see MacNative.h */
 + (int)displayScalePercent;
 + (void)applyDisplayScalePercent:(int)percent toView:(NSView *)view;
 @end

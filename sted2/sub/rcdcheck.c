@@ -16,15 +16,15 @@
 # include <sys/shm.h>
 #endif /* NO_SHM */
 
-extern int rcptomid( char *, int, char ** );
+int rcptomid( char *, int, char ** );
 #include "rcpconv.h"
 
 #ifdef __APPLE__  /* Jun.08.2003 Toshi Nagata */
 #include "CoreMIDIRCPPlayer.h"
 #endif
 
-extern int open_midi_port( char * );
-extern int get_midi_data( void );
+int open_midi_port( char * );
+int get_midi_data( void );
 int    step_cluc2(int,int,int);
 int    meas_add(int);
 int    add_set(int tr, int *add);

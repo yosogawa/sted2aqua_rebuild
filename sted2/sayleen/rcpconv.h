@@ -30,13 +30,13 @@
 
 #include <stddef.h>
 
-extern int rcpconv( uint8_t *,  /* Pointer to RCP data */
+int rcpconv( uint8_t *,  /* Pointer to RCP data */
 		     size_t,           /* Length (bytes) of RCP data */
 		     uint8_t **, /* Destination of conversion */
 		     const char * /* Copyright notice */
 		     );
 
-extern int rcpconv_with_notice(
+int rcpconv_with_notice(
 		     uint8_t *,  /* Pointer to RCP data */
 		     size_t,           /* Length (bytes) of RCP data */
 		     uint8_t **, /* Destination of conversion */

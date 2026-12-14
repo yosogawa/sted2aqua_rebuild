@@ -733,7 +733,7 @@ int	main(int argc,char *argv[])
   }
 #if defined(USE_MACGUI)
   /* Lines after #end are invisible to defload. MIDI ports are stored there. */
-  XSTed_apply_midi_port_settings();
+  MacNative_apply_midi_port_settings();
 #endif
 
   if(tm_lag==0){tm_lag=8000;}

@@ -176,13 +176,7 @@ libx68funcs_a_SOURCES = \
 	ongraph.c	\
 	rcdcheck.c	\
 	scdsp.c		\
-	x68funcs.c	\
-	xwin.c		\
-	xwin_col.c	\
-	xwin_graph.c	\
-	xwin_key.c	\
-	xwin_mouse.c	\
-	xwin_print.c
+	x68funcs.c
 
 
 noinst_HEADERS = \
@@ -192,9 +186,7 @@ noinst_HEADERS = \
 	midi_in.h	\
 	encoding.h	\
 	sted_c.h	\
-	x68defines.h	\
-	x68funcs.h	\
-	xwin.h
+	x68funcs.h
 
 subdir = sted2/sub
 mkinstalldirs = $(SHELL) $(top_srcdir)/mkinstalldirs
@@ -209,9 +201,7 @@ am_libx68funcs_a_OBJECTS = basic.$(OBJEXT) curses.$(OBJEXT) \
 	iocs_console.$(OBJEXT) iocs_graph.$(OBJEXT) iocs_key.$(OBJEXT) \
 	iocs_mouse.$(OBJEXT) iocs_tgraph.$(OBJEXT) \
 	midi_in.$(OBJEXT) encoding.$(OBJEXT) ongraph.$(OBJEXT) \
-	rcdcheck.$(OBJEXT) scdsp.$(OBJEXT) x68funcs.$(OBJEXT) \
-	xwin.$(OBJEXT) xwin_col.$(OBJEXT) xwin_graph.$(OBJEXT) \
-	xwin_key.$(OBJEXT) xwin_mouse.$(OBJEXT) xwin_print.$(OBJEXT)
+	rcdcheck.$(OBJEXT) scdsp.$(OBJEXT) x68funcs.$(OBJEXT)
 libx68funcs_a_OBJECTS = $(am_libx68funcs_a_OBJECTS)
 
 DEFAULT_INCLUDES =  -I. -I$(srcdir) -I$(top_builddir)
@@ -226,10 +216,7 @@ DEP_FILES = ./$(DEPDIR)/basic.Po ./$(DEPDIR)/curses.Po \
 	./$(DEPDIR)/iocs_tgraph.Po \
 	./$(DEPDIR)/midi_in.Po ./$(DEPDIR)/encoding.Po \
 	./$(DEPDIR)/ongraph.Po ./$(DEPDIR)/rcdcheck.Po \
-	./$(DEPDIR)/scdsp.Po ./$(DEPDIR)/x68funcs.Po \
-	./$(DEPDIR)/xwin.Po ./$(DEPDIR)/xwin_col.Po \
-	./$(DEPDIR)/xwin_graph.Po ./$(DEPDIR)/xwin_key.Po \
-	./$(DEPDIR)/xwin_mouse.Po ./$(DEPDIR)/xwin_print.Po
+	./$(DEPDIR)/scdsp.Po ./$(DEPDIR)/x68funcs.Po
 COMPILE = $(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) \
 	$(CPPFLAGS) $(AM_CFLAGS) $(CFLAGS)
 CCLD = $(CC)
@@ -282,13 +269,6 @@ include ./$(DEPDIR)/ongraph.Po
 include ./$(DEPDIR)/rcdcheck.Po
 include ./$(DEPDIR)/scdsp.Po
 include ./$(DEPDIR)/x68funcs.Po
-include ./$(DEPDIR)/xwin.Po
-include ./$(DEPDIR)/xwin_col.Po
-include ./$(DEPDIR)/xwin_graph.Po
-include ./$(DEPDIR)/xwin_key.Po
-include ./$(DEPDIR)/xwin_mouse.Po
-include ./$(DEPDIR)/xwin_print.Po
-
 distclean-depend:
 	-rm -rf ./$(DEPDIR)
 

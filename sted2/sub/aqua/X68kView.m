@@ -87,7 +87,7 @@ static int sMsMinX, sMsMinY, sMsMaxX, sMsMaxY;
 static int sRequestAppKitCall;
 
 int
-XSTed_appkit_request_busy(void)
+MacNative_appkit_request_busy(void)
 {
 	return sRequestAppKitCall != 0;
 }
@@ -283,7 +283,7 @@ x68k_key_name(int code, char *buf, size_t n)
 }
 
 int
-XSTed_binding_at(int index, unsigned *macChar, unsigned *needMask,
+MacNative_binding_at(int index, unsigned *macChar, unsigned *needMask,
 		 char *name, size_t nameLen)
 {
 	uint32_t e;
@@ -303,7 +303,7 @@ XSTed_binding_at(int index, unsigned *macChar, unsigned *needMask,
 }
 
 int
-XSTed_viewer_label(unsigned vk, unsigned macChar, int modMask, int commandDown,
+MacNative_viewer_label(unsigned vk, unsigned macChar, int modMask, int commandDown,
 		   char *name, size_t nameLen)
 {
 	int i, bestRank = -1, tie = 0;
@@ -346,7 +346,7 @@ XSTed_viewer_label(unsigned vk, unsigned macChar, int modMask, int commandDown,
 
 /* Map NSView coords (origin bottom-left) to X68k screen (origin top-left). */
 static void
-s_XSTed_ms_store_view_point(NSPoint p, NSUInteger buttons)
+s_MacNative_ms_store_view_point(NSPoint p, NSUInteger buttons)
 {
 	NSRect b;
 	int x, y;
@@ -534,7 +534,7 @@ MaxHeightScaleFactorForWindow(NSWindow *w)
 	}
 
 	/* Visible-at-launch would show the copyright line on an empty window.
-	   Stay hidden until XSTed_present_main_window(). The timer must run
+	   Stay hidden until MacNative_present_main_window(). The timer must run
 	   anyway: file dialogs wait on it. */
 	sMainView = self;
 	[self registerForDraggedTypes:@[NSPasteboardTypeFileURL]];
@@ -574,7 +574,7 @@ MaxHeightScaleFactorForWindow(NSWindow *w)
 		NSPoint p = [sMainView convertPoint:[[sMainView window] mouseLocationOutsideOfEventStream]
 					  fromView:nil];
 		[sLock lock];
-		s_XSTed_ms_store_view_point(p, [NSEvent pressedMouseButtons]);
+		s_MacNative_ms_store_view_point(p, [NSEvent pressedMouseButtons]);
 		[sLock unlock];
 	}
 
@@ -874,7 +874,7 @@ s_mkeyb_on_resign(void)
 }
 
 void
-XSTed_mkeyb_enter(void)
+MacNative_mkeyb_enter(void)
 {
 	s_mkeyb_clear_held();
 	sMkeybFocusLost = 0;
@@ -905,7 +905,7 @@ XSTed_mkeyb_enter(void)
 }
 
 void
-XSTed_mkeyb_leave(void)
+MacNative_mkeyb_leave(void)
 {
 	[sLock lock];
 	sMkeybActive = 0;
@@ -915,7 +915,7 @@ XSTed_mkeyb_leave(void)
 }
 
 int
-XSTed_mkeyb_take_focus_lost(void)
+MacNative_mkeyb_take_focus_lost(void)
 {
 	int lost;
 
@@ -943,7 +943,7 @@ s_RegisterKeyDown(uint32_t ch)
 /* Same queue as keyDown. with_shift is visible only to the B_SFTSNS that
    follows the read, which is where com_sel / edit / rhythm sample Shift. */
 void
-XSTed_post_command_key(unsigned int ch, int with_shift)
+MacNative_post_command_key(unsigned int ch, int with_shift)
 {
 	if (sLock == nil)
 		return;
@@ -1049,7 +1049,7 @@ XSTed_post_command_key(unsigned int ch, int with_shift)
 {
 	NSPoint p = [self convertPoint:[theEvent locationInWindow] fromView:nil];
 	[sLock lock];
-	s_XSTed_ms_store_view_point(p, [NSEvent pressedMouseButtons]);
+	s_MacNative_ms_store_view_point(p, [NSEvent pressedMouseButtons]);
 	[sLock unlock];
 }
 
@@ -1264,7 +1264,7 @@ static CGFloat sWheelAccumY;
 #pragma mark "=== System setup functions ==="
 			
 void
-XSTed_setup_default_path(void)
+MacNative_setup_default_path(void)
 {
 	NSString *pathString, *rsrcPathString;
 	NSFileManager *fileManager = [NSFileManager defaultManager];
@@ -1666,12 +1666,12 @@ static void s_use_mac_font(const char *requested)
 }
 
 void
-XSTed_start_main(int (*mainPtr)(int, char **), int argc, char **argv)
+MacNative_start_main(int (*mainPtr)(int, char **), int argc, char **argv)
 {
 	NSArray *args;
 	char macFont[256];
 
-	XSTed_setup_default_path();
+	MacNative_setup_default_path();
 
 	/*  Glyph tables start empty. The bundled TTF, or #mac_font=, fills them.  */
 	sFontData = (uint8_t *)calloc(kFontHalfBytes, 1);
@@ -1726,7 +1726,7 @@ s_present_main_window_main(void)
 }
 
 void
-XSTed_present_main_window(void)
+MacNative_present_main_window(void)
 {
 	if (sMainWindowShown || sMainView == nil)
 		return;
@@ -1740,18 +1740,18 @@ XSTed_present_main_window(void)
 }
 
 void
-XSTed_init_window(void)
+MacNative_init_window(void)
 {
 	iswindowopened = 1;
 }
 
 void
-XSTed_close_window(void)
+MacNative_close_window(void)
 {
 }
 
 void
-XSTed_register_key(const char *str)
+MacNative_register_key(const char *str)
 {
 	char buf[128];
 	char *p, *q, *r;
@@ -1886,7 +1886,7 @@ XSTed_register_key(const char *str)
 }
 
 void
-XSTed_register_midi_device(const char *str)
+MacNative_register_midi_device(const char *str)
 {
 	char buf[512];
 	char *p, *q, *r;
@@ -1986,12 +1986,12 @@ DotFloat(double v, int decimals)
 }
 
 void
-XSTed_configure_mac_settings(const char *line)
+MacNative_configure_mac_settings(const char *line)
 {
 	if (strncasecmp(line, "#KEY_", 5) == 0)
-		XSTed_register_key(line);
+		MacNative_register_key(line);
 	if (strncasecmp(line, "#MIDI_DEVICE_", 13) == 0)
-		XSTed_register_midi_device(line);
+		MacNative_register_midi_device(line);
 	/* font2 before font: the latter is a prefix of the former. */
 	if (strncasecmp(line, "#dls_synth_font2=", 17) == 0) {
 		const char *p = line + 17;
@@ -2211,7 +2211,7 @@ ReplaceThruModeLine(NSString *line, int on, int *matched)
 }
 
 const char *
-XSTed_mac_font_name(void)
+MacNative_mac_font_name(void)
 {
 	if (sCnfMacFontName[0] != 0)
 		return sCnfMacFontName;
@@ -2267,7 +2267,7 @@ ReplaceMacFontLine(NSString *line, NSString *psName, int *matched)
 }
 
 int
-XSTed_save_mac_font(const char *psName)
+MacNative_save_mac_font(const char *psName)
 {
 	char path[PATHLEN];
 	NSString *filePath, *name, *text, *out, *nl;
@@ -2338,7 +2338,7 @@ XSTed_save_mac_font(const char *psName)
 }
 
 int
-XSTed_save_thrumode(int on)
+MacNative_save_thrumode(int on)
 {
 	char path[PATHLEN];
 	NSString *filePath;
@@ -2423,7 +2423,7 @@ cnf_line_is_end(const char *s)
 
 /* defload stops at #end. MIDI port lines in the user's file sit after it. */
 void
-XSTed_apply_midi_port_settings(void)
+MacNative_apply_midi_port_settings(void)
 {
 	char path[PATHLEN];
 	FILE *fp;
@@ -2450,13 +2450,13 @@ XSTed_apply_midi_port_settings(void)
 		while (n > 0 && (p[n - 1] == '\n' || p[n - 1] == '\r' || p[n - 1] == ' ' || p[n - 1] == '\t'))
 			p[--n] = 0;
 		if (strncasecmp(p, "#midi_device_", 13) == 0)
-			XSTed_register_midi_device(p);
+			MacNative_register_midi_device(p);
 	}
 	fclose(fp);
 }
 
 int
-XSTed_save_midi_port_settings(const char *inName, const char *out1, const char *out2, int clock1, int clock2)
+MacNative_save_midi_port_settings(const char *inName, const char *out1, const char *out2, int clock1, int clock2)
 {
 	char path[PATHLEN];
 	NSString *filePath;
@@ -2548,7 +2548,7 @@ XSTed_save_midi_port_settings(const char *inName, const char *out1, const char *
 }
 
 int
-XSTed_save_dls_settings(void)
+MacNative_save_dls_settings(void)
 {
 	char path[PATHLEN];
 	NSString *filePath;
@@ -2745,7 +2745,7 @@ InvalGraphInRect(int16_t x0, int16_t y0, int16_t x1, int16_t y1)
 }
 
 void
-XSTed_txxline(uint16_t p, int16_t x0, int16_t y0, int16_t x1, uint16_t ls)
+MacNative_txxline(uint16_t p, int16_t x0, int16_t y0, int16_t x1, uint16_t ls)
 {
 	int16_t i, x1e;
 	uint8_t col;
@@ -2769,7 +2769,7 @@ XSTed_txxline(uint16_t p, int16_t x0, int16_t y0, int16_t x1, uint16_t ls)
 }
 
 void
-XSTed_txyline(uint16_t p, int16_t x0, int16_t y0, int16_t y1, uint16_t ls)
+MacNative_txyline(uint16_t p, int16_t x0, int16_t y0, int16_t y1, uint16_t ls)
 {
 	int16_t i, y1e;
 	uint8_t col;
@@ -2793,11 +2793,11 @@ XSTed_txyline(uint16_t p, int16_t x0, int16_t y0, int16_t y1, uint16_t ls)
 }
 
 void
-XSTed_txbox(int16_t x0, int16_t y0, int16_t x1, int16_t y1, uint16_t p)
+MacNative_txbox(int16_t x0, int16_t y0, int16_t x1, int16_t y1, uint16_t p)
 {
 	int16_t lw, lh;
 
-	/* Corners (x0,y0)-(x1,y1), same as X11 XSTed_txbox. */
+	/* Corners (x0,y0)-(x1,y1), same as X11 MacNative_txbox. */
 	lw = x1 - x0;
 	lh = y1 - y0;
 	if (lw < 0) {
@@ -2808,10 +2808,10 @@ XSTed_txbox(int16_t x0, int16_t y0, int16_t x1, int16_t y1, uint16_t p)
 		y0 = y1;
 		lh = -lh;
 	}
-	XSTed_txxline(p, x0, y0, lw, 1);
-	XSTed_txxline(p, x0, y0 + lh, lw, 1);
-	XSTed_txyline(p, x0, y0, lh, 1);
-	XSTed_txyline(p, x0 + lw, y0, lh, 1);
+	MacNative_txxline(p, x0, y0, lw, 1);
+	MacNative_txxline(p, x0, y0 + lh, lw, 1);
+	MacNative_txyline(p, x0, y0, lh, 1);
+	MacNative_txyline(p, x0 + lw, y0, lh, 1);
 }
 
 /* 0: a white cursor band (background 3) always draws its glyphs as palette 0.
@@ -2836,7 +2836,7 @@ trev_white_band(uint8_t v)
 #endif
 
 void
-XSTed_trev(int xch, int ych, int lch, int col)
+MacNative_trev(int xch, int ych, int lch, int col)
 {
 	int16_t x0, x1, y0, i, j;
 	uint32_t *ip;
@@ -2869,7 +2869,7 @@ XSTed_trev(int xch, int ych, int lch, int col)
    XOR text plane 0 with $88888888 on every 4th scanline (4x4 dots).
    Columns 12..37 (26 chars); right pane adds +56. Two calls cancel. */
 void
-XSTed_rev_area(int r_ad, int r_ln, int edit_scr)
+MacNative_rev_area(int r_ad, int r_ln, int edit_scr)
 {
 	int16_t x0, x1, y0, y1, x, y;
 
@@ -2903,7 +2903,7 @@ XSTed_rev_area(int r_ad, int r_ln, int edit_scr)
 }
 
 void
-XSTed_tfill(uint16_t p, int16_t x0, int16_t y0, int16_t x1, int16_t y1, uint16_t ls)
+MacNative_tfill(uint16_t p, int16_t x0, int16_t y0, int16_t x1, int16_t y1, uint16_t ls)
 {
 	uint8_t col;
 	int16_t i, j, x1e, y1e;
@@ -2932,11 +2932,11 @@ XSTed_tfill(uint16_t p, int16_t x0, int16_t y0, int16_t x1, int16_t y1, uint16_t
 	}
 	InvalTextInRect(x0, y0, x1e + 1, y1e + 1);
 	[sLock unlock];
-//	printf("XSTed_tfill %d %d %d %d %d %d\n", p, x0, y0, x1, y1, ls);
+//	printf("MacNative_tfill %d %d %d %d %d %d\n", p, x0, y0, x1, y1, ls);
 }
 
 void
-XSTed_trascpy(int dst, int src, int line, int mode)
+MacNative_trascpy(int dst, int src, int line, int mode)
 {
 	int i;
 	line /= 4;
@@ -2985,7 +2985,7 @@ XSTed_trascpy(int dst, int src, int line, int mode)
 }
 
 void
-XSTed_t_scrw(int x1, int y1, int xs, int ys, int x2, int y2)
+MacNative_t_scrw(int x1, int y1, int xs, int ys, int x2, int y2)
 {
 	int xxs, yys, xc, xcs, y;
 	x1 *= 8;
@@ -3038,7 +3038,7 @@ XSTed_t_scrw(int x1, int y1, int xs, int ys, int x2, int y2)
 }
 
 void
-XSTed_gbox(int x1, int y1, int x2, int y2, unsigned int col, unsigned int ls)
+MacNative_gbox(int x1, int y1, int x2, int y2, unsigned int col, unsigned int ls)
 {
 	int x, y;
 	col = col % 16;
@@ -3069,11 +3069,11 @@ XSTed_gbox(int x1, int y1, int x2, int y2, unsigned int col, unsigned int ls)
 	}
 	InvalGraphInRect(x1, y1, x2 + 1, y2 + 1);
 	[sLock unlock];
-//	printf("XSTed_gbox %d %d %d %d %d %d\n", x1, y1, x2, y2, col, ls);
+//	printf("MacNative_gbox %d %d %d %d %d %d\n", x1, y1, x2, y2, col, ls);
 }
 
 void
-XSTed_gfill(int x1, int y1, int x2, int y2, int col)
+MacNative_gfill(int x1, int y1, int x2, int y2, int col)
 {
 	int x, y;
 	col = col % 16;
@@ -3093,18 +3093,18 @@ XSTed_gfill(int x1, int y1, int x2, int y2, int col)
 	}
 	InvalGraphInRect(x1, y1, x2 + 1, y2 + 1);
 	[sLock unlock];
-//	printf("XSTed_gfill %d %d %d %d %d\n", x1, y1, x2, y2, col);
+//	printf("MacNative_gfill %d %d %d %d %d\n", x1, y1, x2, y2, col);
 }
 
 int
-XSTed_gpoint(int x, int y)
+MacNative_gpoint(int x, int y)
 {
-//	printf("XSTed_gpoint %d %d\n", x, y);
+//	printf("MacNative_gpoint %d %d\n", x, y);
 	return 0;
 }
 
 void
-XSTed_gline(int x1, int y1, int x2, int y2, int col, int ls)
+MacNative_gline(int x1, int y1, int x2, int y2, int col, int ls)
 {
 	int dx, wx, dy, wy, x, y, i;
 	float fx, fy, d;
@@ -3145,11 +3145,11 @@ XSTed_gline(int x1, int y1, int x2, int y2, int col, int ls)
 	y = (dy > 0 ? y1 : y2);
 	InvalGraphInRect(x, y, x + wx + 1, y + wy + 1);
 	[sLock unlock];
-//	printf("XSTed_gline %d %d %d %d %d %d\n", x1, y1, x2, y2, col, ls);
+//	printf("MacNative_gline %d %d %d %d %d %d\n", x1, y1, x2, y2, col, ls);
 }
 
 void
-XSTed_tg_copy(int edit_scr)
+MacNative_tg_copy(int edit_scr)
 {
 	//  Copy text screen to the 'sub' graphic screen (i.e. y >= 512)
 	//  edit_scr 0: (2,4)-(19,31), 1: (58,4)-(75,31)?
@@ -3174,11 +3174,11 @@ XSTed_tg_copy(int edit_scr)
 	}
 	InvalGraphInRect(x1 * 8, y1 * 16, (x2 + 1) * 16, (y2 + 1) * 16);
 	[sLock unlock];
-//	printf("XSTed_tg_copy %d\n", edit_scr);
+//	printf("MacNative_tg_copy %d\n", edit_scr);
 }
 
 void
-XSTed_tg_copy2(int edit_scr)
+MacNative_tg_copy2(int edit_scr)
 {
 	/* Copy text to the sub graphic page (y >= 512). 56 columns x 24 rows,
 	   same as X11: edit_scr 0 is (0,6)-(55,29), 1 is (38,6)-(93,29). */
@@ -3202,64 +3202,64 @@ XSTed_tg_copy2(int edit_scr)
 	}
 	InvalGraphInRect(x1 * 8, 512 + y1 * 16, (x2 + 1) * 8, 512 + (y2 + 1) * 16);
 	[sLock unlock];
-//	 printf("XSTed_tg_copy2 %d\n", edit_scr);
+//	 printf("MacNative_tg_copy2 %d\n", edit_scr);
 }
 
 void
-XSTed_ghome(int home_flag)
+MacNative_ghome(int home_flag)
 {
 	if (home_flag)
 		sGraphOrigin.y = 512;
 	else
 		sGraphOrigin.y = 0;
 	InvalGraphInRect(0, 0, sGraphWidth, sGraphHeight);
-//	printf("XSTed_ghome %d\n", home_flag);
+//	printf("MacNative_ghome %d\n", home_flag);
 }
 
 void
-XSTed_gclr(void)
+MacNative_gclr(void)
 {
 	[sLock lock];
 	memset(sGraphVram, 0, sizeof(sGraphVram[0]) * sGraphWidth * sGraphHeight);
 	InvalGraphInRect(0, 0, sGraphWidth, sGraphHeight);
 	[sLock unlock];
-//	printf("XSTed_gclr\n");
+//	printf("MacNative_gclr\n");
 }
 
 /*
 void
-XSTed_tclr(void)
+MacNative_tclr(void)
 {
 	[sLock lock];
 	memset(sTextVram, 0, sizeof(sTextVram[0]) * sTextWidth * sTextHeight);
 	InvalTextInRect(0, 0, sTextWidth, sTextHeight);
 	[sLock unlock];
-	printf("XSTed_tclr\n");
+	printf("MacNative_tclr\n");
 }
 */
 
 //  B_CLR_AL: clear all text screen
 //  (Equivalent to IOCS call B_CLR_ST(mode) with mode = 2)
 void
-XSTed_cls_al(void)
+MacNative_cls_al(void)
 {
 	[sLock lock];
 	memset(sTextVram, 0, sizeof(sTextVram[0]) * sTextWidth * sTextHeight);
 	InvalTextInRect(0, 0, sTextWidth, sTextHeight);
 	[sLock unlock];
-//	printf("XSTed_cls_al\n");
+//	printf("MacNative_cls_al\n");
 }
 
 void
-XSTed_overlap(void)
+MacNative_overlap(void)
 {
-//	printf("XSTed_overlap\n");
+//	printf("MacNative_overlap\n");
 }
 
 #pragma mark "=== Color/palette functions ==="
 
 static int
-s_XSTed_setpalet(uint32_t *pp, int col)
+s_MacNative_setpalet(uint32_t *pp, int col)
 {
 	uint32_t c = col, c2;
 	int32_t rgb[3];
@@ -3280,25 +3280,25 @@ s_XSTed_setpalet(uint32_t *pp, int col)
 }
 
 int
-XSTed_gpalet( int pal, int col )
+MacNative_gpalet( int pal, int col )
 {
-	int c = s_XSTed_setpalet(&sGraphPalette[pal % 16], col);
-//	printf("XSTed_gpalet %d %04x %08x\n", pal, col, sGraphPalette[pal % 16]);
+	int c = s_MacNative_setpalet(&sGraphPalette[pal % 16], col);
+//	printf("MacNative_gpalet %d %04x %08x\n", pal, col, sGraphPalette[pal % 16]);
 	InvalGraphInRect(0, 0, sGraphWidth, sGraphHeight);
 	return c;
 }
 
 int
-XSTed_tpalet( int pal, int col )
+MacNative_tpalet( int pal, int col )
 {
-	int c = s_XSTed_setpalet(&sTextPalette[pal % 4], col);
-//	printf("XSTed_tpalet %d %04x %08x\n", pal, col, sGraphPalette[pal % 16]);
+	int c = s_MacNative_setpalet(&sTextPalette[pal % 4], col);
+//	printf("MacNative_tpalet %d %04x %08x\n", pal, col, sGraphPalette[pal % 16]);
 	InvalTextInRect(0, 0, sTextWidth, sTextHeight);
 	return c;
 }
 
 int
-XSTed_tcolor( int col )
+MacNative_tcolor( int col )
 {
 	int c = sTextColor;
 	sTextColor = col;
@@ -3306,7 +3306,7 @@ XSTed_tcolor( int col )
 }
 
 int
-XSTed_gcolor( int col )
+MacNative_gcolor( int col )
 {
 	int c = sGraphColor;
 	sGraphColor = col;
@@ -3314,42 +3314,42 @@ XSTed_gcolor( int col )
 }
 
 int
-XSTed_SetTCol( int col )
+MacNative_SetTCol( int col )
 {
-//	printf("XSTed_SetTCol %d\n", col);
+//	printf("MacNative_SetTCol %d\n", col);
 	return 0;
 }
 
 int
-XSTed_SetGCol( int col )
+MacNative_SetGCol( int col )
 {
-//	printf("XSTed_SetGCol %d\n", col);
+//	printf("MacNative_SetGCol %d\n", col);
 	return 0;
 }
 
 #pragma mark "=== Text functions ==="
 
 void
-XSTed_curon(void)
+MacNative_curon(void)
 {
-//	printf("XSTed_curon\n");
+//	printf("MacNative_curon\n");
 }
 
 void
-XSTed_curoff(void)
+MacNative_curoff(void)
 {
-//	printf("XSTed_curoff\n");
+//	printf("MacNative_curoff\n");
 }
 
 void
-XSTed_tlocate(int x, int y)
+MacNative_tlocate(int x, int y)
 {
 	sCursorX = x;
 	sCursorY = y;
 }
 
 static void
-s_XSTed_tputs(const char *message, int *xbase, int *ybase, int col, int isText)
+s_MacNative_tputs(const char *message, int *xbase, int *ybase, int col, int isText)
 {
 	uint8_t ch, ch2, *p, dp;
 	uint8_t b, rev;
@@ -3539,7 +3539,7 @@ s_scroll_text_window(int top, int bottom)
 }
 
 void
-XSTed_tputs(const char *message)
+MacNative_tputs(const char *message)
 {
 	int x, y;
 
@@ -3572,36 +3572,36 @@ XSTed_tputs(const char *message)
 	}
 	x = sCursorX * 8;
 	y = sCursorY * 16;
-	s_XSTed_tputs(message, &x, &y, sTextColor, 1);
+	s_MacNative_tputs(message, &x, &y, sTextColor, 1);
 	sCursorX = x / 8;
 	sCursorY = y / 16;
 }
 
 void
-XSTed_gputs(int x0, int y0, const char *message)
+MacNative_gputs(int x0, int y0, const char *message)
 {
-	s_XSTed_tputs(message, &x0, &y0, sGraphColor % 16, 0);
-//	printf("XSTed_gputs %d %d %d %s\n", x0, y0, sGraphColor % 16, message);
+	s_MacNative_tputs(message, &x0, &y0, sGraphColor % 16, 0);
+//	printf("MacNative_gputs %d %d %d %s\n", x0, y0, sGraphColor % 16, message);
 }
 
 void
-XSTed_cls_eol(void)
+MacNative_cls_eol(void)
 {
 	int16_t x0 = sCursorX * 8;
 	int16_t y0 = sCursorY * 16;
 
-	XSTed_tfill(3, x0, y0, sTextWidth - x0, 16, 0);
+	MacNative_tfill(3, x0, y0, sTextWidth - x0, 16, 0);
 }
 
 void
-XSTed_cls_ed(void)
+MacNative_cls_ed(void)
 {
 	int16_t x0 = sCursorX * 8;
 	int16_t y0 = sCursorY * 16;
 
-	XSTed_tfill(3, x0, y0, sTextWidth - x0, 16, 0);
+	MacNative_tfill(3, x0, y0, sTextWidth - x0, 16, 0);
 	if (y0 + 16 < sTextHeight)
-		XSTed_tfill(3, 0, y0 + 16, sTextWidth, sTextHeight - (y0 + 16), 0);
+		MacNative_tfill(3, 0, y0 + 16, sTextWidth, sTextHeight - (y0 + 16), 0);
 }
 
 #pragma mark "=== Keyboard functions ==="
@@ -3609,7 +3609,7 @@ XSTed_cls_ed(void)
 char font_name[STED_NAMEBUF];
 
 int
-XSTed_key_init(void)
+MacNative_key_init(void)
 {
 	return 0;
 }
@@ -3621,7 +3621,7 @@ XSTed_key_init(void)
     FIND/REPLACE and the soft keyboard poll 0xff for Esc each step.  */
 /*  other ch: output one character (not used in STed2)  */
 int
-XSTed_keyin(int code)
+MacNative_keyin(int code)
 {
 	uint16_t ch = 0, ret;
 	extern char fnc_key[12][6];
@@ -3672,11 +3672,11 @@ XSTed_keyin(int code)
 /*  For SHIFT, CTRL, OPT.1 and OPT.2 keys, key-up is also detected, with the
     scan code +0x80.  */
 int
-XSTed_keyinp(void)
+MacNative_keyinp(void)
 {
 	uint16_t ch;
 	ch = [X68kView getKeyWithOptions:kGetKeySenseModifiersOption];
-	//	printf("XSTed_keyinp\n");
+	//	printf("MacNative_keyinp\n");
 	return ch;
 }
 
@@ -3684,7 +3684,7 @@ XSTed_keyinp(void)
 /*  Examine the present state of modifier keys.  */
 /*  bit 0-7: shift, control, opt1, opt2, kana, romaji, code-input, caps  */
 int
-XSTed_sftsns(void)
+MacNative_sftsns(void)
 {
 	unsigned int modifiers, suppress;
 	int synth;
@@ -3706,7 +3706,7 @@ XSTed_sftsns(void)
 	if (modifiers & NSEventModifierFlagCapsLock)
 		ch |= 8;
 	ch &= (uint16_t)~suppress;
-//	printf("XSTed_sftsns\n");
+//	printf("MacNative_sftsns\n");
 	return ch;
 }
 
@@ -3718,7 +3718,7 @@ XSTed_sftsns(void)
     DOWN follow keyUp. Other keys are recognized as 'pressed' when the last
     return value of getKeyWithOptions matches that key.  */
 int
-XSTed_bitsns(int group)
+MacNative_bitsns(int group)
 {
 	int ret = 0;
 	unsigned int held;
@@ -3753,17 +3753,17 @@ XSTed_bitsns(int group)
 		ret &= ~(1 | 2 | 4 | 16 | 64);
 		ret |= held;
 	}
-//	printf("XSTed_bitsns %d\n", group);
+//	printf("MacNative_bitsns %d\n", group);
 	return ret;
 }
 
 /*  X680x0 B_KEYSNS  */
-/*  Peek only. Must not go through XSTed_keyin(0xfe): that path drops
+/*  Peek only. Must not go through MacNative_keyin(0xfe): that path drops
     scan-only keys (KIGOU/TOROKU/XF, ascii 0) as "no character".
     Include modifier make/break (0x70-0x73 / 0xf0-0xf3); B_KEYINP already
     returns them, and EDIT uses 0x70/0xf0 to switch the function-key guide.  */
 int
-XSTed_keysns(void)
+MacNative_keysns(void)
 {
 	uint16_t ch = [X68kView getKeyWithOptions:kGetKeyNoWaitOption | kGetKeyKeepInBufferOption | kGetKeySenseModifiersOption];
 	return ch != 0;
@@ -3773,7 +3773,7 @@ XSTed_keysns(void)
    (0x70-0x73 / 0xf0-0xf3) stays queued and 0xff skips it, so those
    events must not count as a waiting key. The buffer is left as it is. */
 int
-XSTed_key_readable(void)
+MacNative_key_readable(void)
 {
 	int i, found;
 
@@ -3795,22 +3795,22 @@ XSTed_key_readable(void)
 }
 
 void
-XSTed_key_wait(void)
+MacNative_key_wait(void)
 {
-	/* Replaces while(B_KEYSNS()==0). XSTed_keyin(0xfe) is a character
+	/* Replaces while(B_KEYSNS()==0). MacNative_keyin(0xfe) is a character
 	   peek: F1-F10 expand through fnc_func, which stays empty, so the
 	   peek returns 0 and then deletes the key. USER EXC and track exclusive
 	   read the scan code with B_KEYINP afterwards. The chord selector waits
 	   on B_KEYSNS so Shift make/break can switch its guide.
 	   Modifier make/break (0x70xx / 0xf0xx) stays out of this wait. */
-	while (XSTed_key_readable() == 0) {
+	while (MacNative_key_readable() == 0) {
 		sted_reset_sysex_poll();
 		usleep(50000);
 	}
 }
 
 void
-XSTed_midi_wait(void)
+MacNative_midi_wait(void)
 {
 	/* PLAY returns before the player thread marks transport active, and the
 	   editor then waits here. Leave when that flag rises so the next loop
@@ -3822,7 +3822,7 @@ XSTed_midi_wait(void)
 	while (1) {
 		/* Same poll as inkey3: drain EXT FA/FB/FC off the MIDI callback. */
 		locator_refresh(0);
-		if (XSTed_keysns())
+		if (MacNative_keysns())
 			return;
 		sted_reset_sysex_poll();
 		if (is_midi_in())
@@ -3834,26 +3834,26 @@ XSTed_midi_wait(void)
 }
 
 void
-XSTed_ledmod(int code, int onoff)
+MacNative_ledmod(int code, int onoff)
 {
 //  Not implemented
-//	printf("XSTed_ledmod %d %d\n", code, onoff);
+//	printf("MacNative_ledmod %d %d\n", code, onoff);
 }
 
 #pragma mark "=== Mouse functions ==="
 
 void
-XSTed_ms_curof(void)
+MacNative_ms_curof(void)
 {
 }
 
 void
-XSTed_ms_curon(void)
+MacNative_ms_curon(void)
 {
 }
 
 int
-XSTed_ms_getdt(void)
+MacNative_ms_getdt(void)
 {
 	int buttons;
 
@@ -3866,7 +3866,7 @@ XSTed_ms_getdt(void)
 }
 
 void
-XSTed_ms_init(void)
+MacNative_ms_init(void)
 {
 	if (sLock == nil)
 		return;
@@ -3880,7 +3880,7 @@ XSTed_ms_init(void)
 }
 
 int
-XSTed_ms_limit( int xs, int ys, int xe, int ye )
+MacNative_ms_limit( int xs, int ys, int xe, int ye )
 {
 	if (sLock == nil)
 		return 0;
@@ -3894,7 +3894,7 @@ XSTed_ms_limit( int xs, int ys, int xe, int ye )
 }
 
 int
-XSTed_ms_pos(int *x, int *y)
+MacNative_ms_pos(int *x, int *y)
 {
 	if (sLock == nil)
 		return 0;
@@ -3929,7 +3929,7 @@ jis_to_sjis(int code)
 }
 
 int
-XSTed_defchr(int type, int code, const void *buff)
+MacNative_defchr(int type, int code, const void *buff)
 {
 	uint8_t c1, c2, n1, n2;
 	int scode = code;

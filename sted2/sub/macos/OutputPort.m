@@ -2,8 +2,8 @@
 #import "InternalSynth.h"
 #import "rcp_player_engine.h"
 
-extern OSStatus CoreMIDISend(uint8_t *ptr, int length, int port, MIDITimeStamp atTime);
-extern MIDIEndpointRef CoreMIDIDestinationForPort(int port);
+OSStatus CoreMIDISend(uint8_t *ptr, int length, int port, MIDITimeStamp atTime);
+MIDIEndpointRef CoreMIDIDestinationForPort(int port);
 
 OSStatus
 OutputPortSend(uint8_t *ptr, int length, int port, MIDITimeStamp atTime)

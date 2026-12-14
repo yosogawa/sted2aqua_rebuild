@@ -20,14 +20,9 @@ char fnc_key[12][6];
    UP, LEFT, RIGHT, DOWN,
    CLR, HELP, HOME, UNDO */
 
-void XSTed_tlocate(int, int);
-void XSTed_curon(void);
-void XSTed_curoff(void);
-
 extern unsigned int iocs_console_xtop, iocs_console_ytop;
 extern unsigned int iocs_current_console_height;
 extern unsigned int iocs_current_text_x, iocs_current_text_y;
-int  XSTed_keyin(int);
 
 /* local functions */
 
@@ -55,7 +50,7 @@ int _dos_c_cls_ed( void ) {
 int _dos_c_curoff( void ) {
 
   if ( displayMode == DISPLAY_MAC_NATIVE ) {
-    XSTed_curoff();
+    MacNative_curoff();
   }
   return 0;
 }
@@ -63,7 +58,7 @@ int _dos_c_curon( void ) {
 
   if ( iswindowopened ) {
     if (displayMode == DISPLAY_MAC_NATIVE) {
-      XSTed_curon();
+      MacNative_curon();
     }
   }
   return 0;
@@ -92,7 +87,7 @@ int _dos_c_window( int x, int y ) {
   iocs_current_text_y = 0;
 
   if ( displayMode == DISPLAY_MAC_NATIVE ) {
-    XSTed_tlocate( (int)iocs_console_xtop, top );
+    MacNative_tlocate( (int)iocs_console_xtop, top );
   }
   return 0;
 }
@@ -151,7 +146,7 @@ int _dos_inpout( int code ) {
   if ( (code==0xfe) || (code==0xff) ) {
 
     if ( displayMode == DISPLAY_MAC_NATIVE ) {
-      ret=XSTed_keyin(code);
+      ret=MacNative_keyin(code);
     }
 
   }

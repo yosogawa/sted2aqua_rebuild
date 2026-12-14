@@ -10,14 +10,6 @@
 
 #include "sted.h"
 
-int XSTed_tcolor(int);
-void XSTed_tputs(char *);
-void XSTed_tlocate(int , int);
-void XSTed_cls_eol(void );
-void XSTed_cls_al(void);
-void XSTed_cls_ed(void);
-int  XSTed_defchr(int, int, const void *);
-
 /* local val.s */
 
 unsigned int iocs_current_console_width=96, iocs_current_console_height=32;
@@ -49,7 +41,7 @@ int _iocs_b_color( int color ) {
   c=iocs_current_color;
   iocs_current_color = color;
   if ( displayMode == DISPLAY_MAC_NATIVE ) {
-    XSTed_tcolor( color );
+    MacNative_tcolor( color );
   }
 
   return c;
@@ -64,7 +56,7 @@ int _iocs_b_print( const char *message ) {
     return 0;
   }
   if ( displayMode == DISPLAY_MAC_NATIVE )
-    XSTed_tputs( message );
+    MacNative_tputs( message );
 
   x = iocs_current_text_x + strlen(message);
   y = iocs_current_text_y;
@@ -88,11 +80,11 @@ int _iocs_b_putmes ( int col, int x, int y, int width, const char *str ) {
   int c;
 
   if ( displayMode == DISPLAY_MAC_NATIVE ) {
-    c=XSTed_tcolor( col );
-    XSTed_tlocate( x, y );
-    XSTed_tputs( str );
-    XSTed_tcolor( c );
-    XSTed_tlocate( iocs_current_text_x+iocs_console_xtop,
+    c=MacNative_tcolor( col );
+    MacNative_tlocate( x, y );
+    MacNative_tputs( str );
+    MacNative_tcolor( c );
+    MacNative_tlocate( iocs_current_text_x+iocs_console_xtop,
 		   iocs_current_text_y+iocs_console_ytop );
   }
 
@@ -118,7 +110,7 @@ int _iocs_b_locate( int x0, int y0 ) {
     y = y0+iocs_console_ytop;
 
     if ( displayMode == DISPLAY_MAC_NATIVE )
-      XSTed_tlocate( x, y );
+      MacNative_tlocate( x, y );
   }
 
   return old_x*65536+old_y;
@@ -127,7 +119,7 @@ int _iocs_b_locate( int x0, int y0 ) {
 void _iocs_b_clr_al( void ) {
 
   if ( displayMode == DISPLAY_MAC_NATIVE ) {
-    XSTed_cls_al();
+    MacNative_cls_al();
   }
 
 
@@ -140,7 +132,7 @@ void _iocs_b_clr_al( void ) {
 void _iocs_b_clr_ed ( void ) {
 
   if ( displayMode == DISPLAY_MAC_NATIVE ) {
-    XSTed_cls_ed();
+    MacNative_cls_ed();
   }
   return;
 }
@@ -149,7 +141,7 @@ void _iocs_b_clr_ed ( void ) {
 
 int _iocs_defchr( int type, int code, const void *buff ) {
   if ( displayMode == DISPLAY_MAC_NATIVE )
-    return XSTed_defchr(type, code, buff);
+    return MacNative_defchr(type, code, buff);
   return 0;
 }
 

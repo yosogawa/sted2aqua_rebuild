@@ -11,7 +11,7 @@
 #include "sted.h"
 extern int sted_saved_argc;
 extern char **sted_saved_argv;
-extern void sted_select_ui(int *argc, char ***argv);
+void sted_select_ui(int *argc, char ***argv);
 
 int main(int argc, char *argv[])
 {

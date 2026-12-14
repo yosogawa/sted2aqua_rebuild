@@ -362,7 +362,7 @@ void rtrk_ed(int md,int sh)
 
     if( ke==0x54 ){
 #if defined(__APPLE__)
-      XSTed_open_quick_reference();
+      MacNative_open_quick_reference();
 #else
       B_CLR_AL();/*cons_md(0);*/
       fnc_dis(-1);help(1);B_CLR_AL();edfield(0);

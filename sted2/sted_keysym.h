@@ -1,7 +1,8 @@
 /*
- * STed: sted_keysym.h (X11 keysym name buffers)
+ * STed: sted_keysym.h (legacy keysym name buffers for non-Mac builds)
  *
- * Storage is in sub/xwin_key.c.  Config keys (sted2.cnf):
+ * On Mac (USE_MACGUI), key remaps go through MacNative_register_key instead.
+ * Config keys (sted2.cnf):
  *   #KEY_XF1= ... #KEY_XF5=  #KEY_KANA=  #KEY_KIGO=  #KEY_TOROKU=
  *   #KEY_INS=  #KEY_DEL=  #KEY_HOME=  #KEY_UNDO=
  *   #KEY_RUP=  #KEY_RDOWN=  #KEY_OPT1=  #KEY_OPT2=

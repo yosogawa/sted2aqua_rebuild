@@ -235,27 +235,27 @@ struct _x68_filbuf {
 
 /* functions */
 
-extern dosmode_t _dos_chmod( const char *, dosmode_t );
-extern void *_dos_malloc( int );
-extern int _dos_c_cls_al( void );
-extern int _dos_c_cls_ed( void );
-extern int _dos_c_curoff( void );
-extern int _dos_c_curon( void );
-extern int _dos_c_fnkmod( int );
-extern int _dos_c_window( int, int );
-extern int _dos_chdir( const char * );
-extern int _dos_curdir(int, char * );
-extern int _dos_curdrv( void );
-extern int _dos_delete( const char *);
-extern int _dos_drvctrl( int, int );
-extern int _dos_files( struct _x68_filbuf *, const char *, int );
-extern int _dos_fnckeygt( int, char * );
-extern int _dos_fnckeyst( int, const char * );
-extern int _dos_inpout( int );
-extern int _dos_nfiles( struct _x68_filbuf * ) ;
-extern int _dos_rename( const char *, const char * );
-extern int _dos_setblock( void *, int );
-extern int _dos_super( int );
+dosmode_t _dos_chmod( const char *, dosmode_t );
+void *_dos_malloc( int );
+int _dos_c_cls_al( void );
+int _dos_c_cls_ed( void );
+int _dos_c_curoff( void );
+int _dos_c_curon( void );
+int _dos_c_fnkmod( int );
+int _dos_c_window( int, int );
+int _dos_chdir( const char * );
+int _dos_curdir(int, char * );
+int _dos_curdrv( void );
+int _dos_delete( const char *);
+int _dos_drvctrl( int, int );
+int _dos_files( struct _x68_filbuf *, const char *, int );
+int _dos_fnckeygt( int, char * );
+int _dos_fnckeyst( int, const char * );
+int _dos_inpout( int );
+int _dos_nfiles( struct _x68_filbuf * ) ;
+int _dos_rename( const char *, const char * );
+int _dos_setblock( void *, int );
+int _dos_super( int );
 
 /* -------------- */
 

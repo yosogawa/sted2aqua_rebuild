@@ -31,9 +31,9 @@
 #endif
 
 /*  Functions in rcptomid.c  */
-extern int rcptomid_init_track_buffer( RCP_DATA * );
-extern int rcptomid_read_rcp_header( RCP_DATA * );
-extern int rcptomid_set_new_event( RCP_DATA *, int );
+int rcptomid_init_track_buffer( RCP_DATA * );
+int rcptomid_read_rcp_header( RCP_DATA * );
+int rcptomid_set_new_event( RCP_DATA *, int );
 /* int rcp_note_off(RCP_DATA *rcp, int track, int note ); */
 
 /*int output_midi_event( RCP_DATA *, int );

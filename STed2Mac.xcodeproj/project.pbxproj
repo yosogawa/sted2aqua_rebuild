@@ -196,6 +196,7 @@
 		A1F0E0431AC55B8700A70D33 /* key_sub.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = key_sub.h; sourceTree = "<group>"; };
 		A1F0E0441AC55B8700A70D34 /* redit.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = redit.h; sourceTree = "<group>"; };
 		A1F0E0511AC55B8700A70D51 /* X68kWindow.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = X68kWindow.h; sourceTree = "<group>"; };
+		A1MN00012F0A4B0100MACN01 /* MacNative.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = MacNative.h; sourceTree = "<group>"; };
 		A1G36SH12F0A4B0100G36SH1 /* g36struct.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = g36struct.h; sourceTree = "<group>"; };
 		A1GTORC22F0A4B0100GTOR02 /* gtor.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = gtor.c; sourceTree = "<group>"; };
 		A1GTORH12F0A4B0100GTORH1 /* gtor.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = gtor.h; sourceTree = "<group>"; };
@@ -320,15 +321,8 @@
 		E40E95A01ABA41ED0072AA0B /* rcdcheck.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = rcdcheck.c; sourceTree = "<group>"; };
 		E40E95A11ABA41ED0072AA0B /* scdsp.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = scdsp.c; sourceTree = "<group>"; };
 		E40E95A21ABA41ED0072AA0B /* sted_c.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = sted_c.h; sourceTree = "<group>"; };
-		E40E95A31ABA41ED0072AA0B /* x68defines.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = x68defines.h; sourceTree = "<group>"; };
 		E40E95A41ABA41ED0072AA0B /* x68funcs.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = x68funcs.c; sourceTree = "<group>"; };
 		E40E95A51ABA41ED0072AA0B /* x68funcs.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = x68funcs.h; sourceTree = "<group>"; };
-		E40E95A61ABA41ED0072AA0B /* xwin.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = xwin.c; sourceTree = "<group>"; };
-		E40E95A81ABA41ED0072AA0B /* xwin_col.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = xwin_col.c; sourceTree = "<group>"; };
-		E40E95A91ABA41ED0072AA0B /* xwin_graph.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = xwin_graph.c; sourceTree = "<group>"; };
-		E40E95AA1ABA41ED0072AA0B /* xwin_key.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = xwin_key.c; sourceTree = "<group>"; };
-		E40E95AB1ABA41ED0072AA0B /* xwin_mouse.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = xwin_mouse.c; sourceTree = "<group>"; };
-		E40E95AC1ABA41ED0072AA0B /* xwin_print.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = xwin_print.c; sourceTree = "<group>"; };
 		E40E95AD1ABA41ED0072AA0B /* track.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = track.c; sourceTree = "<group>"; };
 		E40E95AE1ABA41ED0072AA0B /* trkset.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = trkset.c; sourceTree = "<group>"; };
 		E40E95AF1ABA41ED0072AA0B /* version.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = version.h; sourceTree = "<group>"; };
@@ -569,19 +563,6 @@
 			path = rcp_player;
 			sourceTree = "<group>";
 		};
-		A1F0E0601AC55B8700A70D60 /* X11 */ = {
-			isa = PBXGroup;
-			children = (
-				E40E95A61ABA41ED0072AA0B /* xwin.c */,
-				E40E95A81ABA41ED0072AA0B /* xwin_col.c */,
-				E40E95A91ABA41ED0072AA0B /* xwin_graph.c */,
-				E40E95AA1ABA41ED0072AA0B /* xwin_key.c */,
-				E40E95AB1ABA41ED0072AA0B /* xwin_mouse.c */,
-				E40E95AC1ABA41ED0072AA0B /* xwin_print.c */,
-			);
-			path = X11;
-			sourceTree = "<group>";
-		};
 		A1F0E08C2F0A4B0100E0E08C /* soundfont */ = {
 			isa = PBXGroup;
 			children = (
@@ -767,7 +748,6 @@
 				A1E0E0212F0A4B0100E0E021 /* macos */,
 				A1E0E0222F0A4B0100E0E022 /* rcp_player */,
 				A1F0E08C2F0A4B0100E0E08C /* soundfont */,
-				A1F0E0601AC55B8700A70D60 /* X11 */,
 				E40E958B1ABA41ED0072AA0B /* basic.c */,
 				E40E958D1ABA41ED0072AA0B /* dos.c */,
 				E40E958E1ABA41ED0072AA0B /* doslib.h */,
@@ -790,7 +770,6 @@
 				E40E95A01ABA41ED0072AA0B /* rcdcheck.c */,
 				E40E95A11ABA41ED0072AA0B /* scdsp.c */,
 				E40E95A21ABA41ED0072AA0B /* sted_c.h */,
-				E40E95A31ABA41ED0072AA0B /* x68defines.h */,
 				E40E95A41ABA41ED0072AA0B /* x68funcs.c */,
 				E40E95A51ABA41ED0072AA0B /* x68funcs.h */,
 			);
@@ -802,6 +781,7 @@
 			children = (
 				E40E95831ABA41ED0072AA0B /* AppController.h */,
 				E40E95841ABA41ED0072AA0B /* AppController.m */,
+				A1MN00012F0A4B0100MACN01 /* MacNative.h */,
 				E4DBA7B61ABB1F1E0070024F /* X68kView.h */,
 				E4DBA7B71ABB1F1E0070024F /* X68kView.m */,
 				A1F0E0511AC55B8700A70D51 /* X68kWindow.h */,

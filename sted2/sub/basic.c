@@ -8,20 +8,12 @@
 
 #include "sted.h"
 
-int XSTed_gcolor(int);
-void XSTed_gbox( int, int, int, int, unsigned int, unsigned int );
-int  XSTed_gpoint( int , int );
-void XSTed_gline( int, int, int, int, int, int );
-void XSTed_gfill( int, int, int, int, int );
-void XSTed_gputs(int, int, const char *);
-int  XSTed_ms_pos( int *, int * );
-
 /* graphic functions */
 
 void fill( int x1, int y1, int x2, int y2, unsigned int col ) {
 
   if ( displayMode == DISPLAY_MAC_NATIVE ) {
-    XSTed_gfill( x1, y1, x2, y2, col );
+    MacNative_gfill( x1, y1, x2, y2, col );
   }
   return;
 }
@@ -29,7 +21,7 @@ void fill( int x1, int y1, int x2, int y2, unsigned int col ) {
 void box( int x1, int y1, int x2, int y2, unsigned int col, unsigned int ls ) {
 
   if ( displayMode == DISPLAY_MAC_NATIVE ) {
-    XSTed_gbox( x1, y1, x2, y2, col, ls );
+    MacNative_gbox( x1, y1, x2, y2, col, ls );
   }
   return;
 }
@@ -38,7 +30,7 @@ int point( int x, int y ) {
 
   int ret=0;
   if ( displayMode == DISPLAY_MAC_NATIVE ) {
-    ret = XSTed_gpoint( x, y );
+    ret = MacNative_gpoint( x, y );
   }
   return ret;
 }
@@ -46,7 +38,7 @@ int point( int x, int y ) {
 void line( int x1, int y1, int x2, int y2, int col, int ls ) {
 
   if ( displayMode == DISPLAY_MAC_NATIVE ) {
-    XSTed_gline( x1, y1, x2, y2, col ,ls );
+    MacNative_gline( x1, y1, x2, y2, col ,ls );
   }
   return;
 }
@@ -55,8 +47,8 @@ void symbol( int x, int y, char *st, char h,
 	     char v, char mo, int p, char an ) {
 
   if ( displayMode == DISPLAY_MAC_NATIVE ) {
-    XSTed_gcolor( p );
-    XSTed_gputs( x, y, st );
+    MacNative_gcolor( p );
+    MacNative_gputs( x, y, st );
   }
   return;
 }
@@ -95,7 +87,7 @@ int mspos( int *x, int *y ) {
   int ret=0;
 
   if ( displayMode == DISPLAY_MAC_NATIVE ) {
-    XSTed_ms_pos( x, y );
+    MacNative_ms_pos( x, y );
   }
 
   return ret;

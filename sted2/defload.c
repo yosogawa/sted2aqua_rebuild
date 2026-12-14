@@ -1280,7 +1280,7 @@ int	defload(char *fi,int md)
 
 #if defined(USE_MACGUI)
 	{
-	  XSTed_configure_mac_settings(li);
+	  MacNative_configure_mac_settings(li);
 	}
 #else
       if ( str_search(li2, "#KEY_XF1=")>0 )

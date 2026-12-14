@@ -657,7 +657,7 @@ static const char *kReverbNames[13] = {
 
 - (void)saveSettings
 {
-	if (XSTed_save_dls_settings() == 0)
+	if (MacNative_save_dls_settings() == 0)
 		return;
 	NSAlert *alert = [[NSAlert alloc] init];
 	[alert setMessageText:@"Could not save sted2.cnf"];

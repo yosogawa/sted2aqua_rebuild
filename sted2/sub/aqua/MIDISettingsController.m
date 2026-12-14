@@ -6,11 +6,9 @@
 #import "CoreMIDIRCPPlayer.h"
 
 #include <string.h>
+#include "MacNative.h"
 
-extern int XSTed_save_midi_port_settings(const char *inName, const char *out1, const char *out2, int clock1, int clock2);
-extern void XSTed_apply_midi_port_settings(void);
-
-extern void sted_redraw_midi_in(void);
+void sted_redraw_midi_in(void);
 
 NSString * const MIDIPortSettingsChangedNotification = @"MIDIPortSettingsChanged";
 
@@ -152,7 +150,7 @@ MidiOutIsInternalSynth(NSString *name)
 
 - (void)publishChange
 {
-	if (XSTed_save_midi_port_settings(sInName, sOutName[0], sOutName[1],
+	if (MacNative_save_midi_port_settings(sInName, sOutName[0], sOutName[1],
 					  sOutClock[0], sOutClock[1]) != 0)
 		NSLog(@"Could not update sted2.cnf MIDI port settings");
 	[[NSNotificationCenter defaultCenter]
@@ -332,7 +330,7 @@ MidiOutIsInternalSynth(NSString *name)
 	NSString *devName;
 	int i;
 
-	XSTed_apply_midi_port_settings();
+	MacNative_apply_midi_port_settings();
 	for (i = 0; (devName = CoreMIDIDeviceNameAtIndex(i)) != nil; i++)
 		[devices addObject:devName];
 	[self setDeviceList:devices];

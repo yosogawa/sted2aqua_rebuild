@@ -22,20 +22,14 @@
 
 /* Help.framework. bookname is CFBundleHelpBookName / AppleTitle. path is
  * relative to the localized folder, so Help Viewer picks ja or en. */
-extern int AHGotoPage(CFStringRef bookname, CFStringRef path, CFStringRef anchor);
+int AHGotoPage(CFStringRef bookname, CFStringRef path, CFStringRef anchor);
 
-// prototype added
-void  XSTed_init_window(void);
-void  XSTed_start_main(int (*)(int, char **), int, char **);
 extern int sted_saved_argc;
 extern char **sted_saved_argv;
-extern void sted_redraw_midi_in(void);
-extern void sted_redraw_sync_mode(void);
-extern void sted_redraw_thru_mode(void);
+void sted_redraw_midi_in(void);
+void sted_redraw_sync_mode(void);
+void sted_redraw_thru_mode(void);
 extern char thrumode;
-extern int XSTed_save_thrumode(int on);
-extern int XSTed_save_mac_font(const char *psName);
-extern const char *XSTed_mac_font_name(void);
 extern int ecount_sw; /* record.c: mirrors RcpClock source for SYNC display */
 
 static NSString * const kMidiSyncExtKey = @"MidiSyncExt";
@@ -131,11 +125,11 @@ sted_toggle_thru_mode(void)
 	int on = thrumode ? 0 : 1;
 
 	if ([NSThread isMainThread]) {
-		XSTed_save_thrumode(on);
+		MacNative_save_thrumode(on);
 		return;
 	}
 	dispatch_sync(dispatch_get_main_queue(), ^{
-		XSTed_save_thrumode(on);
+		MacNative_save_thrumode(on);
 	});
 }
 
@@ -295,7 +289,7 @@ sted_argv_with_launch_file(int *argcIO, char **argv)
 
 - (void)applicationDidFinishLaunching:(NSNotification *)aNotification
 {
-	extern int sted2_main(int, char**);
+	int sted2_main(int, char**);
 	static char *fallback[] = {"sted2", NULL};
 	int argc = sted_saved_argc;
 	char **argv = sted_saved_argv;
@@ -320,7 +314,7 @@ sted_argv_with_launch_file(int *argcIO, char **argv)
 
 	[X68kView initializeX68k];
 	[xview setNeedsDisplay:YES];
-	XSTed_init_window();
+	MacNative_init_window();
 	[self localizeAboutMenuItem];
 	[self installFileMenu];
 	[self installViewMenu];
@@ -346,7 +340,7 @@ sted_argv_with_launch_file(int *argcIO, char **argv)
 		argv = fallback;
 	}
 	argv = sted_argv_with_launch_file(&argc, argv);
-	XSTed_start_main(sted2_main, argc, argv);
+	MacNative_start_main(sted2_main, argc, argv);
 }
 
 - (void)startX68kThread: (id)argument
@@ -506,7 +500,7 @@ sted_argv_with_launch_file(int *argcIO, char **argv)
 - (IBAction)toggleThruMode:(id)sender
 {
 	(void)sender;
-	XSTed_save_thrumode(thrumode ? 0 : 1);
+	MacNative_save_thrumode(thrumode ? 0 : 1);
 	sted_redraw_thru_mode();
 }
 
@@ -605,7 +599,7 @@ enum { kScanR = 0x14 };
 {
 	(void)sender;
 	/* Same path as SHIFT+R: com_sel reverses the RECORD row, then inpmon. */
-	XSTed_post_command_key((kScanR << 8) | 'R', 1);
+	MacNative_post_command_key((kScanR << 8) | 'R', 1);
 }
 
 - (void)menuNeedsUpdate:(NSMenu *)menu
@@ -861,10 +855,10 @@ FileItem(NSString *label, NSString *keyName, NSInteger tag, id target)
 	   Shift stays on the keyboard: load into tracks 18+, or swap RCP/R36. */
 	switch ([sender tag]) {
 	case kFileLoad:
-		XSTed_post_command_key((kScanL << 8) | 'L', 0);
+		MacNative_post_command_key((kScanL << 8) | 'L', 0);
 		break;
 	case kFileSave:
-		XSTed_post_command_key((kScanS << 8) | 'S', 0);
+		MacNative_post_command_key((kScanS << 8) | 'S', 0);
 		break;
 	default:
 		break;
@@ -1042,7 +1036,7 @@ playbackItemEnabled(NSInteger tag)
 	   XF3/XF4 are not queued; keyDown calls the transport directly. */
 	switch ([sender tag]) {
 	case kPbPlay:
-		XSTed_post_command_key((kScanP << 8) | 'P', 0);
+		MacNative_post_command_key((kScanP << 8) | 'P', 0);
 		break;
 	case kPbPause:
 		if (rcd != NULL)
@@ -1053,16 +1047,16 @@ playbackItemEnabled(NSInteger tag)
 			rcp_transport_continue();
 		break;
 	case kPbStop:
-		XSTed_post_command_key(kScanXF5 << 8, 0);
+		MacNative_post_command_key(kScanXF5 << 8, 0);
 		break;
 	case kPbMeasure:
-		XSTed_post_command_key(kScanXF1 << 8, 0);
+		MacNative_post_command_key(kScanXF1 << 8, 0);
 		break;
 	case kPbPointOne:
-		XSTed_post_command_key(kScanXF1 << 8, 1);
+		MacNative_post_command_key(kScanXF1 << 8, 1);
 		break;
 	case kPbPointAll:
-		XSTed_post_command_key(kScanXF2 << 8, 0);
+		MacNative_post_command_key(kScanXF2 << 8, 0);
 		break;
 	default:
 		break;
@@ -1173,7 +1167,7 @@ playbackItemEnabled(NSInteger tag)
 
 /* HELP key (0x54): same page as Help menu → 簡易リファレンス / Quick Reference. */
 void
-XSTed_open_quick_reference(void)
+MacNative_open_quick_reference(void)
 {
 	dispatch_async(dispatch_get_main_queue(), ^{
 		NSString *book;
@@ -1388,7 +1382,7 @@ FontIsMonospace(NSFont *font)
 	NSString *current;
 	NSUInteger i, n;
 
-	current = [NSString stringWithUTF8String:XSTed_mac_font_name()];
+	current = [NSString stringWithUTF8String:MacNative_mac_font_name()];
 	n = [fontPickerEntries count];
 	for (i = 0; i < n; i++) {
 		NSDictionary *e = [fontPickerEntries objectAtIndex:i];
@@ -1488,7 +1482,7 @@ objectValueForTableColumn:(NSTableColumn *)tableColumn
 		NSBeep();
 		return;
 	}
-	if (XSTed_save_mac_font([psName UTF8String]) == 0) {
+	if (MacNative_save_mac_font([psName UTF8String]) == 0) {
 		[fontPickerPanel orderOut:self];
 		return;
 	}
