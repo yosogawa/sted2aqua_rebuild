@@ -20,11 +20,6 @@ char fnc_key[12][6];
    UP, LEFT, RIGHT, DOWN,
    CLR, HELP, HOME, UNDO */
 
-void curses_tlocate(int, int);
-void curses_curon(void);
-void curses_curoff(void);
-int curses_keyin( int);
-
 void XSTed_tlocate(int, int);
 void XSTed_curon(void);
 void XSTed_curoff(void);
@@ -59,10 +54,7 @@ int _dos_c_cls_ed( void ) {
 
 int _dos_c_curoff( void ) {
 
-  if ( displayMode == DISPLAY_CONSOLE ) {
-    curses_curoff();
-
-  } else if ( displayMode == DISPLAY_GUI ) {
+  if ( displayMode == DISPLAY_MAC_NATIVE ) {
     XSTed_curoff();
   }
   return 0;
@@ -70,10 +62,7 @@ int _dos_c_curoff( void ) {
 int _dos_c_curon( void ) {
 
   if ( iswindowopened ) {
-    if ( displayMode == DISPLAY_CONSOLE ) {
-      curses_curon();
-      
-    } else if (displayMode == DISPLAY_GUI) {
+    if (displayMode == DISPLAY_MAC_NATIVE) {
       XSTed_curon();
     }
   }
@@ -102,10 +91,7 @@ int _dos_c_window( int x, int y ) {
   iocs_current_text_x = 0;
   iocs_current_text_y = 0;
 
-  if ( displayMode == DISPLAY_CONSOLE ) {
-    curses_tlocate( (int)iocs_console_xtop, top );
-
-  } else if ( displayMode == DISPLAY_GUI ) {
+  if ( displayMode == DISPLAY_MAC_NATIVE ) {
     XSTed_tlocate( (int)iocs_console_xtop, top );
   }
   return 0;
@@ -164,10 +150,7 @@ int _dos_inpout( int code ) {
 
   if ( (code==0xfe) || (code==0xff) ) {
 
-    if ( displayMode == DISPLAY_CONSOLE ) {
-      ret=curses_keyin(code);
-
-    } else if ( displayMode == DISPLAY_GUI ) {
+    if ( displayMode == DISPLAY_MAC_NATIVE ) {
       ret=XSTed_keyin(code);
     }
 

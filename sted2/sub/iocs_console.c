@@ -10,13 +10,6 @@
 
 #include "sted.h"
 
-void curses_tcolor(int );
-void curses_tputs(char *);
-void curses_tlocate(int, int);
-void curses_cls_eol(void);
-void curses_cls_al(void);
-void curses_cls_ed(void);
-
 int XSTed_tcolor(int);
 void XSTed_tputs(char *);
 void XSTed_tlocate(int , int);
@@ -55,9 +48,7 @@ int _iocs_b_color( int color ) {
   int c;
   c=iocs_current_color;
   iocs_current_color = color;
-  if ( displayMode == DISPLAY_CONSOLE ) {
-    curses_tcolor( color );
-  } else if ( displayMode == DISPLAY_GUI ) {
+  if ( displayMode == DISPLAY_MAC_NATIVE ) {
     XSTed_tcolor( color );
   }
 
@@ -72,9 +63,7 @@ int _iocs_b_print( const char *message ) {
     printf("%s", message );
     return 0;
   }
-  if ( displayMode == DISPLAY_CONSOLE )
-    curses_tputs( message );
-  else if ( displayMode == DISPLAY_GUI )
+  if ( displayMode == DISPLAY_MAC_NATIVE )
     XSTed_tputs( message );
 
   x = iocs_current_text_x + strlen(message);
@@ -98,14 +87,7 @@ int _iocs_b_putmes ( int col, int x, int y, int width, const char *str ) {
 
   int c;
 
-  if ( displayMode == DISPLAY_CONSOLE ) {
-    curses_tcolor(col);
-    curses_tlocate( x, y );
-    curses_tputs( str );
-    curses_tcolor( iocs_current_color );
-    curses_tlocate( iocs_current_text_x+iocs_console_xtop,
-		    iocs_current_text_y+iocs_console_ytop );
-  } else if ( displayMode == DISPLAY_GUI ) {
+  if ( displayMode == DISPLAY_MAC_NATIVE ) {
     c=XSTed_tcolor( col );
     XSTed_tlocate( x, y );
     XSTed_tputs( str );
@@ -135,9 +117,7 @@ int _iocs_b_locate( int x0, int y0 ) {
     x = x0+iocs_console_xtop;
     y = y0+iocs_console_ytop;
 
-    if ( displayMode == DISPLAY_CONSOLE )
-      curses_tlocate( x, y );
-    else if ( displayMode == DISPLAY_GUI )
+    if ( displayMode == DISPLAY_MAC_NATIVE )
       XSTed_tlocate( x, y );
   }
 
@@ -146,9 +126,7 @@ int _iocs_b_locate( int x0, int y0 ) {
 
 void _iocs_b_clr_al( void ) {
 
-  if ( displayMode == DISPLAY_CONSOLE ) {
-    curses_cls_al();
-  } else if ( displayMode == DISPLAY_GUI ) {
+  if ( displayMode == DISPLAY_MAC_NATIVE ) {
     XSTed_cls_al();
   }
 
@@ -161,9 +139,7 @@ void _iocs_b_clr_al( void ) {
 
 void _iocs_b_clr_ed ( void ) {
 
-  if ( displayMode == DISPLAY_CONSOLE ) {
-    curses_cls_ed();
-  } else if ( displayMode == DISPLAY_GUI ) {
+  if ( displayMode == DISPLAY_MAC_NATIVE ) {
     XSTed_cls_ed();
   }
   return;
@@ -172,9 +148,7 @@ void _iocs_b_clr_ed ( void ) {
 /* fonts */
 
 int _iocs_defchr( int type, int code, const void *buff ) {
-  if ( displayMode == DISPLAY_CONSOLE )
-    return 0;
-  if ( displayMode == DISPLAY_GUI )
+  if ( displayMode == DISPLAY_MAC_NATIVE )
     return XSTed_defchr(type, code, buff);
   return 0;
 }

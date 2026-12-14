@@ -12,7 +12,6 @@
 
 #include "sted.h"
 
-void curses_cls_eol(void);
 void XSTed_cls_eol(void);
 
 static int
@@ -46,9 +45,7 @@ H_PRINT(char *s1, char *s2, char *s3)
   x = x >> 16;
 
   B_LOCATE(0, y);
-  if (displayMode == DISPLAY_CONSOLE)
-    curses_cls_eol();
-  else if (displayMode == DISPLAY_GUI)
+  if (displayMode == DISPLAY_MAC_NATIVE)
     XSTed_cls_eol();
 
   B_LOCATE(x, y);

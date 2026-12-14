@@ -217,7 +217,7 @@ ApplySyncModeMenuTitle(NSMenuItem *item)
 	(void)notification;
 	/* Nib load can still order the window front. Keep it hidden until
 	   the main screen is drawn. */
-	if (displayMode == DISPLAY_GUI && myWindow != nil) {
+	if (displayMode == DISPLAY_MAC_NATIVE && myWindow != nil) {
 		[myWindow setAlphaValue:0];
 		[myWindow orderOut:nil];
 	}
@@ -309,12 +309,6 @@ sted_argv_with_launch_file(int *argcIO, char **argv)
 		dispatch_async(dispatch_get_main_queue(), ^{
 			[NSApp terminate:nil];
 		});
-		return;
-	}
-
-	if (displayMode == DISPLAY_CONSOLE) {
-		[myWindow orderOut:nil];
-		[myWindow close];
 		return;
 	}
 

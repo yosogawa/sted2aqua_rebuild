@@ -20,11 +20,8 @@
 #include <sys/stat.h>
 
 /* prototype */
-void curses_key_wait(void);
 void XSTed_key_wait(void);
-void curses_midi_wait(void);
 void XSTed_midi_wait(void);
-int curses_keyin(int);
 int XSTed_keyin(int);
 int XSTed_key_readable(void);
 
@@ -32,7 +29,7 @@ int XSTed_key_readable(void);
 /* global variables */
 
 int iswindowopened = 0;
-DisplayMode displayMode = DISPLAY_GUI;
+DisplayMode displayMode = DISPLAY_MAC_NATIVE;
 int sted_saved_argc = 0;
 char **sted_saved_argv = NULL;
 
@@ -196,18 +193,14 @@ int child( char *cl ) {
 
 int key_input_ready( void )
 {
-  if ( displayMode == DISPLAY_CONSOLE )
-    return (curses_keyin(0xfe) == 0) ? 0 : 1;
-  if ( displayMode == DISPLAY_GUI )
+  if ( displayMode == DISPLAY_MAC_NATIVE )
     return XSTed_key_readable();
   return 0;
 }
 
 void key_wait( void ){
 
-  if ( displayMode == DISPLAY_CONSOLE ) {
-    curses_key_wait();
-  } else if ( displayMode == DISPLAY_GUI ) {
+  if ( displayMode == DISPLAY_MAC_NATIVE ) {
     XSTed_key_wait();
   }
 
@@ -216,9 +209,7 @@ void key_wait( void ){
 
 void key_midi_wait( void ){
 
-  if ( displayMode == DISPLAY_CONSOLE ) {
-    curses_midi_wait();
-  } else if ( displayMode == DISPLAY_GUI ) {
+  if ( displayMode == DISPLAY_MAC_NATIVE ) {
     XSTed_midi_wait();
   }
   return;
@@ -228,9 +219,7 @@ void key_mouse_wait( void ) {
 
   int was_active;
 
-  if ( displayMode == DISPLAY_CONSOLE ) {
-    curses_key_wait();
-  } else if ( displayMode == DISPLAY_GUI ) {
+  if ( displayMode == DISPLAY_MAC_NATIVE ) {
     /* Rhythm editor only. PLAY returns before the player marks transport
        active, and this wait is the next stop. Leave when that flag rises
        so follow can start. Already active on entry means ESC left follow
@@ -250,52 +239,10 @@ void key_mouse_wait( void ) {
 }
 
 static int
-sted_strieq(const char *a, const char *b)
-{
-  if (a == NULL || b == NULL)
-    return 0;
-  while (*a != '\0' && *b != '\0') {
-    char ca = *a++;
-    char cb = *b++;
-    if (ca >= 'A' && ca <= 'Z')
-      ca = (char)(ca + 32);
-    if (cb >= 'A' && cb <= 'Z')
-      cb = (char)(cb + 32);
-    if (ca != cb)
-      return 0;
-  }
-  return *a == *b;
-}
-
-#ifdef USE_CURSES
-static int
-sted_arg_is_curses(const char *a)
-{
-  return strcmp(a, "-nw") == 0 || strcmp(a, "-NW") == 0 ||
-    strcmp(a, "--tty") == 0 || strcmp(a, "--curses") == 0;
-}
-#endif
-
-static int
 sted_arg_is_gui(const char *a)
 {
   return strcmp(a, "-g") == 0 || strcmp(a, "-G") == 0 ||
     strcmp(a, "--gui") == 0;
-}
-
-#ifdef USE_CURSES
-static int
-sted_env_is_curses(const char *s)
-{
-  return sted_strieq(s, "curses") || sted_strieq(s, "tty") ||
-    sted_strieq(s, "console") || sted_strieq(s, "nw");
-}
-#endif
-
-static int
-sted_env_is_gui(const char *s)
-{
-  return sted_strieq(s, "gui");
 }
 
 /*
@@ -320,41 +267,29 @@ sted_host_arg_takes_value(const char *a)
 }
 
 /*
-  Decide console vs GUI before Cocoa starts.
-
-  Priority: -nw/--tty (USE_CURSES)  -g/--gui  STED_UI  then platform default
-  (macOS = GUI, Unix = DISPLAY ? GUI : curses).
-  Last explicit argv flag wins. UI flags are removed from argv.
+  Select the UI before Cocoa starts. Only the Mac native UI is supported.
+  -g/--gui is accepted and removed from argv, as are host-injected
+  arguments (-psn_*, -NS*, -Apple*).
 */
 void
 sted_select_ui(int *argc, char ***argv)
 {
   static int selected = 0;
   char **av;
-  int ac, i, o, want;
-  const char *ui;
+  int ac, i, o;
 
   if (selected)
     return;
   selected = 1;
 
-  want = -1;
   av = (argv != NULL && *argv != NULL) ? *argv : NULL;
   ac = (argc != NULL) ? *argc : 0;
 
   if (av != NULL && ac > 0) {
     o = 1;
     for (i = 1; i < ac; i++) {
-#ifdef USE_CURSES
-      if (sted_arg_is_curses(av[i])) {
-	want = 1;
+      if (sted_arg_is_gui(av[i]))
 	continue;
-      }
-#endif
-      if (sted_arg_is_gui(av[i])) {
-	want = 0;
-	continue;
-      }
       if (sted_is_host_arg(av[i])) {
 	if (sted_host_arg_takes_value(av[i]) &&
 	    i + 1 < ac && av[i + 1][0] != '-')
@@ -367,48 +302,11 @@ sted_select_ui(int *argc, char ***argv)
     *argc = o;
   }
 
-  if (want < 0) {
-    ui = getenv("STED_UI");
-    if (ui != NULL && ui[0] != '\0') {
-#ifdef USE_CURSES
-      if (sted_env_is_curses(ui))
-	want = 1;
-      else
-#endif
-      if (sted_env_is_gui(ui))
-	want = 0;
-    }
-  }
-
-  if (want < 0) {
-#ifdef __APPLE__
-    want = 0;
-#elif defined(USE_CURSES) && defined(__unix__)
-    want = (getenv("DISPLAY") == NULL) ? 1 : 0;
-#elif defined(USE_CURSES)
-    want = 1;
+#if defined(__APPLE__) && !defined(USE_MACGUI)
+  exit(-1);
 #else
-    want = 0;
+  displayMode = DISPLAY_MAC_NATIVE;
 #endif
-  }
-
-  if (want) {
-#if USE_CURSES
-    displayMode = DISPLAY_CONSOLE;
-#else
-    exit(-1);
-#endif
-  } else {
-#ifdef __APPLE__
-#if defined(USE_MACGUI)
-    displayMode = DISPLAY_GUI;
-#else
-    exit(-1);
-#endif
-#else
-    displayMode = DISPLAY_GUI;
-#endif
-  }
 }
 
 /* system initialize */
@@ -423,7 +321,7 @@ void STed_system_initialize( int *argc, char ***argv ) {
 
     sted_select_ui(argc, argv);
 
-  /* locale codeset for X11/curses; RCP text stays Shift_JIS */
+  /* locale codeset for display; RCP text stays Shift_JIS */
   sted_init_display_codeset();
 
   return;
@@ -433,7 +331,7 @@ void
 sted_show_main_window(void)
 {
 #ifdef __APPLE__
-  if (displayMode == DISPLAY_GUI)
+  if (displayMode == DISPLAY_MAC_NATIVE)
     XSTed_present_main_window();
 #endif
 }

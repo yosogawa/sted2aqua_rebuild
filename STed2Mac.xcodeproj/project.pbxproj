@@ -89,7 +89,6 @@
 		E40E96111ABA41ED0072AA0B /* CoreMIDIRCPPlayer.m in Sources */ = {isa = PBXBuildFile; fileRef = E40E95861ABA41ED0072AA0B /* CoreMIDIRCPPlayer.m */; };
 		E40E96121ABA41ED0072AA0B /* rcp_player.c in Sources */ = {isa = PBXBuildFile; fileRef = E40E95871ABA41ED0072AA0B /* rcp_player.c */; };
 		E40E96141ABA41ED0072AA0B /* basic.c in Sources */ = {isa = PBXBuildFile; fileRef = E40E958B1ABA41ED0072AA0B /* basic.c */; };
-		E40E96151ABA41ED0072AA0B /* curses.c in Sources */ = {isa = PBXBuildFile; fileRef = E40E958C1ABA41ED0072AA0B /* curses.c */; };
 		E40E96161ABA41ED0072AA0B /* dos.c in Sources */ = {isa = PBXBuildFile; fileRef = E40E958D1ABA41ED0072AA0B /* dos.c */; };
 		E40E96171ABA41ED0072AA0B /* graph.c in Sources */ = {isa = PBXBuildFile; fileRef = E40E958F1ABA41ED0072AA0B /* graph.c */; };
 		E40E96181ABA41ED0072AA0B /* hprint.c in Sources */ = {isa = PBXBuildFile; fileRef = E40E95911ABA41ED0072AA0B /* hprint.c */; };
@@ -300,7 +299,6 @@
 		E40E95871ABA41ED0072AA0B /* rcp_player.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = rcp_player.c; sourceTree = "<group>"; };
 		E40E95881ABA41ED0072AA0B /* rcp_player.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = rcp_player.h; sourceTree = "<group>"; };
 		E40E958B1ABA41ED0072AA0B /* basic.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = basic.c; sourceTree = "<group>"; };
-		E40E958C1ABA41ED0072AA0B /* curses.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = curses.c; sourceTree = "<group>"; };
 		E40E958D1ABA41ED0072AA0B /* dos.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = dos.c; sourceTree = "<group>"; };
 		E40E958E1ABA41ED0072AA0B /* doslib.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = doslib.h; sourceTree = "<group>"; };
 		E40E958F1ABA41ED0072AA0B /* graph.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = graph.c; sourceTree = "<group>"; };
@@ -584,14 +582,6 @@
 			path = X11;
 			sourceTree = "<group>";
 		};
-		A1F0E0621AC55B8700A70D62 /* curses */ = {
-			isa = PBXGroup;
-			children = (
-				E40E958C1ABA41ED0072AA0B /* curses.c */,
-			);
-			path = curses;
-			sourceTree = "<group>";
-		};
 		A1F0E08C2F0A4B0100E0E08C /* soundfont */ = {
 			isa = PBXGroup;
 			children = (
@@ -774,7 +764,6 @@
 			isa = PBXGroup;
 			children = (
 				E40E95821ABA41ED0072AA0B /* aqua */,
-				A1F0E0621AC55B8700A70D62 /* curses */,
 				A1E0E0212F0A4B0100E0E021 /* macos */,
 				A1E0E0222F0A4B0100E0E022 /* rcp_player */,
 				A1F0E08C2F0A4B0100E0E08C /* soundfont */,
@@ -977,7 +966,6 @@
 				A1OUT0B12F0A4B0100OUT0B1 /* OutputPort.m in Sources */,
 				A1AMY3032F0A4B0100E0E033 /* AmySynth.m in Sources */,
 				E40E96141ABA41ED0072AA0B /* basic.c in Sources */,
-				E40E96151ABA41ED0072AA0B /* curses.c in Sources */,
 				E40E96161ABA41ED0072AA0B /* dos.c in Sources */,
 				E40E96171ABA41ED0072AA0B /* graph.c in Sources */,
 				E40E96181ABA41ED0072AA0B /* hprint.c in Sources */,

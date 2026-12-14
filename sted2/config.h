@@ -9,9 +9,6 @@
 /* Define to 1 if using `alloca.c'. */
 /* #undef C_ALLOCA */
 
-/* */
-#define HAS_CURSES 1
-
 /* Define to 1 if you have `alloca', as a function or macro. */
 #define HAVE_ALLOCA 1
 
@@ -200,12 +197,6 @@
 /* #undef ICONV_CONST */
 
 /* */
-/* #undef NCURSES_970530 */
-
-/* */
-/* #undef NO_COLOR_CURSES */
-
-/* */
 /* #undef NO_SETLOCALE */
 
 /* */
@@ -269,23 +260,6 @@
 
 /* Define to 1 if your <sys/time.h> declares `struct tm'. */
 /* #undef TM_IN_SYS_TIME */
-
-/* */
-/* #undef USE_BSD_CURSES */
-
-/* */
-//#define USE_CURSES 1
-//#undef USE_CURSES
-
-/* */
-//#define USE_NCURSES 1
-//#undef USE_NCURSES
-
-/* */
-/* #undef USE_SUNOS_CURSES */
-
-/* */
-/* #undef USE_SYSV_CURSES */
 
 /* */
 #define VERSION "20021104"

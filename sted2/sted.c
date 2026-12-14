@@ -551,10 +551,6 @@ int	main(int argc,char *argv[])
 	    i++;
 	  continue;
 	}
-#ifdef USE_CURSES
-	if (strcmp(cmd, "--tty")==0 || strcmp(cmd, "--curses")==0)
-	  continue;
-#endif
 	if (strcmp(cmd, "--gui")==0)
 	  continue;
 	switch(cmd[1]){
@@ -609,12 +605,6 @@ int	main(int argc,char *argv[])
 	case 'g':
 	  break;
 
-#ifdef USE_CURSES
-	case 'N':
-	case 'n':
-	  break;
-#endif
-
 	default:f=1;break;
 	}
       }else{
@@ -640,9 +630,6 @@ int	main(int argc,char *argv[])
     B_PRINT( "\t-P\t\t Set panel displaying as default playing command\n" );
     B_PRINT( "\t-L\t\t Read the data in RCD buffer at boot time\n" );
     B_PRINT( "\t-S\t\t Don't copy the data to RCD buffer when exit\n" );
-#ifdef USE_CURSES
-    B_PRINT( "\t-nw\t\t Start in console (curses) mode\n" );
-#endif
     B_PRINT( "\t-g\t\t Start in GUI mode\n\n" );
     sted_fail(1);
   }

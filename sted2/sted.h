@@ -295,14 +295,14 @@ _extern uint8_t	*dat2;			/* temporary			*/
 /* the following variables is only PC version available */
 
 typedef enum {
-  DISPLAY_CONSOLE = 0,
-  DISPLAY_GUI = 1
+  DISPLAY_MAC_NATIVE = 0,   /* macOS AppKit / Cocoa path */
+  DISPLAY_SDL3 = 1          /* SDL3 path (planned) */
 } DisplayMode;
 extern DisplayMode displayMode;
 /* Practical cap for player/port/font/display names (not an OS API max). */
 #define STED_NAMEBUF 1024
 extern char disp_text[1024];            /* SJIS → display conversion buffer */
-extern char *disp_codeset;              /* locale codeset for X11/curses; RCP text stays SJIS */
+extern char *disp_codeset;              /* locale codeset for display; RCP text stays SJIS */
 extern char player_name[STED_NAMEBUF];          /* midi player name */
 extern char midi_port_name[STED_NAMEBUF];       /* midi_port device name */
 extern char font_name[STED_NAMEBUF];            /* X font set name */

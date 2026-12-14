@@ -519,11 +519,6 @@ MaxHeightScaleFactorForWindow(NSWindow *w)
 	int i;
 	FILE *fp;
 
-	if (displayMode == DISPLAY_CONSOLE) {
-		[[self window] orderOut:nil];
-		return;
-	}
-
 	sLock = [[NSLock alloc] init];
 	
 	sCompositeBitmap = (uint32_t *)calloc(sizeof(uint32_t), sTextWidth * sTextHeight);
@@ -1733,7 +1728,7 @@ s_present_main_window_main(void)
 void
 XSTed_present_main_window(void)
 {
-	if (displayMode == DISPLAY_CONSOLE || sMainWindowShown || sMainView == nil)
+	if (sMainWindowShown || sMainView == nil)
 		return;
 	if ([NSThread isMainThread]) {
 		s_present_main_window_main();
