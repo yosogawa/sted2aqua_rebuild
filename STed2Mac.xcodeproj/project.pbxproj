@@ -267,7 +267,6 @@
 		E40E95411ABA41ED0072AA0B /* file.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = file.c; sourceTree = "<group>"; };
 		E40E95421ABA41ED0072AA0B /* graphic.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = graphic.c; sourceTree = "<group>"; };
 		E40E95461ABA41ED0072AA0B /* itor.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = itor.c; sourceTree = "<group>"; };
-		E40E95471ABA41ED0072AA0B /* Makefile */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.make; path = Makefile; sourceTree = "<group>"; };
 		E40E95481ABA41ED0072AA0B /* rcddef.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = rcddef.h; sourceTree = "<group>"; };
 		E40E95491ABA41ED0072AA0B /* rcpdef.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = rcpdef.h; sourceTree = "<group>"; };
 		E40E954A1ABA41ED0072AA0B /* rcpfile.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = rcpfile.h; sourceTree = "<group>"; };
@@ -279,7 +278,6 @@
 		E40E95501ABA41ED0072AA0B /* record.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = record.c; sourceTree = "<group>"; };
 		E40E95511ABA41ED0072AA0B /* redit.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = redit.c; sourceTree = "<group>"; };
 		E40E95581ABA41ED0072AA0B /* gettext_wrapper.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = gettext_wrapper.h; sourceTree = "<group>"; };
-		E40E95591ABA41ED0072AA0B /* Makefile */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.make; path = Makefile; sourceTree = "<group>"; };
 		E40E955A1ABA41ED0072AA0B /* rcp.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = rcp.h; sourceTree = "<group>"; };
 		E40E955B1ABA41ED0072AA0B /* rcp_functions.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = rcp_functions.c; sourceTree = "<group>"; };
 		E40E955C1ABA41ED0072AA0B /* rcp_functions.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = rcp_functions.h; sourceTree = "<group>"; };
@@ -312,7 +310,6 @@
 		E40E95961ABA41ED0072AA0B /* iocs_mouse.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = iocs_mouse.c; sourceTree = "<group>"; };
 		E40E95971ABA41ED0072AA0B /* iocs_tgraph.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = iocs_tgraph.c; sourceTree = "<group>"; };
 		E40E95981ABA41ED0072AA0B /* iocslib.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = iocslib.h; sourceTree = "<group>"; };
-		E40E95991ABA41ED0072AA0B /* Makefile */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.make; path = Makefile; sourceTree = "<group>"; };
 		E40E959B1ABA41ED0072AA0B /* midi_in.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = midi_in.c; sourceTree = "<group>"; };
 		E40E959C1ABA41ED0072AA0B /* midi_in.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = midi_in.h; sourceTree = "<group>"; };
 		E40E959D1ABA41ED0072AA0B /* encoding.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = encoding.c; sourceTree = "<group>"; };
@@ -714,7 +711,6 @@
 				A1GTORC22F0A4B0100GTOR02 /* gtor.c */,
 				A1GTORH12F0A4B0100GTORH1 /* gtor.h */,
 				A1G36SH12F0A4B0100G36SH1 /* g36struct.h */,
-				E40E95471ABA41ED0072AA0B /* Makefile */,
 				E40E95481ABA41ED0072AA0B /* rcddef.h */,
 				E40E95491ABA41ED0072AA0B /* rcpdef.h */,
 				E40E954A1ABA41ED0072AA0B /* rcpfile.h */,
@@ -727,7 +723,6 @@
 			isa = PBXGroup;
 			children = (
 				E40E95581ABA41ED0072AA0B /* gettext_wrapper.h */,
-				E40E95591ABA41ED0072AA0B /* Makefile */,
 				E40E955A1ABA41ED0072AA0B /* rcp.h */,
 				E40E955B1ABA41ED0072AA0B /* rcp_functions.c */,
 				E40E955C1ABA41ED0072AA0B /* rcp_functions.h */,
@@ -761,7 +756,6 @@
 				E40E95961ABA41ED0072AA0B /* iocs_mouse.c */,
 				E40E95971ABA41ED0072AA0B /* iocs_tgraph.c */,
 				E40E95981ABA41ED0072AA0B /* iocslib.h */,
-				E40E95991ABA41ED0072AA0B /* Makefile */,
 				E40E959B1ABA41ED0072AA0B /* midi_in.c */,
 				E40E959C1ABA41ED0072AA0B /* midi_in.h */,
 				E40E959D1ABA41ED0072AA0B /* encoding.c */,
@@ -1154,7 +1148,7 @@
 				INSTALL_PATH = "$(HOME)/Applications";
 				LIBRARY_SEARCH_PATHS = "";
 				MACOSX_DEPLOYMENT_TARGET = 12.0;
-				MARKETING_VERSION = "plus 0.1.1";
+				MARKETING_VERSION = "plus 0.1.2";
 				OTHER_CODE_SIGN_FLAGS = "--timestamp";
 				OTHER_LDFLAGS = (
 					"-liconv",
@@ -1204,7 +1198,7 @@
 				INSTALL_PATH = "$(HOME)/Applications";
 				LIBRARY_SEARCH_PATHS = "";
 				MACOSX_DEPLOYMENT_TARGET = 12.0;
-				MARKETING_VERSION = "plus 0.1.1";
+				MARKETING_VERSION = "plus 0.1.2";
 				OTHER_CODE_SIGN_FLAGS = "--timestamp";
 				OTHER_LDFLAGS = (
 					"-liconv",
